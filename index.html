@@ -103,6 +103,7 @@
         .opacity-40{opacity:.4}.opacity-50{opacity:.5}.pb-24{padding-bottom:6rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}
         .w-24{width:6rem}.whitespace-pre-line{white-space:pre-line}.focus\:border-amber-500:focus{border-color:#f59e0b}
         .nav-arrow:disabled{cursor:default}
+        .bg-purple-700{background-color:#7e22ce}.text-purple-800{color:#6b21a8}.border-purple-200{border-color:#e9d5ff}.top-20{top:5rem}
         .w-8{width:2rem}.h-8{height:2rem}.text-left{text-align:left}.border-indigo-600{border-color:#4f46e5}
         @media (min-width:640px){.sm\:col-span-2{grid-column:span 2/span 2}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
         @media (min-width:1024px){.lg\:col-span-2{grid-column:span 2/span 2}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -597,6 +598,13 @@
                     </div>
                 </div>
 
+                <div id="adminModeSwitcher" class="hidden w-full flex flex-wrap items-center gap-2 bg-purple-50 border border-purple-200 rounded-2xl p-2">
+                    <span class="text-xs font-extrabold text-purple-900 px-1">מצב תצוגה:</span>
+                    <button type="button" id="modeBtnAdmin" onclick="switchAdminMode('admin')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold">👑 מנהלת</button>
+                    <button type="button" id="modeBtnTeacher" onclick="switchAdminMode('teacher')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold">🧑‍🏫 מורה</button>
+                    <button type="button" id="modeBtnStudent" onclick="switchAdminMode('student')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold">🎒 תלמיד</button>
+                    <span id="adminModeHint" class="text-[11px] text-purple-800"></span>
+                </div>
                 <div class="flex flex-wrap items-center gap-2">
                     <button id="teacherExamManagerBtn" onclick="openExamManagerModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-l from-indigo-600 to-purple-600 hover:opacity-95 text-white font-extrabold text-xs md:text-sm transition shadow-sm">
                         יצירה, עריכה, הקלטות ותזמון מבחנים
@@ -2099,11 +2107,11 @@
             if (verifiedPracticeExam) {
                 const px = systemState.exams.find(e => e.id === verifiedPracticeExam.id) || verifiedPracticeExam;
                 if (!isExamCurrentlyOpen(px)) { showToast("מבחן התרגול סגור כרגע. פנו למורה.", "error"); return; }
-                launchExamSession(studentName, cls, px, false);
+                launchExamSession(studentName, cls, px, isAdminStudentMode());
                 if (activeExamSession) { activeExamSession.isPractice = true; publishLiveStudentStatus(); }
                 return;
             }
-            const alreadySubmitted = Cloud.enabled()
+            const alreadySubmitted = isAdminStudentMode() ? false : Cloud.enabled()
                 ? await Cloud.alreadySubmitted(cls.id, studentName)
                 : (systemState.submissions || []).some(sub => !sub.practice && sub.classId === cls.id && String(sub.studentName).trim() === studentName);
             if (alreadySubmitted) {
@@ -2117,7 +2125,7 @@
                         showToast("המבחן שלך עוד לא פתוח. פנו למורה.", "error");
                         return;
                     }
-                    launchExamSession(studentName, verifiedStudentClass, assigned, false);
+                    launchExamSession(studentName, verifiedStudentClass, assigned, isAdminStudentMode());
                     return;
                 }
             }
@@ -2129,7 +2137,7 @@
             }
 
             const chosenExam = pickBalancedExamVersion(cls, candidates);
-            launchExamSession(studentName, verifiedStudentClass, chosenExam, false);
+            launchExamSession(studentName, verifiedStudentClass, chosenExam, isAdminStudentMode());
         }
 
         function launchExamSession(studentName, classObj, examObj, isPreview = false) {
@@ -6187,16 +6195,28 @@
                 systemState.exams = Object.values(examsData).map(e => normalizeExam(Object.assign({}, e, (e.audioInCloud && la[e.id]) ? { audioDataUrl: la[e.id] } : {}))).sort((a, b) => String(a.id).localeCompare(String(b.id), "en"));
             }
             let classes = [];
-            if (isAdminRole()) {
+            if (isRealAdmin()) {
                 const [cls, teachers, live] = await Promise.all([this.get("classes"), this.get("teachers"), this.get("liveSessions")]);
                 classes = Object.values(cls || {});
                 systemState.teachers = Object.entries(teachers || {}).map(([id, t]) => Object.assign({ id, username: t.email }, t));
                 systemState.liveSessions = [];
                 Object.values(live || {}).forEach(byS => Object.values(byS || {}).forEach(s => systemState.liveSessions.push({ classId: s.classId, lastSeenAt: s.lastSeenAt })));
-                // the admin only gets counts, never names or grades
-                const subsCount = await Promise.all(classes.map(c => this.req("GET", `submissions/${c.id}`, undefined, { shallow: "true" }).catch(() => null)));
-                systemState.submissions = [];
-                classes.forEach((c, i) => Object.keys(subsCount[i] || {}).forEach(id => systemState.submissions.push({ id, classId: c.id })));
+                if (adminActingAs() === "teacher") {
+                    // teacher view of the admin: full live data and submissions of every class
+                    systemState.liveSessions = [];
+                    Object.values(live || {}).forEach(byS => Object.values(byS || {}).forEach(s => systemState.liveSessions.push(s)));
+                    const subs = await Promise.all(classes.map(c => this.get(`submissions/${c.id}`).catch(() => null)));
+                    const localRecs = {};
+                    (systemState.submissions || []).forEach(sub => { if (sub.recordings && Object.keys(sub.recordings).length) localRecs[sub.id] = sub.recordings; });
+                    const list = [];
+                    subs.forEach(bySub => Object.values(bySub || {}).forEach(sub => list.push(Object.assign({}, sub, localRecs[sub.id] ? { recordings: localRecs[sub.id] } : {}, { prompts: asArr(sub.prompts) }))));
+                    systemState.submissions = list.sort((a, b) => String(b.id).localeCompare(String(a.id), "en"));
+                } else {
+                    // admin view: only counts, never names or grades
+                    const subsCount = await Promise.all(classes.map(c => this.req("GET", `submissions/${c.id}`, undefined, { shallow: "true" }).catch(() => null)));
+                    systemState.submissions = [];
+                    classes.forEach((c, i) => Object.keys(subsCount[i] || {}).forEach(id => systemState.submissions.push({ id, classId: c.id })));
+                }
             } else {
                 const idx = await this.get(`teacherClasses/${uid}`).catch(() => null);
                 const ids = Object.keys(idx || {});
@@ -6230,7 +6250,7 @@
         async pushStaffData(force) {
             const uid = myUid();
             if (!uid || !currentUserSession) return;
-            const admin = isAdminRole();
+            const admin = isRealAdmin();
             try {
                 // removed classes
                 const nowIds = new Set(systemState.classes.map(c => c.id));
@@ -6244,7 +6264,7 @@
                 for (const c of systemState.classes) {
                     if (!admin && !c.teacherUid && c.teacherId === uid) c.teacherUid = uid;
                     if (!admin && !c.teacherUid) c.teacherUid = uid;
-                    if (admin) c.teacherUid = c.teacherId || null;
+                    if (admin) c.teacherUid = c.teacherId || c.teacherUid || null;
                     if (!admin && c.teacherUid !== uid) continue;
                     const doc = this.classToCloud(c);
                     doc.teacherUid = c.teacherUid || null;
@@ -6416,7 +6436,7 @@
                 showToast("צריך לאמת את כתובת המייל: פתחי את המייל מ-Firebase ולחצי על הקישור, ואז התחברי שוב.", "error");
                 return;
             }
-            currentUserSession = { id: s.uid, role: "admin", fullName: (systemState.adminAccount && systemState.adminAccount.fullName) || "מנהלת האתר", username: s.email };
+            currentUserSession = { id: s.uid, role: "admin", actingAs: "admin", fullName: (systemState.adminAccount && systemState.adminAccount.fullName) || "מנהלת האתר", username: s.email };
             try { await Cloud.migrateLegacy(); } catch (e) { console.warn("migrate", e); }
             try { await Cloud.loadStaff(); await Cloud.pushStaffData(true); } catch (e) { console.warn(e); }
             renderDashboard();
@@ -6460,6 +6480,7 @@
     };
 
     logoutStaff = function () {
+        const bar = document.getElementById("adminStudentModeBar"); if (bar) bar.classList.add("hidden");
         if (Cloud.enabled()) {
             FbAuth.signOut();
             systemState.submissions = []; systemState.liveSessions = []; systemState.teachers = [];
@@ -6634,6 +6655,63 @@
         return _orig.restoreSettingsBackup(input);
     };
 
+    // ---------- admin view modes: admin / teacher / student ----------
+    const _origIsAdminRole = isAdminRole, _origIsTeacherRole = isTeacherRole;
+    function isRealAdmin() { return Boolean(currentUserSession && currentUserSession.role === "admin"); }
+    function adminActingAs() { return isRealAdmin() ? (currentUserSession.actingAs || "admin") : null; }
+    function isAdminStudentMode() { return adminActingAs() === "student"; }
+    isAdminRole = function () { return isRealAdmin() && adminActingAs() === "admin"; };
+    isTeacherRole = function () { return Boolean(currentUserSession && (currentUserSession.role === "teacher" || adminActingAs() === "teacher")); };
+
+    const _origGetIds = getTeacherAccessibleClassIds;
+    getTeacherAccessibleClassIds = function () {
+        if (adminActingAs() === "teacher") return systemState.classes.map(c => c.id);
+        return _origGetIds();
+    };
+
+    async function switchAdminMode(mode) {
+        if (!isRealAdmin()) return;
+        currentUserSession.actingAs = mode;
+        document.getElementById("adminStudentModeBar").classList.toggle("hidden", mode !== "student");
+        if (mode === "student") {
+            if (activeExamSession) { stopActiveExamTimer(); activeExamSession = null; }
+            showOnlySection("studentEntryView");
+            showToast("מצב תלמיד: אפשר להיכנס עם כל קוד כיתה או קוד תרגול. המבחנים כאן הם תצוגה בלבד ולא נשמרים.", "info");
+            return;
+        }
+        if (activeExamSession && activeExamSession.isPreview) { stopActiveExamTimer(); stopExamListeningPassage(); activeExamSession = null; }
+        if (Cloud.enabled()) { try { await Cloud.loadStaff(); } catch (e) { console.warn(e); } }
+        renderDashboard();
+        showOnlySection("staffDashboardView");
+        switchDashboardTab(mode === "teacher" ? "live" : "staff");
+        showToast(mode === "teacher" ? "מצב מורה: את רואה את כל הכיתות, התלמידים, הציונים וההקלטות, ויכולה לפעול כמו מורה." : "חזרת למצב מנהלת.", "success");
+    }
+
+    function renderAdminModeSwitcher() {
+        const box = document.getElementById("adminModeSwitcher");
+        if (!box) return;
+        box.classList.toggle("hidden", !isRealAdmin());
+        if (!isRealAdmin()) return;
+        const mode = adminActingAs();
+        [["admin", "modeBtnAdmin"], ["teacher", "modeBtnTeacher"], ["student", "modeBtnStudent"]].forEach(([m, id]) => {
+            const b = document.getElementById(id);
+            if (b) b.className = `px-3 py-1.5 rounded-xl text-xs font-extrabold ${m === mode ? "bg-purple-700 text-white" : "bg-white text-purple-800 border border-purple-200"}`;
+        });
+        const hint = document.getElementById("adminModeHint");
+        if (hint) hint.textContent = mode === "teacher" ? "את רואה עכשיו את המערכת כמו מורה של כל הכיתות" : "דשבורד הניהול: מורים, כיתות, מבחנים והגדרות";
+        const badge = document.getElementById("loggedStaffRoleBadge");
+        if (badge && mode === "teacher") badge.textContent = "מנהלת במצב מורה • כל הכיתות";
+    }
+    const _origRenderDashboard = renderDashboard;
+    renderDashboard = function () { _origRenderDashboard(); renderAdminModeSwitcher(); };
+
+    // the dashboard button in the header brings an admin in student mode back to her dashboard
+    const _origOpenStaff = openStaffAuthOrDashboard;
+    openStaffAuthOrDashboard = function () {
+        if (isAdminStudentMode()) { switchAdminMode("admin"); return; }
+        return _origOpenStaff();
+    };
+
     // server-address field: fixed in secure mode
     const _origRenderCloudStatus = renderCloudStatus;
     renderCloudStatus = function () {
@@ -6643,5 +6721,11 @@
     };
     </script>
 
+    <div id="adminStudentModeBar" class="hidden fixed top-20 inset-x-0 z-50 flex justify-center pointer-events-none">
+        <div class="pointer-events-auto flex flex-wrap items-center gap-2 bg-purple-700 text-white rounded-2xl shadow-lg px-4 py-2 text-xs font-bold">
+            <span>🎒 מצב תלמיד (תצוגת מנהלת): מבחנים כאן לא נשמרים כהגשות</span>
+            <button type="button" onclick="switchAdminMode('admin')" class="px-3 py-1 rounded-lg bg-white text-purple-800 font-extrabold">חזרה לדשבורד</button>
+        </div>
+    </div>
 </body>
 </html>
