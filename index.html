@@ -237,7 +237,7 @@
                 <button id="navStudentViewBtn" onclick="switchToStudentEntryView()" class="px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold bg-gradient-to-l from-indigo-50 to-purple-50 text-indigo-800 border border-indigo-200 hover:from-indigo-100 hover:to-purple-100 transition">
                     כניסת תלמיד
                 </button>
-                <button id="navStaffViewBtn" onclick="openStaffAuthOrDashboard()" class="px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold bg-gradient-to-l from-teal-700 via-indigo-800 to-purple-900 text-white hover:opacity-95 transition flex items-center gap-1.5 shadow-sm">
+                <button id="navStaffViewBtn" onclick="openStaffAuthOrDashboard()" style="display:none" class="px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold bg-gradient-to-l from-teal-700 via-indigo-800 to-purple-900 text-white hover:opacity-95 transition flex items-center gap-1.5 shadow-sm">
                     <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"/></svg>
                     <span>דשבורד מורים ומנהלת</span>
                 </button>
@@ -7749,6 +7749,25 @@
             </div>`).join("") : `<div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 text-center text-sm text-slate-600">עדיין אין ציונים שפורסמו. אחרי שהמורה יפרסם/תפרסם ציון, הוא יופיע כאן.</div>`}`;
         box.classList.remove("hidden");
     }
+    </script>
+    <script id="kb-staff-link">
+    /* Staff entry is reached through a private link (…/kol-baivrit/#staff). Students never see the button. */
+    (function () {
+        function wantsStaff() { return /(^|[#&?])staff\b/i.test(location.hash + "&" + location.search); }
+        function staffActive() { try { return !!(typeof currentUserSession !== "undefined" && currentUserSession); } catch (e) { return false; } }
+        function syncStaffButton() {
+            const btn = document.getElementById("navStaffViewBtn");
+            if (!btn) return;
+            const show = wantsStaff() || staffActive();
+            btn.style.display = show ? "" : "none";
+        }
+        window.addEventListener("load", () => {
+            syncStaffButton();
+            if (wantsStaff() && !staffActive()) setTimeout(() => { try { openStaffAuthOrDashboard(); } catch (e) {} }, 400);
+        });
+        window.addEventListener("hashchange", () => { syncStaffButton(); if (wantsStaff()) { try { openStaffAuthOrDashboard(); } catch (e) {} } });
+        setInterval(syncStaffButton, 1500);
+    })();
     </script>
 </body>
 </html>
