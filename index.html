@@ -87,6 +87,9 @@
     </script>
 
     <style id="teacher-tools-extra">
+        .kb-ar-box{margin-top:6px;padding:10px 14px;border-radius:14px;background:#f0fdfa;border:1px solid #99f6e4;color:#134e4a;font-weight:700;font-size:15px;line-height:1.6;text-align:right;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+        .kb-ar-btn.kb-ar-on{background:#0d9488;color:#fff;border-color:#0d9488}
+
         .bg-slate-700{background-color:#334155}.hover\:bg-slate-800:hover{background-color:#1e293b}
         .bg-purple-600{background-color:#9333ea}.hover\:bg-purple-700:hover{background-color:#7e22ce}
         .hover\:bg-emerald-700:hover{background-color:#047857}.hover\:bg-indigo-700:hover{background-color:#4338ca}
@@ -2242,14 +2245,19 @@
                     </div>`;
                 }
 
+                const qAr = getArabicTranslation(q.prompt, q.promptAr);
                 return `<div class="bg-white rounded-2xl shadow-2xs border border-slate-200 p-5 space-y-2">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-lg">שאלה ${idx + 1} מתוך ${ex.part1Questions.length}</span>
-                        <button type="button" onclick="speakSingleHebrewText('${escapeJs(q.prompt)}')" class="text-xs font-bold text-slate-500 hover:text-indigo-700 flex items-center gap-1">
-                            <span>🔊 הקרא שאלה</span>
-                        </button>
+                        <div class="flex items-center gap-2">
+                            ${qAr ? arabicToggleButtonHtml('qAr_' + q.id) : ''}
+                            <button type="button" onclick="speakSingleHebrewText('${escapeJs(q.prompt)}')" class="text-xs font-bold text-slate-500 hover:text-indigo-700 flex items-center gap-1">
+                                <span>🔊 הקרא שאלה</span>
+                            </button>
+                        </div>
                     </div>
                     <p class="text-sm md:text-base font-bold text-slate-900">${escapeHtml(q.prompt)}</p>
+                    ${qAr ? arabicBoxHtml('qAr_' + q.id, qAr) : ''}
                     ${bodyHtml}
                 </div>`;
             }).join("");
@@ -2303,10 +2311,14 @@
                             <span class="inline-block px-3 py-0.5 rounded-full text-xs font-extrabold bg-teal-50 text-teal-800 mb-1">משימת דיבור ${idx + 1}</span>
                             <h4 class="text-base md:text-lg font-extrabold text-slate-900">${escapeHtml(promptText)}</h4>
                         </div>
-                        <button type="button" onclick="speakSingleHebrewText('${escapeJs(promptText)}')" class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 text-xs font-bold text-slate-700">
-                            🔊 הקרא הנחיה
-                        </button>
+                        <div class="shrink-0 flex flex-col sm:flex-row items-end sm:items-center gap-2">
+                            ${getArabicTranslation(promptText, (ex.part2PromptsAr || [])[idx]) ? arabicToggleButtonHtml('p2Ar_' + idx) : ''}
+                            <button type="button" onclick="speakSingleHebrewText('${escapeJs(promptText)}')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 text-xs font-bold text-slate-700">
+                                🔊 הקרא הנחיה
+                            </button>
+                        </div>
                     </div>
+                    ${getArabicTranslation(promptText, (ex.part2PromptsAr || [])[idx]) ? arabicBoxHtml('p2Ar_' + idx, getArabicTranslation(promptText, (ex.part2PromptsAr || [])[idx])) : ''}
 
                     <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
                         <div class="flex items-center gap-3">
@@ -5823,6 +5835,29 @@
                 showToast("קובץ ההקלטה נשמר!", "success");
             };
             reader.readAsDataURL(file);
+        }
+
+        // Arabic translations of question / task texts (shown on demand to students)
+        const AR_TRANSLATIONS_RAW = {"למה כרים יושב תמיד בשורה הראשונה?": "لماذا يجلس كريم دائمًا في الصف الأول؟", "מה עשו כמה תלמידים בשבועות הראשונים?": "ماذا فعل بعض الطلاب في الأسابيع الأولى؟", "על מה כתב כרים בשיר שלו?": "عن ماذا كتب كريم في قصيدته؟", "השלימו את המילה החסרה מתוך הקטע: אחרי השיעור סאמר ניגש לכרים ו______.": "أكملوا الكلمة الناقصة من النص: بعد الدرس توجّه سامر إلى كريم و______.", "סדרו את המילים למשפט תקין לפי הקטע:": "رتّبوا الكلمات لتكوين جملة صحيحة حسب النص.", "ספרו מה קרה בסרטון: מי הדמות הראשית, מה היה הקושי שלו, ומה קרה בסוף?": "احكوا ماذا حدث في الفيديو: من هي الشخصية الرئيسية، ما الصعوبة التي واجهها، وماذا حدث في النهاية؟", "האם פגשתם פעם מישהו שונה מכם? איך התנהגתם אליו? ספרו ונמקו.": "هل التقيتم يومًا بشخص مختلف عنكم؟ كيف تصرّفتم معه؟ احكوا وعلّلوا.", "מתי יצא דני לטיול ליד האגם הגדול שבפארק העירוני?": "متى خرج داني في نزهة بجانب البحيرة الكبيرة في حديقة المدينة؟", "מדוע הציפור הלבנה והגדולה לא הצליחה לעוף?": "لماذا لم يستطع الطائر الأبيض الكبير أن يطير؟", "מה עשה דני מיד לאחר שהוציא בזהירות את החוט מרגלה של הציפור?": "ماذا فعل داني مباشرةً بعد أن أخرج الخيط بحذر من رِجل الطائر؟", "השלימו את המילה החסרה מתוך הקטע: דני ארז תיק גב קטן עם בקבוק מים, תפוח אדום ו______.": "أكملوا الكلمة الناقصة من النص: حزم داني حقيبة ظهر صغيرة فيها زجاجة ماء وتفاحة حمراء و______.", "סדרו את המילים למשפט תקין לפי הסיפור והסרטון:": "رتّبوا الكلمات لتكوين جملة صحيحة حسب القصة والفيديو.", "ספרו מה קרה בסרטון: מי הדמות הראשית, מה היא רצתה לעשות, ומה קרה בסוף?": "احكوا ماذا حدث في الفيديو: من هي الشخصية الرئيسية، ماذا أرادت أن تفعل، وماذا حدث في النهاية؟", "האם עזרתם פעם למישהו שהיה צריך עזרה? ספרו מה קרה ואיך הרגשתם.": "هل ساعدتم يومًا شخصًا كان بحاجة إلى مساعدة؟ احكوا ماذا حدث وكيف شعرتم.", "היכן נפגשו שני השכנים יוסף וסאמי?": "أين التقى الجاران يوسف وسامي؟", "מה סחב יוסף שהקשה עליו לחזור לאחור על הגשר?": "ماذا كان يوسف يحمل ممّا صعّب عليه الرجوع إلى الوراء على الجسر؟", "כיצד נפתרה הבעיה באמצע הגשר?": "كيف حُلّت المشكلة في منتصف الجسر؟", "השלימו את המילה החסרה מתוך השיח: לדברי סאמי, ויתור קטן חוסך לכולנו זמן ו______ מיותרים.": "أكملوا الكلمة الناقصة من الحوار: حسب كلام سامي، تنازلٌ صغير يوفّر علينا جميعًا الوقت و______ لا داعي لها.", "סדרו את המילים למשפט תקין לפי השיח והסרטון:": "رتّبوا الكلمات لتكوين جملة صحيحة حسب الحوار والفيديو.", "ספרו מה קרה בסרטון: מי נפגש על הגשר, מה הייתה הבעיה, ואיך זה נגמר?": "احكوا ماذا حدث في الفيديو: من التقى على الجسر، ما كانت المشكلة، وكيف انتهى الأمر؟", "האם לדעתכם כדאי לפעמים לוותר לאחרים? למה? תנו דוגמה אחת.": "هل برأيكم من المفيد أحيانًا التنازل للآخرين؟ لماذا؟ أعطوا مثالًا واحدًا.", "מי פונה לתלמידי שכבה ט' בקטע ההאזנה?": "مَن يتوجّه إلى طلاب الصف التاسع في نص الاستماع؟", "מהי המטרה של פרויקט חבר מלווה שהושק השבוע?": "ما هدف مشروع \"الصديق المرافق\" الذي أُطلق هذا الأسبوع؟", "מתי והיכן יתקיים מפגש ההיכרות הפתוח?": "متى وأين سيُعقد لقاء التعارف المفتوح؟", "השלימו את המילה החסרה מתוך הפנייה: אנו מזמינים את כולכם להגיע, לפתוח את ______ ולוודא שאף תלמיד לא מרגיש לבד.": "أكملوا الكلمة الناقصة من الرسالة: ندعوكم جميعًا للحضور، ولفتح ______ والتأكّد من أن لا يشعر أي طالب بالوحدة.", "סדרו את המילים למשפט תקין לפי הפנייה והסרטון:": "رتّبوا الكلمات لتكوين جملة صحيحة حسب الرسالة والفيديو.", "ספרו מה קרה בסרטון: מה עשו הציפורים הקטנות לציפור הגדולה, ומה קרה להן בסוף?": "احكوا ماذا حدث في الفيديو: ماذا فعلت الطيور الصغيرة بالطائر الكبير، وماذا حدث لها في النهاية؟", "מה אתם עושים כשמגיע תלמיד חדש לכיתה? ספרו ונמקו.": "ماذا تفعلون عندما يصل طالب جديد إلى الصف؟ احكوا وعلّلوا.", "מהי המטרה הכפולה של מעורבות חברתית לפי פתיחת מהדורת החדשות?": "ما الهدف المزدوج للمشاركة الاجتماعية حسب افتتاحية نشرة الأخبار؟", "כיצד מסייעים תלמידי שכבה י' לתושבים הוותיקים במרכז התמיכה הדיגיטלי?": "كيف يساعد طلاب الصف العاشر السكان المسنّين في مركز الدعم الرقمي؟", "ממה חששו חלק מהמשתתפים בתחילת המיזם?": "ممّ خشي بعض المشاركين في بداية المبادرة؟", "השלימו את המילה החסרה: התלמידים מתעדים את סיפורי חייהם של התושבים הוותיקים בספרון ______ משותף.": "أكملوا الكلمة الناقصة: يوثّق الطلاب قصص حياة السكان المسنّين في كُتيّب ______ مشترك.", "סדרו את המילים למשפט תקין ברמת B1:": "رتّبوا الكلمات لتكوين جملة صحيحة بمستوى B1.", "ספרו מה קרה בסרטון: מה קרה בין האישה המבוגרת לבין הנער בתחנה, ומה היא הבינה בסוף?": "احكوا ماذا حدث في الفيديو: ماذا حدث بين المرأة المسنّة والفتى في المحطة، وماذا فهمت في النهاية؟", "האם אתם אוהבים לשתף אחרים במה שיש לכם? למה? תנו דוגמה אחת.": "هل تحبّون مشاركة الآخرين بما لديكم؟ لماذا؟ أعطوا مثالًا واحدًا.", "מדוע מעבר למסגרת לימודית חדשה עלול לעורר חשש מדחייה חברתית לפי דוקטור כרמי?": "لماذا قد يثير الانتقال إلى إطار تعليمي جديد خوفًا من الرفض الاجتماعي حسب الدكتور كرمي؟", "מה נדרש כדי ליצור אקלים כיתתי מיטבי לפי המחקרים שהוצגו בראיון?": "ما المطلوب لخلق مناخ صفّي مثالي حسب الأبحاث التي عُرضت في المقابلة؟", "מה קורה כאשר הקבוצה משלבת כל פרט מבלי לדרוש ממנו לוותר על זהותו הייחודית?": "ماذا يحدث عندما تدمج المجموعة كل فرد دون أن تطلب منه التنازل عن هويته الخاصة؟", "השלימו את המילה החסרה: קבוצה מכילה רואה בשונות מקור לעושר ______ ויצירתי.": "أكملوا الكلمة الناقصة: المجموعة الحاضنة ترى في الاختلاف مصدرًا لغنى ______ وإبداعي.", "ספרו מה קרה בסרטון: מה הייתה הבעיה של הקיפוד, ומה עשו החברים שלו בסוף?": "احكوا ماذا حدث في الفيديو: ما كانت مشكلة القنفذ، وماذا فعل أصدقاؤه في النهاية؟", "מה אפשר לעשות כדי שכל תלמיד ירגיש טוב בכיתה? הציעו רעיון אחד ונמקו.": "ماذا يمكن أن نفعل كي يشعر كل طالب بالراحة في الصف؟ اقترحوا فكرة واحدة وعلّلوا.", "לאיזו תופעה במרחב הציבורי מתייחס טור הדעה בתוכנית מבט צעיר?": "إلى أيّ ظاهرة في الحيّز العام يتطرّق مقال الرأي في برنامج \"نظرة شابة\"؟", "מה עלולה להיות התוצאה של שקיעה מוחלטת במסכים בזמן נסיעה בתחבורה הציבורית?": "ما النتيجة المحتملة للانغماس التام في الشاشات أثناء السفر في المواصلات العامة؟", "כיצד באה לידי ביטוי אחריות חברתית אמיתית לפי סוף הקטע?": "كيف تظهر المسؤولية الاجتماعية الحقيقية حسب نهاية النص؟", "השלימו את המילה החסרה: עלינו לפעול מתוך כבוד הדדי ו______, גם כשלא מבקשים מאיתנו עזרה במפורש.": "أكملوا الكلمة الناقصة: علينا أن نتصرّف باحترام متبادل و______، حتى عندما لا يُطلب منّا المساعدة بشكل صريح.", "ספרו מה קרה בסרטון: מה הנער עשה בהתחלה, איזו מתנה הוא קיבל, ומה השתנה בסוף?": "احكوا ماذا حدث في الفيديو: ماذا فعل الفتى في البداية، ما الهدية التي حصل عليها، وماذا تغيّر في النهاية؟", "כמה זמן ביום אתם משתמשים בטלפון או במחשב? האם זה יותר מדי לדעתכם? נמקו.": "كم من الوقت تستعملون الهاتف أو الحاسوب في اليوم؟ هل هذا كثير برأيكم؟ علّلوا."};
+        function normHeKey(t) { return String(t || "").replace(/\s+/g, " ").trim().replace(/[:：.]\s*$/, ""); }
+        const AR_TRANSLATIONS = {};
+        Object.keys(AR_TRANSLATIONS_RAW).forEach(k => { AR_TRANSLATIONS[normHeKey(k)] = AR_TRANSLATIONS_RAW[k]; });
+        function getArabicTranslation(heText, explicitAr) {
+            if (explicitAr && String(explicitAr).trim()) return String(explicitAr).trim();
+            return AR_TRANSLATIONS[normHeKey(heText)] || "";
+        }
+        function toggleArabicTranslation(id, btn) {
+            const box = document.getElementById(id);
+            if (!box) return;
+            const show = box.classList.contains("hidden");
+            box.classList.toggle("hidden", !show);
+            if (btn) btn.classList.toggle("kb-ar-on", show);
+        }
+        function arabicToggleButtonHtml(boxId) {
+            return `<button type="button" onclick="toggleArabicTranslation('${boxId}', this)" class="kb-ar-btn text-xs font-bold px-2.5 py-1 rounded-lg border border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100 transition" dir="rtl">🌐 ترجمة بالعربية</button>`;
+        }
+        function arabicBoxHtml(boxId, arText) {
+            return `<div id="${boxId}" class="hidden kb-ar-box" dir="rtl" lang="ar">${escapeHtml(arText)}</div>`;
         }
 
         let speechPlaybackCancelled = false;
