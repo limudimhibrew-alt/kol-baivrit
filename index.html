@@ -377,7 +377,7 @@
                         <div>
                             <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 mb-1">הכנה לפרק ב' • תמיכה שפתית</span>
                             <h3 class="text-lg md:text-xl font-extrabold text-slate-900">בנק 10 מילות עזר להבעה בעל פה (עברית – ערבית)</h3>
-                            <p class="text-xs md:text-sm text-slate-600 mt-1">לחצו על כל כרטיסייה כדי להאזין להגייה הנכונה בעברית ולהיעזר בה בהקלטה בפרק הבא</p>
+                            <p class="text-xs md:text-sm text-slate-600 mt-1">היעזרו במילים האלה בהקלטה בפרק הבא</p>
                         </div>
                     </div>
 
@@ -1105,11 +1105,6 @@
                 <div id="editExamPart2PromptsList" class="space-y-2 pt-2"></div>
             </div>
 
-            <div class="bg-rose-50/40 p-4 rounded-2xl border border-rose-100 space-y-2">
-                <h4 class="text-sm font-black text-rose-900">🎙️ הקלטות קול לפריטי המבחן (תבנית שיוך)</h4>
-                <p class="text-[11px] text-slate-600">לכל מילה, שאלה ומשימה – וגם לתרגום לערבית – אפשר להקליט כאן או להעלות קובץ. התלמיד ישמע את ההקלטה בלחיצה על 🔊. ההקלטה נשמרת מיד, בלי ללחוץ "שמירה".</p>
-                <div id="examVoiceTemplate" class="space-y-1.5"></div>
-            </div>
 
             <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
                 <button onclick="previewEditedExamAsStudent()" class="px-4 py-2.5 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 font-extrabold text-xs md:text-sm">
@@ -2258,9 +2253,6 @@
                         <span class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-lg">שאלה ${idx + 1} מתוך ${ex.part1Questions.length}</span>
                         <div class="flex items-center gap-2">
                             ${qAr ? arabicToggleButtonHtml('qAr_' + q.id) : ''}
-                            <button type="button" onclick="speakExamItem('q_${q.id}', '${escapeJs(q.prompt)}')" class="text-xs font-bold text-slate-500 hover:text-indigo-700 flex items-center gap-1">
-                                <span>🔊 הקרא שאלה</span>
-                            </button>
                         </div>
                     </div>
                     <p class="text-sm md:text-base font-bold text-slate-900">${escapeHtml(q.prompt)}</p>
@@ -2272,13 +2264,10 @@
             // Render Vocab Bank
             const vGrid = document.getElementById("vocabCardsGrid");
             vGrid.innerHTML = (ex.vocabBank || []).map((item, vIdx) => `
-                <button type="button" onclick="speakExamItem('v${vIdx}', '${escapeJs(item.he)}')" class="text-right p-3.5 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50/70 border border-amber-200 hover:border-amber-400 hover:shadow-xs transition flex flex-col justify-between gap-1.5">
-                    <div class="flex items-center justify-between w-full">
-                        <span class="text-sm font-extrabold text-slate-900">${escapeHtml(item.he)}</span>
-                        <span class="text-xs">🔊</span>
-                    </div>
+                <div class="text-right p-3.5 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50/70 border border-amber-200 flex flex-col justify-between gap-1.5">
+                    <span class="text-sm font-extrabold text-slate-900">${escapeHtml(item.he)}</span>
                     <span class="text-xs font-bold text-amber-900" dir="rtl">${escapeHtml(item.ar)}</span>
-                </button>
+                </div>
             `).join("");
 
             // Render Part 2 Video & Speaking Prompts
@@ -2320,9 +2309,6 @@
                         </div>
                         <div class="shrink-0 flex flex-col sm:flex-row items-end sm:items-center gap-2">
                             ${getArabicTranslation(promptText, (ex.part2PromptsAr || [])[idx]) ? arabicToggleButtonHtml('p2Ar_' + idx) : ''}
-                            <button type="button" onclick="speakExamItem('p${idx}', '${escapeJs(promptText)}')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 text-xs font-bold text-slate-700">
-                                🔊 הקרא הנחיה
-                            </button>
                         </div>
                     </div>
                     ${getArabicTranslation(promptText, (ex.part2PromptsAr || [])[idx]) ? arabicBoxHtml('p2Ar_' + idx, getArabicTranslation(promptText, (ex.part2PromptsAr || [])[idx]), 'par' + idx) : ''}
@@ -5868,7 +5854,7 @@
             return `<button type="button" onclick="toggleArabicTranslation('${boxId}', this)" class="kb-ar-btn text-xs font-bold px-2.5 py-1 rounded-lg border border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100 transition" dir="rtl">🌐 ترجمة بالعربية</button>`;
         }
         function arabicBoxHtml(boxId, arText, voiceKey) {
-            const btn = voiceKey ? `<button type="button" onclick="speakExamItem('${voiceKey}', '${escapeJs(arText)}', 'ar')" class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-lg bg-white border border-teal-300 text-teal-800 hover:bg-teal-100">🔊 استمع</button>` : "";
+            const btn = "";
             return `<div id="${boxId}" class="hidden kb-ar-box" dir="rtl" lang="ar"><div class="flex items-center justify-between gap-3"><span>${escapeHtml(arText)}</span>${btn}</div></div>`;
         }
 
