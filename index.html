@@ -7209,62 +7209,115 @@
     function codeForName(c, name) { const r = classCodesOf(c).find(x => x.name === name); return r ? r.code : ""; }
 
     // ----- teacher: personal codes per class -----
+    const kbOpenCodePanels = new Set();
+    let kbRegenConfirm = "";
     function openStudentCodesPanel(cid) {
         const box = document.getElementById("studentCodesPanel_" + cid);
         if (!box) return;
-        if (!box.classList.contains("hidden") && box.dataset.open === "1") { box.classList.add("hidden"); box.dataset.open = ""; return; }
-        box.dataset.open = "1"; box.classList.remove("hidden");
+        if (kbOpenCodePanels.has(cid)) { kbOpenCodePanels.delete(cid); box.classList.add("hidden"); return; }
+        kbOpenCodePanels.add(cid); box.classList.remove("hidden");
         renderStudentCodesPanel(cid);
+    }
+    function refreshCodesButton(cid) {
+        const c = systemState.classes.find(x => x.id === cid);
+        const btn = document.querySelector(`button[onclick="openStudentCodesPanel('${cid}')"]`);
+        if (c && btn) btn.textContent = `🔑 קודים אישיים לאזור האישי (${(c.roster || []).filter(n => codeForName(c, n)).length}/${(c.roster || []).length})`;
     }
     function renderStudentCodesPanel(cid) {
         const box = document.getElementById("studentCodesPanel_" + cid);
         const c = systemState.classes.find(x => x.id === cid);
         if (!box || !c) return;
+        box.classList.remove("hidden");
         const roster = c.roster || [];
-        const missing = roster.filter(n => !codeForName(c, n)).length;
-        box.innerHTML = `<div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3 space-y-2">
-            <p class="text-[11px] text-slate-600">כל תלמיד מקבל קוד אישי לכניסה לאזור האישי. בלי הקוד אי אפשר לראות ציונים של אחרים. חלקו לכל תלמיד את הקוד שלו בלבד.</p>
-            <div class="flex flex-wrap gap-2">
-                ${missing ? `<button type="button" onclick="generateStudentCodes('${cid}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">יצירת קודים ל-${missing} תלמידים</button>` : ""}
-                ${roster.length - missing ? `<button type="button" onclick="printStudentCodes('${cid}')" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-emerald-800 text-xs font-bold">🖨 הדפסת פתקים לחלוקה</button>
-                <button type="button" onclick="copyStudentCodes('${cid}')" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-emerald-800 text-xs font-bold">📋 העתקת הרשימה</button>` : ""}
+        const withCode = roster.filter(n => codeForName(c, n)).length;
+        const missing = roster.length - withCode;
+        const confirming = kbRegenConfirm === cid;
+        box.innerHTML = `<div class="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-3 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs font-extrabold text-emerald-900">🔑 קודים אישיים – כיתה ${escapeHtml(c.name)} <span class="font-bold text-slate-600">(${withCode} מתוך ${roster.length} עם קוד)</span></div>
+                <div class="flex flex-wrap gap-1.5">
+                    ${missing ? `<button type="button" onclick="generateStudentCodes('${cid}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">✨ יצירת קודים לכל הכיתה (${missing})</button>` : ""}
+                    ${withCode ? `<button type="button" onclick="downloadStudentCodesExcel('${cid}')" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-50 text-xs font-bold">⬇ הורדה לאקסל</button>
+                    <button type="button" onclick="printStudentCodes('${cid}')" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-50 text-xs font-bold">🖨 הדפסת פתקים</button>
+                    <button type="button" onclick="regenerateAllStudentCodes('${cid}')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${confirming ? "bg-rose-600 text-white" : "bg-white border border-rose-200 text-rose-700 hover:bg-rose-50"}">${confirming ? "לחצי שוב לאישור – הקודים הישנים יפסיקו לעבוד" : "↻ קודים חדשים לכולם"}</button>` : ""}
+                </div>
             </div>
-            ${roster.length ? `<div class="max-h-72 overflow-y-auto rounded-lg border border-emerald-100 bg-white">
-                <table class="w-full text-xs"><tbody>
-                ${roster.map(n => { const code = codeForName(c, n); return `<tr class="border-b border-slate-100">
-                    <td class="py-1.5 px-2 font-bold text-slate-800">${escapeHtml(n)}</td>
-                    <td class="py-1.5 px-2 font-mono font-black tracking-widest text-emerald-800" dir="ltr">${code ? escapeHtml(code) : '<span class="text-slate-400 font-sans tracking-normal">אין קוד</span>'}</td>
-                    <td class="py-1.5 px-2 text-left"><button type="button" onclick="generateStudentCodes('${cid}', '${escapeJs(n)}')" class="text-[11px] font-bold text-indigo-700 hover:underline">${code ? "קוד חדש" : "יצירה"}</button></td>
-                </tr>`; }).join("")}
-                </tbody></table></div>` : `<p class="text-xs text-slate-500">אין עדיין תלמידים ברשימת הכיתה.</p>`}
+            ${roster.length ? `<div class="max-h-96 overflow-y-auto rounded-xl border border-emerald-100 bg-white">
+                <table class="w-full text-sm">
+                    <thead class="sticky top-0 bg-emerald-100/90 text-emerald-950 text-xs">
+                        <tr><th class="py-2 px-3 text-right w-10">#</th><th class="py-2 px-3 text-right">שם התלמיד/ה</th><th class="py-2 px-3 text-center">קוד אישי</th><th class="py-2 px-3 text-center w-28">פעולה</th></tr>
+                    </thead>
+                    <tbody>
+                    ${roster.map((n, i) => { const code = codeForName(c, n); return `<tr class="border-t border-slate-100 ${i % 2 ? "bg-slate-50/60" : ""}">
+                        <td class="py-2 px-3 text-xs text-slate-500">${i + 1}</td>
+                        <td class="py-2 px-3 font-bold text-slate-900">${escapeHtml(n)}</td>
+                        <td class="py-2 px-3 text-center">${code ? `<span class="inline-block px-2.5 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 font-mono font-black tracking-[0.2em] text-emerald-900" dir="ltr">${escapeHtml(code)}</span>` : '<span class="text-xs text-slate-400">אין קוד</span>'}</td>
+                        <td class="py-2 px-3 text-center"><button type="button" onclick="generateStudentCodes('${cid}', '${escapeJs(n)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${code ? "bg-white border border-slate-300 text-slate-700 hover:bg-slate-50" : "bg-emerald-600 text-white hover:bg-emerald-700"}">${code ? "קוד חדש" : "יצירה"}</button></td>
+                    </tr>`; }).join("")}
+                    </tbody>
+                </table></div>` : `<p class="text-xs text-slate-500">אין עדיין תלמידים ברשימת הכיתה. הוסיפו שמות ברשימה למטה.</p>`}
+            <p class="text-[11px] text-slate-600">הקוד משמש רק לכניסה לאזור האישי (לא לכניסה למבחן). חלקו לכל תלמיד את הקוד שלו בלבד.</p>
         </div>`;
+        refreshCodesButton(cid);
     }
-    async function generateStudentCodes(cid, onlyName) {
+    function regenerateAllStudentCodes(cid) {
+        if (kbRegenConfirm !== cid) { kbRegenConfirm = cid; renderStudentCodesPanel(cid); setTimeout(() => { if (kbRegenConfirm === cid) { kbRegenConfirm = ""; renderStudentCodesPanel(cid); } }, 6000); return; }
+        kbRegenConfirm = "";
+        const c = systemState.classes.find(x => x.id === cid); if (!c) return;
+        generateStudentCodes(cid, null, (c.roster || []).slice());
+    }
+    async function generateStudentCodes(cid, onlyName, namesOverride) {
         const c = systemState.classes.find(x => x.id === cid);
         if (!c) return;
         let list = classCodesOf(c).filter(x => (c.roster || []).includes(x.name));
-        const names = onlyName ? [onlyName] : (c.roster || []).filter(n => !codeForName(c, n));
+        const names = namesOverride || (onlyName ? [onlyName] : (c.roster || []).filter(n => !codeForName(c, n)));
+        if (!names.length) return;
         const used = new Set(list.map(x => x.code));
+        const oldPaths = [];
         for (const n of names) {
             const old = list.find(x => x.name === n);
-            if (old && Cloud.enabled()) { try { await Cloud.req("DELETE", `studentResults/${cid}/${await personalKey(cid, n, old.code)}`); } catch (e) {} }
+            if (old) oldPaths.push(`studentResults/${cid}/${await personalKey(cid, n, old.code)}`);
             let code; do { code = newPersonalCode(); } while (used.has(code)); used.add(code);
             list = list.filter(x => x.name !== n).concat([{ name: n, code }]);
         }
         c.studentCodes = list;
+        kbOpenCodePanels.add(cid);
+        renderStudentCodesPanel(cid);              // show the new codes at once, in place
         saveSystemState();
         if (Cloud.enabled()) {
             let failed = 0;
-            for (const n of names) {
+            for (const pth of oldPaths) { try { await Cloud.req("DELETE", pth); } catch (e) {} }
+            await Promise.all(names.map(async n => {
                 try { await Cloud.req("PUT", `studentResults/${cid}/${await personalKey(cid, n, codeForName(c, n))}/profile`, { name: n, className: c.name }); }
                 catch (e) { failed++; }
-            }
-            if (failed) showToast("הקודים נשמרו, אבל השרת לא אישר יצירת אזור אישי. ייתכן שצריך לעדכן את חוקי האבטחה של השרת.", "error");
+            }));
+            if (failed) showToast("הקודים נשמרו, אבל השרת לא אישר יצירת אזור אישי לחלק מהתלמידים. נסו שוב.", "error");
         }
-        kbResultsSig = {}; scheduleResultsSync(true);
-        showToast(onlyName ? `נוצר קוד חדש ל${onlyName}` : `נוצרו ${names.length} קודים אישיים`, "success");
-        renderStudentCodesPanel(cid);
-        try { renderDashboard(); setTimeout(() => openStudentCodesPanel(cid), 50); } catch (e) {}
+        kbResultsSig = {}; kbResultsCleaned = {}; scheduleResultsSync(true);
+        showToast(onlyName ? `נוצר קוד ל${onlyName}` : `נוצרו ${names.length} קודים אישיים`, "success");
+    }
+    async function downloadStudentCodesExcel(cid) {
+        const c = systemState.classes.find(x => x.id === cid); if (!c) return;
+        const rows = studentCodesRows(c);
+        const link = location.origin + location.pathname;
+        const aoa = [["#", "שם התלמיד/ה", "קוד אישי", "כיתה", "קוד כיתה"]].concat(rows.map((r, i) => [i + 1, r.name, r.code, c.name, c.code]));
+        const fname = `קודים אישיים - כיתה ${String(c.name).replace(/[\\/:*?"<>|']/g, "")}.xlsx`;
+        try {
+            if (typeof XLSX === "undefined") await loadExternalScript("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js");
+            const ws = XLSX.utils.aoa_to_sheet(aoa.concat([[], ["כניסה לאזור האישי:", link]]));
+            ws["!cols"] = [{ wch: 5 }, { wch: 26 }, { wch: 12 }, { wch: 10 }, { wch: 10 }];
+            const wb = XLSX.utils.book_new();
+            wb.Workbook = { Views: [{ RTL: true }] };
+            XLSX.utils.book_append_sheet(wb, ws, "קודים אישיים");
+            XLSX.writeFile(wb, fname);
+        } catch (e) {
+            // no internet for the library: fall back to a CSV that Excel opens
+            const csv = "﻿" + aoa.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+            a.download = fname.replace(/\.xlsx$/, ".csv"); document.body.appendChild(a); a.click(); a.remove();
+        }
+        showToast("הקובץ ירד למחשב", "success");
     }
     function studentCodesRows(c) { return (c.roster || []).filter(n => codeForName(c, n)).map(n => ({ name: n, code: codeForName(c, n) })); }
     function copyStudentCodes(cid) {
@@ -7371,6 +7424,15 @@
         Cloud.saveSubmission = function (sub, withAudio) { const r = orig(sub, withAudio); if (withAudio === false) scheduleResultsSync(true); return r; };
     })();
 
+    (function keepCodesPanelsOpen() {
+        const orig = window.renderDashboardClasses;
+        if (typeof orig !== "function") return;
+        window.renderDashboardClasses = function () {
+            const r = orig.apply(this, arguments);
+            kbOpenCodePanels.forEach(cid => { if (document.getElementById("studentCodesPanel_" + cid)) renderStudentCodesPanel(cid); });
+            return r;
+        };
+    })();
     // ----- student: personal area -----
     let portalChoices = [];
     function openStudentPortal() {
