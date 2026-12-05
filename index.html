@@ -2842,7 +2842,9 @@
             const doneRec = Object.keys(activeExamSession.part2Recordings).length;
 
             document.getElementById("submitConfirmSummaryText").textContent =
-                `עניתם על ${answeredQ} מתוך ${totalQ} שאלות בפרק א', והקלטתם ${doneRec} מתוך ${totalRec} תשובות בפרק ב'. האם להגיש כעת?`;
+                `עניתם על ${answeredQ} מתוך ${totalQ} שאלות בפרק א', והקלטתם ${doneRec} מתוך ${totalRec} תשובות בפרק ב'.`
+                + ((answeredQ < totalQ || doneRec < totalRec) ? " הציון יחושב רק לפי מה שהשלמתם – שאלה או הקלטה חסרה לא תקבל נקודות, ולא תוכלו לחזור למבחן אחרי ההגשה." : "")
+                + " האם להגיש כעת?";
             document.getElementById("submitConfirmModal").classList.remove("hidden");
         }
 
