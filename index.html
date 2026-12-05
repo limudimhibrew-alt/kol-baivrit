@@ -455,6 +455,15 @@
                     </div>
                 </div>
 
+                <!-- Vocabulary helper shown right above the recording tasks -->
+                <div id="part2VocabStrip" class="hidden rounded-2xl border-2 border-amber-200 bg-gradient-to-br from-amber-50 to-orange-50/60 p-3 md:p-4 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="text-sm md:text-base font-black text-amber-950">📝 מילות עזר להקלטה <span class="text-xs font-bold text-amber-800" dir="rtl" lang="ar">• كلمات مساعدة للتسجيل</span></h4>
+                        <span class="text-[11px] font-bold text-amber-800">נסו להשתמש בכמה מהמילים בתשובה שלכם</span>
+                    </div>
+                    <div id="part2VocabChips" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2"></div>
+                </div>
+
                 <!-- Part B Spoken Recording Questions (Audio Recording Only - No Text Typing or Transcript) -->
                 <div id="part2QuestionsContainer" class="space-y-4"></div>
 
@@ -2336,6 +2345,19 @@
             }).join("");
 
             // Render Vocab Bank
+            {
+                const strip = document.getElementById("part2VocabStrip");
+                const chips = document.getElementById("part2VocabChips");
+                const vb = ex.vocabBank || [];
+                if (strip && chips) {
+                    strip.classList.toggle("hidden", !vb.length);
+                    chips.innerHTML = vb.map(item => `
+                        <div class="rounded-xl bg-white border border-amber-200 px-3 py-2 text-center shadow-2xs">
+                            <div class="text-sm md:text-base font-extrabold text-slate-900 leading-snug">${escapeHtml(item.he)}</div>
+                            <div class="text-xs font-bold text-amber-900 leading-snug" dir="rtl" lang="ar">${escapeHtml(item.ar || "")}</div>
+                        </div>`).join("");
+                }
+            }
             const vGrid = document.getElementById("vocabCardsGrid");
             vGrid.innerHTML = (ex.vocabBank || []).map((item, vIdx) => `
                 <div class="text-right p-3.5 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50/70 border border-amber-200 flex flex-col justify-between gap-1.5">
