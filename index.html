@@ -98,6 +98,9 @@
         .kb-sparkle{display:inline-block;animation:kbSparkle 2.6s ease-in-out infinite}
         @keyframes kbSparkle{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(1.35) rotate(20deg);opacity:.75}}
 
+        .kb-contact-pill{display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .8rem;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(253,224,71,.55);color:#fff;font-weight:800;font-size:12px;text-decoration:none;transition:background .2s,transform .2s}
+        .kb-contact-pill:hover{background:rgba(255,255,255,.26);transform:translateY(-1px)}
+        .kb-contact-wa{border-color:rgba(134,239,172,.7)}
         .kb-footer{background:radial-gradient(ellipse at 50% 0%,#5b21b6 0%,#3b0d78 45%,#2a0857 100%)}
         .kb-footer-logo-wrap{position:relative;display:flex;align-items:center;justify-content:center;max-width:100%}
         .kb-footer-logo{position:relative;object-fit:contain!important;-webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect;animation:kbLogoInOut 7s cubic-bezier(.4,0,.2,1) infinite,kbGoldGlow 7s ease-in-out infinite}
@@ -724,11 +727,12 @@
                 <div id="teacherSelfRegisterBox" class="hidden space-y-2.5 p-3.5 rounded-2xl bg-teal-50/70 border border-teal-200">
                     <p class="text-xs font-extrabold text-teal-950">יצירת חשבון מורה עצמאי:</p>
                     <input type="text" id="regTeacherFullName" placeholder="שם מלא של המורה" class="w-full px-3 py-2 rounded-xl border border-teal-300 bg-white text-xs">
-                    <input type="text" id="regTeacherUsername" placeholder="בחרו שם משתמש" class="w-full px-3 py-2 rounded-xl border border-teal-300 bg-white text-xs">
-                    <input type="password" id="regTeacherPassword" placeholder="בחרו סיסמה (לפחות 4 תווים)" class="w-full px-3 py-2 rounded-xl border border-teal-300 bg-white text-xs">
+                    <input type="text" id="regTeacherUsername" placeholder="כתובת מייל" class="w-full px-3 py-2 rounded-xl border border-teal-300 bg-white text-xs">
+                    <input type="password" id="regTeacherPassword" placeholder="בחרו סיסמה (לפחות 8 תווים)" class="w-full px-3 py-2 rounded-xl border border-teal-300 bg-white text-xs">
                     <button type="button" onclick="registerIndependentTeacher()" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs transition">
-                        יצירת חשבון מורה וכניסה למערכת
+                        יצירת חשבון מורה
                     </button>
+                    <p class="text-[11px] text-teal-900 leading-snug">אחרי ההרשמה החשבון ממתין לאישור מנהלת המערכת. לשאלות: מייס עודה <a href="tel:+972526354007" dir="ltr" class="font-extrabold underline">052-6354007</a> · <a href="https://wa.me/972526354007" target="_blank" rel="noopener" class="font-extrabold underline">וואטסאפ</a></p>
                 </div>
 
                 <div id="standardLoginFormFields" class="space-y-3">
@@ -1473,6 +1477,11 @@
         <span class="kb-footer-shine"></span>
         <div class="relative max-w-6xl mx-auto px-4 py-3 flex flex-col items-center gap-1 text-center">
             <div class="kb-footer-logo-wrap"><img id="footerLogoImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="לוגו מייס עודה - חוכמה, תבונה ודעת" onerror="handleFooterLogoImgError(this)" class="kb-footer-logo h-16 md:h-20 w-auto max-w-full"></div>
+            <div id="footerContact" class="flex flex-wrap items-center justify-center gap-2 my-1">
+                <a href="tel:+972526354007" class="kb-contact-pill" dir="ltr">📞 052-6354007</a>
+                <a href="https://wa.me/972526354007" target="_blank" rel="noopener" class="kb-contact-pill kb-contact-wa">💬 וואטסאפ</a>
+                <span class="text-[11px] md:text-xs font-bold text-purple-100">לפרטים ולפתיחת חשבון מורה: מייס עודה</span>
+            </div>
             <p id="footerCopyrightTitle" class="text-[11px] md:text-xs font-extrabold text-white">
                 © 2026 מייס עודה. כל הזכויות שמורות.
             </p>
