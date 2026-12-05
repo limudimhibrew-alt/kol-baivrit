@@ -89,6 +89,9 @@
     </script>
 
     <style id="teacher-tools-extra">
+        .kb-school-banner img{max-height:280px}
+        .kb-banner-pop{animation:kbFadeUp .6s cubic-bezier(.2,.7,.2,1) both}
+
         .kb-tagline{font-size:15px;font-weight:800;color:#3b0764;line-height:1.35;letter-spacing:0}
         @media (min-width:768px){.kb-tagline{font-size:17px}}
 
@@ -246,7 +249,7 @@
     </nav>
 
     <!-- Dynamic Hero Banner -->
-    <div id="heroBannerWrapper" class="w-full max-w-6xl mx-auto px-4 pt-4">
+    <div id="heroBannerWrapper" class="hidden w-full max-w-6xl mx-auto px-4 pt-4">
         <div class="kb-banner relative w-full rounded-2xl overflow-hidden shadow-sm border border-purple-100 bg-white kb-anim" style="--d:0ms">
             <img id="heroBannerImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="תיכון אלכרמה המדעי חיפה" onerror="handleHeroBannerImgError(this)" class="kb-banner-img w-full h-full object-cover object-center transition-all">
             <div id="heroBannerOverlay" class="hidden absolute inset-0 bg-gradient-to-t from-slate-900/75 via-slate-900/25 to-transparent flex flex-col justify-end p-5 text-white">
@@ -258,6 +261,12 @@
 
     <!-- MAIN CONTENT CONTAINER -->
     <main class="flex-1 w-full max-w-6xl mx-auto px-4 pt-5 pb-2">
+        <!-- School banner of the student's teacher: shown after the code is entered -->
+        <div id="schoolBannerSlot" class="hidden mb-4">
+            <div class="kb-school-banner rounded-2xl overflow-hidden border border-purple-100 shadow-sm" style="background:linear-gradient(90deg,#f3e8ff,#faf5ff,#f3e8ff)">
+                <img id="schoolBannerImg" alt="באנר בית הספר" class="block w-full h-auto object-contain">
+            </div>
+        </div>
 
         <!-- ========================================================= -->
         <!-- VIEW 1: STUDENT LOGIN & WELCOME                           -->
@@ -6651,7 +6660,8 @@
                 id: m.classId, name: m.name, code: code || m.code || "", grade: m.grade, cefr: m.cefr,
                 durationMinutes: m.durationMinutes || 30, roster: Array.isArray(m.roster) ? m.roster : [],
                 assignMode: m.assignMode || "auto", examAssignments: map,
-                excludedExamIds: Array.isArray(m.excludedExamIds) ? m.excludedExamIds : []
+                excludedExamIds: Array.isArray(m.excludedExamIds) ? m.excludedExamIds : [],
+                schoolBanner: m.schoolBanner || ""
             };
             const i = systemState.classes.findIndex(c => c.id === cls.id);
             if (i >= 0) systemState.classes[i] = Object.assign({}, systemState.classes[i], cls); else systemState.classes.push(cls);
@@ -6840,7 +6850,8 @@
                     if (prev.code && prev.code !== c.code) await this.req("DELETE", `classCodes/${encodeURIComponent(prev.code)}`).catch(() => {});
                     if (c.code) await this.req("PUT", `classCodes/${encodeURIComponent(c.code)}`, {
                         classId: c.id, name: c.name, grade: c.grade, cefr: c.cefr, durationMinutes: c.durationMinutes || 30,
-                        roster: c.roster || [], assignMode: c.assignMode || "auto", examAssignments: doc.examAssignments || [], excludedExamIds: c.excludedExamIds || []
+                        roster: c.roster || [], assignMode: c.assignMode || "auto", examAssignments: doc.examAssignments || [], excludedExamIds: c.excludedExamIds || [],
+                        schoolBanner: c.schoolBanner || ""
                     });
                     if (prev.teacherUid && prev.teacherUid !== c.teacherUid) await this.req("DELETE", `teacherClasses/${prev.teacherUid}/${c.id}`).catch(() => {});
                     if (c.teacherUid) await this.req("PUT", `teacherClasses/${c.teacherUid}/${c.id}`, true).catch(() => {});
@@ -7767,6 +7778,120 @@
         });
         window.addEventListener("hashchange", () => { syncStaffButton(); if (wantsStaff()) { try { openStaffAuthOrDashboard(); } catch (e) {} } });
         setInterval(syncStaffButton, 1500);
+    })();
+    </script>
+
+    <script id="kb-school-banner">
+    /* ===== School banner chosen by each teacher (replaces the fixed banner) ===== */
+    (function () {
+        let current = "";
+        function slotShouldShow(sectionId) {
+            if (!current) return false;
+            if (sectionId === "studentExamView" || sectionId === "studentSubmittedView") return true;
+            if (sectionId === "studentEntryView") { const box = document.getElementById("studentSelectionBox"); return !!(box && !box.classList.contains("hidden")); }
+            return false;
+        }
+        function currentSection() {
+            return ["studentEntryView", "studentExamView", "studentSubmittedView", "studentPortalView", "staffAuthView", "staffDashboardView"]
+                .find(id => { const el = document.getElementById(id); return el && !el.classList.contains("hidden"); }) || "";
+        }
+        function refresh() {
+            const slot = document.getElementById("schoolBannerSlot");
+            if (!slot) return;
+            const show = slotShouldShow(currentSection());
+            if (show) { const img = document.getElementById("schoolBannerImg"); if (img && img.getAttribute("src") !== current) img.src = current; }
+            if (show && slot.classList.contains("hidden")) { slot.classList.remove("hidden"); slot.classList.remove("kb-banner-pop"); void slot.offsetWidth; slot.classList.add("kb-banner-pop"); }
+            if (!show) slot.classList.add("hidden");
+        }
+        window.setSchoolBanner = function (url) { current = url || ""; refresh(); };
+        async function bannerForClass(cls) {
+            if (!cls) return "";
+            if (cls.schoolBanner) return cls.schoolBanner;
+            if (cls.code && typeof Cloud !== "undefined" && Cloud.enabled()) {
+                try { const m = await Cloud.get(`classCodes/${encodeURIComponent(cls.code)}`); if (m && m.schoolBanner) { cls.schoolBanner = m.schoolBanner; return m.schoolBanner; } } catch (e) {}
+            }
+            return "";
+        }
+        const origVerify = window.verifyStudentClassCode;
+        window.verifyStudentClassCode = async function () {
+            setSchoolBanner("");
+            const r = await origVerify.apply(this, arguments);
+            try { if (typeof verifiedStudentClass !== "undefined" && verifiedStudentClass && !verifiedPracticeExam) setSchoolBanner(await bannerForClass(verifiedStudentClass)); } catch (e) {}
+            refresh();
+            return r;
+        };
+        const origChosen = window.onPracticeClassChosen;
+        window.onPracticeClassChosen = function (classId) {
+            const r = origChosen.apply(this, arguments);
+            const cls = systemState.classes.find(c => c.id === classId) || null;
+            setSchoolBanner(""); bannerForClass(cls).then(u => setSchoolBanner(u));
+            return r;
+        };
+        const origShow = window.showOnlySection;
+        window.showOnlySection = function (id) { const r = origShow.apply(this, arguments); setTimeout(refresh, 0); return r; };
+        const origBack = window.switchToStudentEntryView;
+        if (typeof origBack === "function") window.switchToStudentEntryView = function () { const r = origBack.apply(this, arguments); const box = document.getElementById("studentSelectionBox"); if (!box || box.classList.contains("hidden")) setSchoolBanner(""); else refresh(); return r; };
+
+        // ----- teacher: choose the school banner -----
+        function myClasses() { try { const ids = getTeacherAccessibleClassIds(); return systemState.classes.filter(c => ids.includes(c.id)); } catch (e) { return []; } }
+        function renderBannerCard() {
+            const grid = document.getElementById("classesCardsGrid");
+            if (!grid || !isTeacherRole()) return;
+            if (typeof isRealAdmin === "function" && isRealAdmin() && !(typeof adminActingAs === "function" && adminActingAs() === "teacher")) return;
+            let card = document.getElementById("schoolBannerCard");
+            if (!card) { card = document.createElement("div"); card.id = "schoolBannerCard"; grid.parentNode.insertBefore(card, grid); }
+            const cls = myClasses();
+            const url = (cls.find(c => c.schoolBanner) || {}).schoolBanner || "";
+            card.className = "mb-4 bg-white rounded-2xl border border-purple-200 p-4 space-y-3 shadow-2xs";
+            card.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h4 class="text-sm font-black text-purple-950">🏫 באנר בית הספר שלי</h4>
+                        <p class="text-[11px] text-slate-600">התלמידים בכיתות שלך יראו את הבאנר אחרי שיקלידו את קוד הכיתה, ובמהלך המבחן. מומלץ תמונה רחבה (למשל 2048×768).</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <label class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-extrabold cursor-pointer">${url ? "החלפת באנר" : "בחירת באנר"}<input type="file" accept="image/*" class="hidden" onchange="kbUploadSchoolBanner(this)"></label>
+                        ${url ? `<button type="button" onclick="kbRemoveSchoolBanner()" class="px-3 py-1.5 rounded-lg bg-white border border-rose-200 text-rose-700 text-xs font-bold">הסרה</button>` : ""}
+                    </div>
+                </div>
+                ${url ? `<div class="rounded-xl overflow-hidden border border-slate-200"><img src="${url}" alt="באנר בית הספר" class="block w-full h-auto object-contain"></div>`
+                      : `<div class="rounded-xl border-2 border-dashed border-purple-200 bg-purple-50/40 p-5 text-center text-xs text-slate-500">עדיין לא נבחר באנר. בלי באנר התלמידים יראו את המסך בלי תמונה.</div>`}
+                <p class="text-[11px] text-slate-500">הבאנר חל על כל הכיתות שלך (${cls.length}).</p>`;
+        }
+        function resizeToWebp(file) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.onload = () => {
+                    const w = Math.min(1600, img.naturalWidth), h = Math.round(img.naturalHeight * w / img.naturalWidth);
+                    const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+                    cv.getContext("2d").drawImage(img, 0, 0, w, h);
+                    let q = 0.82, out = cv.toDataURL("image/webp", q);
+                    if (!out.startsWith("data:image/webp")) out = cv.toDataURL("image/jpeg", q);
+                    while (out.length > 350000 && q > 0.45) { q -= 0.1; out = cv.toDataURL(out.startsWith("data:image/webp") ? "image/webp" : "image/jpeg", q); }
+                    URL.revokeObjectURL(img.src); resolve(out);
+                };
+                img.onerror = reject;
+                img.src = URL.createObjectURL(file);
+            });
+        }
+        window.kbUploadSchoolBanner = async function (input) {
+            const f = input.files && input.files[0]; input.value = "";
+            if (!f) return;
+            if (!/^image\//.test(f.type)) { showToast("יש לבחור קובץ תמונה", "error"); return; }
+            try {
+                const url = await resizeToWebp(f);
+                myClasses().forEach(c => { c.schoolBanner = url; });
+                saveSystemState(); renderBannerCard();
+                showToast("הבאנר נשמר – התלמידים יראו אותו בכניסה", "success");
+            } catch (e) { showToast("לא הצלחנו לקרוא את התמונה", "error"); }
+        };
+        window.kbRemoveSchoolBanner = function () {
+            myClasses().forEach(c => { c.schoolBanner = ""; });
+            saveSystemState(); renderBannerCard();
+            showToast("הבאנר הוסר", "info");
+        };
+        const origRender = window.renderDashboardClasses;
+        window.renderDashboardClasses = function () { const r = origRender.apply(this, arguments); try { renderBannerCard(); } catch (e) {} return r; };
     })();
     </script>
 </body>
