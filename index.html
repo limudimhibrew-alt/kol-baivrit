@@ -492,6 +492,7 @@
                 <p class="font-extrabold text-slate-900">משוב מערכת ההערכה:</p>
                 <p id="submittedFeedbackText">ההקלטות נשמרו בהצלחה ויועברו לבדיקת המורה.</p>
             </div>
+            <div id="submitDeliveryStatus" class="hidden rounded-2xl p-3 text-sm font-extrabold"></div>
 
             <button onclick="switchToStudentEntryView()" class="px-6 py-3 rounded-xl bg-gradient-to-l from-indigo-600 to-purple-600 text-white font-bold text-sm hover:opacity-95 transition shadow-sm">
                 חזרה למסך הראשי
@@ -2153,6 +2154,11 @@
         function launchExamSession(studentName, classObj, examObj, isPreview = false) {
             stopActiveExamTimer();
             stopExamListeningPassage();
+            const resume = (!isPreview && typeof findExamProgress === "function") ? findExamProgress(classObj.id, studentName) : null;
+            if (resume) {
+                const resumeExam = systemState.exams.find(e => e.id === resume.examId);
+                if (resumeExam) examObj = resumeExam;
+            }
 
             const durationSec = (classObj.durationMinutes || 30) * 60;
             activeExamSession = {
@@ -2180,8 +2186,10 @@
             renderExamContent();
             goToExamStep(1);
             showOnlySection("studentExamView");
+            if (resume && resume.examId === activeExamSession.examObj.id && typeof restoreExamProgress === "function") restoreExamProgress(resume);
             startExamCountdownTimer();
             startLiveSessionHeartbeat();
+            if (activeExamSession && activeExamSession.secondsLeft <= 0) { stopActiveExamTimer(); finalizeAndSubmitExam(); }
         }
 
         /* =====================================================================
@@ -2349,6 +2357,7 @@
             if (activeExamSession) {
                 activeExamSession.currentStep = stepNum;
                 publishLiveStudentStatus();
+                if (typeof saveExamProgress === "function") saveExamProgress();
             }
             [1, 2, 3].forEach(n => {
                 document.getElementById(`examStep${n}`).classList.toggle("hidden", n !== stepNum);
@@ -2589,6 +2598,7 @@
         function recordPart1Answer(qId, val) {
             if (!activeExamSession) return;
             activeExamSession.part1Answers[qId] = val;
+            if (typeof saveExamProgress === "function") saveExamProgress();
         }
 
         function selectFillWord(qId, word, btnEl) {
@@ -2607,12 +2617,14 @@
             current.push(word);
             activeExamSession.part1Answers[qId] = current;
             renderOrderBuiltWords(qId);
+            if (typeof saveExamProgress === "function") saveExamProgress();
         }
 
         function clearOrderWords(qId) {
             if (!activeExamSession) return;
             activeExamSession.part1Answers[qId] = [];
             renderOrderBuiltWords(qId);
+            if (typeof saveExamProgress === "function") saveExamProgress();
         }
 
         function renderOrderBuiltWords(qId) {
@@ -2780,6 +2792,7 @@
                 if (!activeExamSession) return;
                 activeExamSession.secondsLeft--;
                 updateTimerDisplay();
+                if (activeExamSession.secondsLeft % 5 === 0 && typeof saveExamProgress === "function") saveExamProgress();
                 if (activeExamSession.secondsLeft <= 0) {
                     stopActiveExamTimer();
                     showToast("זמן המשימה הסתיים! המבחן מוגש כעת.", "info");
@@ -2865,6 +2878,7 @@
             pauseYoutubeVideo();
             removeLiveStudentStatus();
             if (!activeExamSession) return;
+            if (typeof clearExamProgress === "function") clearExamProgress();
 
             const ex = activeExamSession.examObj;
             const totalQ = ex.part1Questions.length || 1;
@@ -2914,7 +2928,8 @@
                     submittedAt: new Date().toLocaleString("he-IL")
                 });
                 saveSystemState();
-                Cloud.saveSubmission(systemState.submissions[0]);
+                if (typeof deliverSubmission === "function") deliverSubmission(systemState.submissions[0]);
+                else Cloud.saveSubmission(systemState.submissions[0]);
             }
 
             document.getElementById("submittedStudentMeta").textContent = `${activeExamSession.studentName} • כיתה ${activeExamSession.classObj.name}`;
@@ -4986,6 +5001,7 @@
                 stopActiveExamTimer();
                 stopExamListeningPassage();
                 removeLiveStudentStatus();
+                if (typeof clearExamProgress === "function") clearExamProgress();
                 activeExamSession = null;
                 showOnlySection("studentEntryView");
                 showToast("המורה איפס/ה את המבחן. אפשר להתחיל מחדש.", "info");
@@ -6938,5 +6954,150 @@
             <button type="button" onclick="switchAdminMode('admin')" class="px-3 py-1 rounded-lg bg-white text-purple-800 font-extrabold">חזרה לדשבורד</button>
         </div>
     </div>
+
+    <script id="kb-reliability">
+    /* ===== Saved progress: answers survive a refresh or an accidental close ===== */
+    const KB_PROGRESS_KEY = "kb_exam_progress";
+    function saveExamProgress() {
+        const a = activeExamSession;
+        if (!a || a.isPreview || !a.classObj || !a.examObj) return;
+        try {
+            localStorage.setItem(KB_PROGRESS_KEY, JSON.stringify({
+                classId: a.classObj.id, studentName: a.studentName, examId: a.examObj.id,
+                endsAt: Date.now() + Math.max(0, a.secondsLeft) * 1000,
+                answers: a.part1Answers || {}, tabExits: a.tabExits || 0, playsUsed: a.playsUsed || 0,
+                step: a.currentStep || 1, savedAt: Date.now()
+            }));
+        } catch (e) {}
+    }
+    function clearExamProgress() { try { localStorage.removeItem(KB_PROGRESS_KEY); } catch (e) {} }
+    function findExamProgress(classId, studentName) {
+        try {
+            const p = JSON.parse(localStorage.getItem(KB_PROGRESS_KEY) || "null");
+            if (!p || p.classId !== classId || p.studentName !== studentName) return null;
+            if (Date.now() - (p.savedAt || 0) > 6 * 3600 * 1000) { clearExamProgress(); return null; } // older than 6 hours: ignore
+            return p;
+        } catch (e) { return null; }
+    }
+    function restoreExamProgress(p) {
+        const a = activeExamSession;
+        if (!a) return;
+        a.part1Answers = Object.assign({}, p.answers || {});
+        a.tabExits = p.tabExits || 0;
+        a.playsUsed = Math.min(p.playsUsed || 0, a.maxPlays || 2);
+        a.secondsLeft = Math.max(0, Math.round((p.endsAt - Date.now()) / 1000));
+        const exitEl = document.getElementById("tabExitCountNum"); if (exitEl) exitEl.textContent = String(a.tabExits);
+        (a.examObj.part1Questions || []).forEach(q => {
+            const v = a.part1Answers[q.id];
+            if (v === undefined) return;
+            if (q.type === "mcq") {
+                const inp = document.querySelector(`input[onchange="recordPart1Answer('${q.id}', ${Number(v)})"], input[onclick="recordPart1Answer('${q.id}', ${Number(v)})"]`);
+                if (inp) inp.checked = true;
+            } else if (q.type === "fill") {
+                document.querySelectorAll(`.fill-btn-${q.id}`).forEach(b => {
+                    const on = b.textContent.trim() === String(v);
+                    b.classList.toggle("border-teal-600", on); b.classList.toggle("bg-teal-50", on); b.classList.toggle("text-teal-900", on);
+                    b.classList.toggle("border-slate-200", !on); b.classList.toggle("bg-slate-50", !on);
+                });
+            } else if (q.type === "order") {
+                try { renderOrderBuiltWords(q.id); } catch (e) {}
+            }
+        });
+        try { if (typeof setListeningButtons === "function") setListeningButtons(); } catch (e) {}
+        const pb = document.getElementById("listeningPlaysRemainingBadge"); if (pb) pb.textContent = `האזנות שנותרו: ${a.maxPlays - a.playsUsed} מתוך ${a.maxPlays}`;
+        if (p.step && p.step > 1) goToExamStep(p.step);
+        updateTimerDisplay();
+        saveExamProgress();
+        showToast("המשכנו מהמקום שבו עצרתם: התשובות לפרק א' נשמרו. הקלטות צריך להקליט שוב.", "success");
+    }
+
+    /* ===== Reliable delivery: a submission is kept on this computer until the server confirms it ===== */
+    const KB_OUTBOX_KEY = "kb_outbox";
+    let kbOutboxMem = null;
+    function readOutbox() {
+        if (kbOutboxMem) return kbOutboxMem;
+        try { kbOutboxMem = JSON.parse(localStorage.getItem(KB_OUTBOX_KEY) || "[]"); } catch (e) { kbOutboxMem = []; }
+        if (!Array.isArray(kbOutboxMem)) kbOutboxMem = [];
+        return kbOutboxMem;
+    }
+    function writeOutbox() {
+        try { localStorage.setItem(KB_OUTBOX_KEY, JSON.stringify(kbOutboxMem || [])); }
+        catch (e) { // recordings too big for local storage: keep the answers at least
+            try { localStorage.setItem(KB_OUTBOX_KEY, JSON.stringify((kbOutboxMem || []).map(it => Object.assign({}, it, { sub: Object.assign({}, it.sub, { recordings: {} }), audioDone: it.audioDone })))); } catch (e2) {}
+        }
+    }
+    function setDeliveryStatus(state, extra) {
+        const el = document.getElementById("submitDeliveryStatus");
+        if (!el) return;
+        el.classList.remove("hidden", "bg-emerald-50", "text-emerald-800", "border", "border-emerald-200", "bg-amber-50", "text-amber-900", "border-amber-300", "bg-sky-50", "text-sky-900", "border-sky-200");
+        if (state === "sending") { el.classList.add("bg-sky-50", "text-sky-900", "border", "border-sky-200"); el.textContent = "⏳ שולח את המבחן למורה… נא לא לסגור את הדף."; }
+        else if (state === "ok") { el.classList.add("bg-emerald-50", "text-emerald-800", "border", "border-emerald-200"); el.textContent = "✔ המבחן התקבל אצל המורה. אפשר לסגור את הדף."; }
+        else { el.classList.add("bg-amber-50", "text-amber-900", "border", "border-amber-300"); el.textContent = "⚠ אין כרגע חיבור לשרת. המבחן שמור במחשב והמערכת מנסה לשלוח שוב אוטומטית – נא לא לסגור את הדף ולקרוא למורה." + (extra ? " (" + extra + ")" : ""); }
+    }
+    function deliverSubmission(sub) {
+        if (!sub) return;
+        if (typeof Cloud === "undefined" || !Cloud.enabled()) return; // local mode: nothing to send
+        readOutbox().push({ sub, metaDone: false, audioDone: !(sub.recordings && Object.keys(sub.recordings).length), tries: 0 });
+        writeOutbox();
+        setDeliveryStatus("sending");
+        flushOutbox();
+    }
+    let kbFlushing = false, kbRetryTimer = null;
+    async function putOnce(path, body, alreadyTried) {
+        try { await Cloud.req("PUT", path, body); return true; }
+        catch (e) {
+            // a refusal after an earlier attempt means the first write did arrive (students may not overwrite)
+            if (alreadyTried && /HTTP 40[13]/.test(String(e && e.message))) return true;
+            throw e;
+        }
+    }
+    async function flushOutbox() {
+        if (kbFlushing) return;
+        kbFlushing = true;
+        clearTimeout(kbRetryTimer);
+        const box = readOutbox();
+        let failed = false, lastErr = "";
+        for (const it of box.slice()) {
+            try {
+                await FbAuth.ensureStudentSession();
+                const sub = it.sub;
+                if (!it.metaDone) {
+                    const meta = Object.assign({}, sub); delete meta.recordings; delete meta._audioChecked;
+                    meta.uid = myUid();
+                    await putOnce(`submissions/${sub.classId}/${sub.id}`, meta, it.tries > 0);
+                    it.metaDone = true; writeOutbox();
+                }
+                if (!it.audioDone) {
+                    if (sub.recordings && Object.keys(sub.recordings).length) await putOnce(`submissionAudio/${sub.classId}/${sub.id}`, sub.recordings, it.tries > 0);
+                    it.audioDone = true; writeOutbox();
+                }
+                if (!sub.practice) {
+                    try {
+                        const key = await studentNameKey(sub.studentName);
+                        await Cloud.req("PUT", `submittedIndex/${sub.classId}/${key}`, true).catch(() => {});
+                        const cur = await Cloud.get(`examUseCounts/${sub.classId}/${sub.examId}`).catch(() => 0);
+                        await Cloud.req("PUT", `examUseCounts/${sub.classId}/${sub.examId}`, Number(cur || 0) + 1).catch(() => {});
+                    } catch (e) {}
+                }
+                box.splice(box.indexOf(it), 1); writeOutbox();
+            } catch (e) {
+                it.tries = (it.tries || 0) + 1; writeOutbox();
+                failed = true; lastErr = String((e && e.message) || e);
+                console.warn("delivery failed, will retry", e);
+            }
+        }
+        kbFlushing = false;
+        if (failed) {
+            setDeliveryStatus("retry");
+            const t = Math.min(30000, 3000 * Math.pow(2, Math.min(4, (box[0] && box[0].tries) || 1) - 1));
+            kbRetryTimer = setTimeout(flushOutbox, t);
+        } else {
+            setDeliveryStatus("ok");
+        }
+    }
+    window.addEventListener("online", () => { if (readOutbox().length) flushOutbox(); });
+    window.addEventListener("beforeunload", e => { if (readOutbox().length) { e.preventDefault(); e.returnValue = "המבחן עוד לא נשלח למורה"; return e.returnValue; } });
+    window.addEventListener("load", () => { setTimeout(() => { if (readOutbox().length && typeof Cloud !== "undefined" && Cloud.enabled()) { flushOutbox(); showToast("נמצא מבחן שעוד לא נשלח – שולח אותו כעת למורה", "info"); } }, 1500); });
+    </script>
 </body>
 </html>
