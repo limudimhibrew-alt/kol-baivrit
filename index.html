@@ -852,6 +852,9 @@
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <span id="cloudStatusBadge" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold"></span>
+                            <div class="relative">
+                                <input type="search" id="liveSearchInput" oninput="renderLiveBoard()" placeholder="🔍 חיפוש לפי שם או קוד" autocomplete="off" class="w-52 pr-3 pl-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none">
+                            </div>
                             <select id="liveClassFilter" onchange="renderLiveBoard()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white"></select>
                         </div>
                     </div>
@@ -5422,6 +5425,23 @@
             document.getElementById("liveBoardKpis").innerHTML =
                 kpi("במבחן עכשיו", inExam, "text-emerald-800") + kpi("הגישו", done, "text-indigo-700") + kpi("טרם התחילו", notStarted, "text-slate-700") + kpi("ממוצע ציונים", scored.length ? avg : "—", "text-purple-700");
 
+            // search by student name, class name, class code or personal code (KPIs above stay for the whole class)
+            const liveQ = String((document.getElementById("liveSearchInput") || {}).value || "").trim().toLowerCase();
+            const liveHint = document.getElementById("liveSearchHint");
+            if (liveQ) {
+                const qU = liveQ.toUpperCase();
+                const before = rows.length;
+                const kept = rows.filter(({ c, name }) => {
+                    const pc = (typeof codeForName === "function") ? codeForName(c, name) : "";
+                    return String(name).toLowerCase().includes(liveQ) || String(c.name || "").toLowerCase().includes(liveQ)
+                        || String(c.code || "") === liveQ || (pc && pc.toUpperCase() === qU);
+                });
+                rows.length = 0; rows.push(...kept);
+                if (!rows.length) {
+                    body.innerHTML = `<tr><td colspan="7" class="py-6 px-3 text-center text-xs text-slate-500">לא נמצא תלמיד/ה עבור "${escapeHtml(liveQ)}" (חיפוש לפי שם, שם כיתה, קוד כיתה או קוד אישי)</td></tr>`;
+                    return;
+                }
+            }
             if (!rows.length) {
                 body.innerHTML = `<tr><td colspan="7" class="py-6 px-3 text-center text-xs text-slate-400">אין עדיין תלמידים להצגה. הוסיפו רשימת תלמידים לכיתה, או המתינו שתלמידים יתחילו את המבחן.</td></tr>`;
                 return;
