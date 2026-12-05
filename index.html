@@ -263,6 +263,13 @@
                     </div>
                 </div>
             </div>
+            <div class="bg-white/90 rounded-3xl border-2 border-indigo-100 p-5 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+                <div>
+                    <h3 class="text-base font-black text-slate-900">📊 האזור האישי שלי</h3>
+                    <p class="text-xs text-slate-600">כל המבחנים והציונים שלכם במקום אחד – עם הקוד האישי מהמורה.</p>
+                </div>
+                <button onclick="openStudentPortal()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm">כניסה לאזור האישי</button>
+            </div>
         </section>
 
         <!-- ========================================================= -->
@@ -473,7 +480,8 @@
             <h2 class="text-2xl md:text-3xl font-black text-slate-900">המשימה הוגשה בהצלחה!</h2>
             <p class="text-sm text-slate-600" id="submittedStudentMeta">כל הכבוד על השלמת המשימה.</p>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center pt-2">
+            <div id="submittedLaterNotice" class="hidden rounded-2xl bg-indigo-50 border border-indigo-200 p-4 text-sm font-bold text-indigo-900">📬 הציון יפורסם על ידי המורה. אפשר יהיה לראות אותו באזור האישי שלכם.</div>
+            <div id="submittedScoresGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center pt-2">
                 <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4">
                     <p class="text-xs font-bold text-indigo-700">ציון פרק א' (האזנה)</p>
                     <p class="text-2xl font-black text-indigo-950 mt-1" id="submittedPart1Score">0 / 70</p>
@@ -494,9 +502,49 @@
             </div>
             <div id="submitDeliveryStatus" class="hidden rounded-2xl p-3 text-sm font-extrabold"></div>
 
-            <button onclick="switchToStudentEntryView()" class="px-6 py-3 rounded-xl bg-gradient-to-l from-indigo-600 to-purple-600 text-white font-bold text-sm hover:opacity-95 transition shadow-sm">
-                חזרה למסך הראשי
-            </button>
+            <div class="flex flex-wrap justify-center gap-2">
+                <button onclick="switchToStudentEntryView()" class="px-6 py-3 rounded-xl bg-gradient-to-l from-indigo-600 to-purple-600 text-white font-bold text-sm hover:opacity-95 transition shadow-sm">
+                    חזרה למסך הראשי
+                </button>
+                <button onclick="openStudentPortal()" class="px-6 py-3 rounded-xl bg-white border-2 border-indigo-200 text-indigo-800 font-bold text-sm hover:bg-indigo-50 transition">
+                    📊 לאזור האישי שלי
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 3b: STUDENT PERSONAL AREA (grades of all my exams)    -->
+        <!-- ========================================================= -->
+        <section id="studentPortalView" class="hidden max-w-3xl mx-auto space-y-5 fade-in">
+            <div class="bg-white rounded-3xl shadow-md border-2 border-indigo-100 p-6 md:p-8 space-y-4">
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-black text-slate-900">📊 האזור האישי שלי</h2>
+                        <p class="text-xs text-slate-500" dir="rtl">منطقتي الشخصية – كل الامتحانات والعلامات</p>
+                    </div>
+                    <button onclick="closeStudentPortal()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">חזרה</button>
+                </div>
+                <div id="portalLoginBox" class="space-y-3">
+                    <p class="text-sm text-slate-600">הזינו את קוד הכיתה, בחרו את השם שלכם והקלידו את <strong>הקוד האישי</strong> שקיבלתם מהמורה.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">קוד כיתה</label>
+                            <input id="portalClassCode" type="text" inputmode="numeric" onchange="portalLoadRoster()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-center font-mono font-bold tracking-wider">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">השם שלי</label>
+                            <select id="portalName" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold"><option value="">-- קודם קוד כיתה --</option></select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">קוד אישי</label>
+                            <input id="portalPersonalCode" type="text" autocomplete="off" maxlength="8" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-center font-mono font-bold tracking-widest uppercase" dir="ltr">
+                        </div>
+                    </div>
+                    <button onclick="portalLogin()" class="w-full py-3 rounded-xl bg-gradient-to-l from-indigo-600 to-purple-600 text-white font-extrabold text-sm">כניסה לאזור האישי</button>
+                    <p id="portalError" class="hidden text-sm font-bold text-rose-700"></p>
+                </div>
+                <div id="portalResultsBox" class="hidden space-y-3"></div>
+            </div>
         </section>
 
         <!-- ========================================================= -->
@@ -1045,6 +1093,18 @@
             <!-- Visibility & Scheduling Controls -->
             <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 space-y-3">
                 <h4 class="text-xs md:text-sm font-extrabold text-amber-950">בקרת הצגה, הסתרה ותזמון מועד הופעת המבחן לתלמידים</h4>
+                <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3 space-y-2">
+                    <label class="block text-xs font-extrabold text-emerald-900">📊 מתי התלמיד יראה את הציון?</label>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="editExamGradeRelease" onchange="setExamGradeRelease(this.value)" class="px-3 py-2 rounded-xl border border-emerald-300 bg-white text-xs font-bold">
+                            <option value="immediate">מיד בסיום המבחן</option>
+                            <option value="later">מאוחר יותר – אחרי שאפרסם</option>
+                        </select>
+                        <span id="editExamGradeReleaseState" class="text-xs font-bold text-slate-600"></span>
+                        <button type="button" id="editExamPublishBtn" onclick="toggleExamGradesPublished()" class="hidden px-3 py-2 rounded-xl text-xs font-extrabold"></button>
+                    </div>
+                    <p class="text-[11px] text-slate-600">הציונים מופיעים גם באזור האישי של כל תלמיד (לפי הקוד האישי שלו). ההגדרה נשמרת מיד.</p>
+                </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">מצב הופעה:</label>
@@ -1931,7 +1991,7 @@
 
         function showOnlySection(sectionId) {
             navRecord({ view: sectionId, tab: sectionId === "staffDashboardView" ? currentDashTab : null, step: sectionId === "studentExamView" && activeExamSession ? (activeExamSession.currentStep || 1) : null });
-            ["studentEntryView", "studentExamView", "studentSubmittedView", "staffAuthView", "staffDashboardView"].forEach(id => {
+            ["studentEntryView", "studentExamView", "studentSubmittedView", "studentPortalView", "staffAuthView", "staffDashboardView"].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.classList.add("hidden");
             });
@@ -2937,6 +2997,12 @@
             document.getElementById("submittedPart2Score").textContent = `${part2Score} / 30`;
             document.getElementById("submittedTotalScore").textContent = `${totalScore} / 100`;
             document.getElementById("submittedFeedbackText").textContent = feedback;
+            {
+                const later = ex.gradeRelease === "later" && !ex.gradesPublished;
+                const g = document.getElementById("submittedScoresGrid"); if (g) g.classList.toggle("hidden", later);
+                const n = document.getElementById("submittedLaterNotice"); if (n) n.classList.toggle("hidden", !later);
+                const fb = document.getElementById("submittedFeedbackText"); if (fb && later) fb.textContent = "התשובות וההקלטות נשמרו ויועברו לבדיקת המורה.";
+            }
 
             activeExamSession = null;
             showOnlySection("studentSubmittedView");
@@ -3391,6 +3457,11 @@
                         </div>
                     </div>
 
+                    ${!isAdmin || (typeof adminActingAs === "function" && adminActingAs() === "teacher") ? `
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="openStudentCodesPanel('${c.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold">🔑 קודים אישיים לאזור האישי (${asArrSafe(c.studentCodes).length}/${(c.roster || []).length})</button>
+                    </div>
+                    <div id="studentCodesPanel_${c.id}" class="hidden"></div>` : ''}
                     <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100">
                         <label class="text-xs font-bold text-slate-600">עדכון קוד כיתה:</label>
                         <input type="text" id="classCodeEdit_${c.id}" value="${escapeHtml(c.code)}" maxlength="8" class="w-28 px-2.5 py-1 rounded-lg border border-slate-300 font-mono text-xs font-bold text-indigo-900">
@@ -4006,6 +4077,7 @@
             renderEditorPart1Questions(ex);
             renderEditorPart2Prompts(ex);
             renderExamVoiceTemplate();
+            if (typeof renderGradeReleaseControls === "function") renderGradeReleaseControls(ex);
         }
 
         function renderEditorPart1Questions(ex) {
@@ -7098,6 +7170,268 @@
     window.addEventListener("online", () => { if (readOutbox().length) flushOutbox(); });
     window.addEventListener("beforeunload", e => { if (readOutbox().length) { e.preventDefault(); e.returnValue = "המבחן עוד לא נשלח למורה"; return e.returnValue; } });
     window.addEventListener("load", () => { setTimeout(() => { if (readOutbox().length && typeof Cloud !== "undefined" && Cloud.enabled()) { flushOutbox(); showToast("נמצא מבחן שעוד לא נשלח – שולח אותו כעת למורה", "info"); } }, 1500); });
+    </script>
+
+    <script id="kb-student-portal">
+    /* ===== Personal codes, grade release and the student's personal area ===== */
+    function asArrSafe(x) { return Array.isArray(x) ? x.filter(Boolean) : (x && typeof x === "object" ? Object.values(x).filter(Boolean) : []); }
+    const KB_CODE_ABC = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+    function newPersonalCode() {
+        const a = new Uint32Array(6); crypto.getRandomValues(a);
+        return Array.from(a, v => KB_CODE_ABC[v % KB_CODE_ABC.length]).join("");
+    }
+    async function personalKey(cid, name, code) {
+        return (await sha256Hex(cid + "|" + String(name).trim() + "|" + String(code).trim().toUpperCase())).slice(0, 32);
+    }
+    function classCodesOf(c) { return asArrSafe(c && c.studentCodes); }
+    function codeForName(c, name) { const r = classCodesOf(c).find(x => x.name === name); return r ? r.code : ""; }
+
+    // ----- teacher: personal codes per class -----
+    function openStudentCodesPanel(cid) {
+        const box = document.getElementById("studentCodesPanel_" + cid);
+        if (!box) return;
+        if (!box.classList.contains("hidden") && box.dataset.open === "1") { box.classList.add("hidden"); box.dataset.open = ""; return; }
+        box.dataset.open = "1"; box.classList.remove("hidden");
+        renderStudentCodesPanel(cid);
+    }
+    function renderStudentCodesPanel(cid) {
+        const box = document.getElementById("studentCodesPanel_" + cid);
+        const c = systemState.classes.find(x => x.id === cid);
+        if (!box || !c) return;
+        const roster = c.roster || [];
+        const missing = roster.filter(n => !codeForName(c, n)).length;
+        box.innerHTML = `<div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3 space-y-2">
+            <p class="text-[11px] text-slate-600">כל תלמיד מקבל קוד אישי לכניסה לאזור האישי. בלי הקוד אי אפשר לראות ציונים של אחרים. חלקו לכל תלמיד את הקוד שלו בלבד.</p>
+            <div class="flex flex-wrap gap-2">
+                ${missing ? `<button type="button" onclick="generateStudentCodes('${cid}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">יצירת קודים ל-${missing} תלמידים</button>` : ""}
+                ${roster.length - missing ? `<button type="button" onclick="printStudentCodes('${cid}')" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-emerald-800 text-xs font-bold">🖨 הדפסת פתקים לחלוקה</button>
+                <button type="button" onclick="copyStudentCodes('${cid}')" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-emerald-800 text-xs font-bold">📋 העתקת הרשימה</button>` : ""}
+            </div>
+            ${roster.length ? `<div class="max-h-72 overflow-y-auto rounded-lg border border-emerald-100 bg-white">
+                <table class="w-full text-xs"><tbody>
+                ${roster.map(n => { const code = codeForName(c, n); return `<tr class="border-b border-slate-100">
+                    <td class="py-1.5 px-2 font-bold text-slate-800">${escapeHtml(n)}</td>
+                    <td class="py-1.5 px-2 font-mono font-black tracking-widest text-emerald-800" dir="ltr">${code ? escapeHtml(code) : '<span class="text-slate-400 font-sans tracking-normal">אין קוד</span>'}</td>
+                    <td class="py-1.5 px-2 text-left"><button type="button" onclick="generateStudentCodes('${cid}', '${escapeJs(n)}')" class="text-[11px] font-bold text-indigo-700 hover:underline">${code ? "קוד חדש" : "יצירה"}</button></td>
+                </tr>`; }).join("")}
+                </tbody></table></div>` : `<p class="text-xs text-slate-500">אין עדיין תלמידים ברשימת הכיתה.</p>`}
+        </div>`;
+    }
+    async function generateStudentCodes(cid, onlyName) {
+        const c = systemState.classes.find(x => x.id === cid);
+        if (!c) return;
+        let list = classCodesOf(c).filter(x => (c.roster || []).includes(x.name));
+        const names = onlyName ? [onlyName] : (c.roster || []).filter(n => !codeForName(c, n));
+        const used = new Set(list.map(x => x.code));
+        for (const n of names) {
+            const old = list.find(x => x.name === n);
+            if (old && Cloud.enabled()) { try { await Cloud.req("DELETE", `studentResults/${cid}/${await personalKey(cid, n, old.code)}`); } catch (e) {} }
+            let code; do { code = newPersonalCode(); } while (used.has(code)); used.add(code);
+            list = list.filter(x => x.name !== n).concat([{ name: n, code }]);
+        }
+        c.studentCodes = list;
+        saveSystemState();
+        if (Cloud.enabled()) {
+            let failed = 0;
+            for (const n of names) {
+                try { await Cloud.req("PUT", `studentResults/${cid}/${await personalKey(cid, n, codeForName(c, n))}/profile`, { name: n, className: c.name }); }
+                catch (e) { failed++; }
+            }
+            if (failed) showToast("הקודים נשמרו, אבל השרת לא אישר יצירת אזור אישי. ייתכן שצריך לעדכן את חוקי האבטחה של השרת.", "error");
+        }
+        kbResultsSig = {}; scheduleResultsSync(true);
+        showToast(onlyName ? `נוצר קוד חדש ל${onlyName}` : `נוצרו ${names.length} קודים אישיים`, "success");
+        renderStudentCodesPanel(cid);
+        try { renderDashboard(); setTimeout(() => openStudentCodesPanel(cid), 50); } catch (e) {}
+    }
+    function studentCodesRows(c) { return (c.roster || []).filter(n => codeForName(c, n)).map(n => ({ name: n, code: codeForName(c, n) })); }
+    function copyStudentCodes(cid) {
+        const c = systemState.classes.find(x => x.id === cid); if (!c) return;
+        const txt = `כיתה ${c.name} – קוד כיתה ${c.code}\n` + studentCodesRows(c).map(r => `${r.name}: ${r.code}`).join("\n");
+        navigator.clipboard.writeText(txt).then(() => showToast("הרשימה הועתקה", "success"), () => showToast("ההעתקה נכשלה", "error"));
+    }
+    function printStudentCodes(cid) {
+        const c = systemState.classes.find(x => x.id === cid); if (!c) return;
+        const link = location.origin + location.pathname;
+        const slips = studentCodesRows(c).map(r => `<div class="slip"><div class="t">קול בעברית – האזור האישי</div><div class="n">${escapeHtml(r.name)}</div>
+            <div>כיתה ${escapeHtml(c.name)} • קוד כיתה: <b>${escapeHtml(c.code)}</b></div><div class="c">קוד אישי: <b dir="ltr">${escapeHtml(r.code)}</b></div><div class="l" dir="ltr">${escapeHtml(link)}</div></div>`).join("");
+        const w = window.open("", "_blank");
+        if (!w) { showToast("הדפדפן חסם את חלון ההדפסה", "error"); return; }
+        w.document.write(`<!doctype html><html dir="rtl" lang="he"><head><meta charset="utf-8"><title>קודים אישיים – ${escapeHtml(c.name)}</title><style>
+            body{font-family:Arial,sans-serif;margin:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+            .slip{border:1.5px dashed #888;border-radius:10px;padding:10px 12px;font-size:13px;break-inside:avoid}
+            .t{font-size:11px;color:#555}.n{font-size:17px;font-weight:800;margin:3px 0}.c{font-size:16px;margin-top:4px}.c b{letter-spacing:3px;font-family:monospace;font-size:19px}.l{font-size:10px;color:#666;margin-top:4px}
+            </style></head><body><div class="grid">${slips}</div><script>setTimeout(()=>print(),300)<\/script></body></html>`);
+        w.document.close();
+    }
+
+    // ----- teacher: when do students see the grade -----
+    function renderGradeReleaseControls(ex) {
+        const sel = document.getElementById("editExamGradeRelease");
+        if (!sel || !ex) return;
+        const later = ex.gradeRelease === "later";
+        sel.value = later ? "later" : "immediate";
+        const st = document.getElementById("editExamGradeReleaseState");
+        const btn = document.getElementById("editExamPublishBtn");
+        if (st) st.textContent = !later ? "התלמידים רואים את הציון מיד בסיום" : (ex.gradesPublished ? "✔ הציונים פורסמו לתלמידים" : "⏸ הציונים עדיין לא פורסמו");
+        if (btn) {
+            btn.classList.toggle("hidden", !later);
+            btn.textContent = ex.gradesPublished ? "↩ ביטול הפרסום" : "📢 פרסום הציונים לתלמידים";
+            btn.className = `px-3 py-2 rounded-xl text-xs font-extrabold ${later ? "" : "hidden"} ${ex.gradesPublished ? "bg-white border border-slate-300 text-slate-700" : "bg-emerald-600 hover:bg-emerald-700 text-white"}`;
+        }
+    }
+    function setExamGradeRelease(v) {
+        const ex = systemState.exams.find(e => e.id === editingExamId); if (!ex) return;
+        ex.gradeRelease = v === "later" ? "later" : "immediate";
+        if (ex.gradeRelease === "immediate") ex.gradesPublished = false;
+        saveSystemState(); renderGradeReleaseControls(ex); scheduleResultsSync(true);
+        showToast(ex.gradeRelease === "later" ? "התלמידים יראו את הציון רק אחרי שתפרסמי" : "התלמידים יראו את הציון מיד בסיום", "success");
+    }
+    function toggleExamGradesPublished() {
+        const ex = systemState.exams.find(e => e.id === editingExamId); if (!ex) return;
+        ex.gradesPublished = !ex.gradesPublished;
+        saveSystemState(); renderGradeReleaseControls(ex); scheduleResultsSync(true);
+        showToast(ex.gradesPublished ? "הציונים פורסמו – התלמידים יראו אותם באזור האישי" : "הפרסום בוטל – הציונים הוסתרו מהתלמידים", "success");
+    }
+
+    // ----- teacher: copy published grades to each student's personal area -----
+    let kbResultsSig = {}, kbResultsTimer = null, kbResultsBusy = false, kbResultsCleaned = {};
+    function scheduleResultsSync(soon) { clearTimeout(kbResultsTimer); kbResultsTimer = setTimeout(syncStudentResults, soon ? 1200 : 3000); }
+    async function syncStudentResults() {
+        if (kbResultsBusy) { scheduleResultsSync(); return; }
+        if (typeof Cloud === "undefined" || !Cloud.enabled() || !isTeacherRole() || !FbAuth.session || FbAuth.session.anonymous) return;
+        kbResultsBusy = true;
+        try {
+            const ids = getTeacherAccessibleClassIds();
+            for (const c of systemState.classes.filter(x => ids.includes(x.id))) {
+                const codes = classCodesOf(c);
+                if (!codes.length) continue;
+                const keyByName = {};
+                for (const r of codes) keyByName[r.name] = await personalKey(c.id, r.name, r.code);
+                const subs = (systemState.submissions || []).filter(x => x.classId === c.id && keyByName[x.studentName] && x.studentName !== undefined);
+                const wanted = {};
+                for (const sub of subs) {
+                    const ex = systemState.exams.find(e => e.id === sub.examId);
+                    const published = !ex || ex.gradeRelease !== "later" || !!ex.gradesPublished;
+                    const path = `studentResults/${c.id}/${keyByName[sub.studentName]}/r/${sub.id}`;
+                    wanted[path] = published ? {
+                        examLabel: sub.examLabel || (ex && ex.label) || "מבחן", practice: !!sub.practice, date: sub.submittedAt || "",
+                        part1: Number(sub.part1Score || 0), part2: Number(sub.part2Score || 0), total: Number(sub.totalScore || 0),
+                        status: sub.rubricStatus || "pending", feedback: sub.feedback || "", cefr: sub.cefrEstimate || sub.cefr || ""
+                    } : null;
+                }
+                // first time this session: remove entries of deleted / renamed submissions
+                if (!kbResultsCleaned[c.id]) {
+                    kbResultsCleaned[c.id] = true;
+                    for (const r of codes) {
+                        const base = `studentResults/${c.id}/${keyByName[r.name]}/r`;
+                        try {
+                            const have = await Cloud.req("GET", base, undefined, { shallow: "true" });
+                            for (const id of Object.keys(have || {})) if (!(`${base}/${id}` in wanted)) { await Cloud.req("DELETE", `${base}/${id}`).catch(() => {}); }
+                        } catch (e) {}
+                    }
+                }
+                for (const [path, val] of Object.entries(wanted)) {
+                    const sig = JSON.stringify(val);
+                    if (kbResultsSig[path] === sig) continue;
+                    try { await Cloud.req(val ? "PUT" : "DELETE", path, val || undefined); kbResultsSig[path] = sig; }
+                    catch (e) { console.warn("results sync", path, e); }
+                }
+            }
+        } finally { kbResultsBusy = false; }
+    }
+    setInterval(() => {
+        const dash = document.getElementById("staffDashboardView");
+        if (dash && !dash.classList.contains("hidden") && typeof isTeacherRole === "function" && isTeacherRole()) syncStudentResults();
+    }, 20000);
+    (function hookGradeSaves() {
+        const orig = Cloud.saveSubmission.bind(Cloud);
+        Cloud.saveSubmission = function (sub, withAudio) { const r = orig(sub, withAudio); if (withAudio === false) scheduleResultsSync(true); return r; };
+    })();
+
+    // ----- student: personal area -----
+    let portalChoices = [];
+    function openStudentPortal() {
+        showOnlySection("studentPortalView");
+        document.getElementById("portalLoginBox").classList.remove("hidden");
+        document.getElementById("portalResultsBox").classList.add("hidden");
+        document.getElementById("portalError").classList.add("hidden");
+        document.getElementById("portalPersonalCode").value = "";
+        const cc = document.getElementById("studentClassCodeInput");
+        const pc = document.getElementById("portalClassCode");
+        if (cc && cc.value && !pc.value) { pc.value = cc.value.trim(); portalLoadRoster(); }
+    }
+    function closeStudentPortal() { document.getElementById("portalResultsBox").innerHTML = ""; switchToStudentEntryView(); }
+    function portalErr(msg) { const e = document.getElementById("portalError"); e.textContent = msg; e.classList.toggle("hidden", !msg); }
+    async function portalLoadRoster() {
+        const code = document.getElementById("portalClassCode").value.trim();
+        const sel = document.getElementById("portalName");
+        portalErr(""); portalChoices = [];
+        if (!code) return;
+        sel.innerHTML = `<option value="">טוען…</option>`;
+        try {
+            await FbAuth.ensureStudentSession();
+            const m = await Cloud.get(`classCodes/${encodeURIComponent(code)}`).catch(() => null);
+            if (m && m.classId) {
+                asArrSafe(m.roster).forEach(n => portalChoices.push({ cid: m.classId, className: m.name, name: n }));
+            } else {
+                const pr = await Cloud.get(`practiceCodes/${encodeURIComponent(code)}`).catch(() => null);
+                Object.values((pr && pr.classes) || {}).forEach(c => asArrSafe(c.roster).forEach(n => portalChoices.push({ cid: c.id, className: c.name, name: n, multi: true })));
+            }
+        } catch (e) {}
+        if (!portalChoices.length) { sel.innerHTML = `<option value="">-- קוד לא נמצא --</option>`; portalErr("קוד הכיתה לא נמצא. בדקו את הקוד."); return; }
+        sel.innerHTML = `<option value="">-- בחרו את השם שלכם --</option>` + portalChoices.map((c, i) => `<option value="${i}">${escapeHtml(c.multi ? c.className + " – " + c.name : c.name)}</option>`).join("");
+    }
+    async function portalLogin() {
+        portalErr("");
+        const idx = document.getElementById("portalName").value;
+        const code = document.getElementById("portalPersonalCode").value.trim().toUpperCase();
+        if (!portalChoices.length) { await portalLoadRoster(); }
+        const ch = portalChoices[Number(idx)];
+        if (idx === "" || !ch) { portalErr("בחרו את השם שלכם."); return; }
+        if (code.length < 6) { portalErr("הקלידו את הקוד האישי (6 תווים)."); return; }
+        let data = null;
+        try {
+            await FbAuth.ensureStudentSession();
+            data = await Cloud.get(`studentResults/${ch.cid}/${await personalKey(ch.cid, ch.name, code)}`);
+        } catch (e) { data = null; }
+        if (!data || !data.profile) { portalErr("הקוד האישי לא נכון, או שהמורה עוד לא יצר/ה לכם קוד."); return; }
+        renderPortalResults(data, ch);
+    }
+    function renderPortalResults(data, ch) {
+        document.getElementById("portalLoginBox").classList.add("hidden");
+        const box = document.getElementById("portalResultsBox");
+        const rows = Object.entries(data.r || {}).map(([id, r]) => Object.assign({ id }, r)).sort((a, b) => String(b.id).localeCompare(String(a.id), "en"));
+        const real = rows.filter(r => !r.practice);
+        const avg = real.length ? Math.round(real.reduce((t, r) => t + Number(r.total || 0), 0) / real.length) : null;
+        const statusTag = r => r.status === "graded"
+            ? `<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold">✔ נבדק ע"י המורה</span>`
+            : `<span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold">ציון זמני – ההקלטות בבדיקה</span>`;
+        box.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-gradient-to-l from-indigo-50 to-purple-50 border border-indigo-100 p-4">
+                <div><div class="text-lg font-black text-slate-900">שלום ${escapeHtml(data.profile.name || ch.name)} 👋</div>
+                <div class="text-xs text-slate-600">כיתה ${escapeHtml(data.profile.className || ch.className || "")} • ${real.length} מבחנים${rows.length - real.length ? ` • ${rows.length - real.length} תרגולים` : ""}</div></div>
+                <div class="flex items-center gap-2">
+                    ${avg !== null ? `<div class="text-center px-4 py-2 rounded-xl bg-white border border-indigo-200"><div class="text-[11px] font-bold text-indigo-700">ממוצע</div><div class="text-xl font-black text-indigo-950">${avg}</div></div>` : ""}
+                    <button onclick="openStudentPortal()" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700">יציאה</button>
+                </div>
+            </div>
+            ${rows.length ? rows.map(r => `
+            <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="font-extrabold text-slate-900">${r.practice ? '<span class="px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-bold">🎯 תרגול</span> ' : ""}${escapeHtml(r.examLabel || "מבחן")}</div>
+                    <div class="text-xs text-slate-500">${escapeHtml(r.date || "")}</div>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="rounded-xl bg-indigo-50 border border-indigo-100 py-2"><div class="text-[11px] font-bold text-indigo-700">פרק א'</div><div class="font-black text-indigo-950">${Number(r.part1 || 0)} / 70</div></div>
+                    <div class="rounded-xl bg-teal-50 border border-teal-100 py-2"><div class="text-[11px] font-bold text-teal-700">פרק ב'</div><div class="font-black text-teal-950">${Number(r.part2 || 0)} / 30</div></div>
+                    <div class="rounded-xl bg-amber-50 border border-amber-200 py-2"><div class="text-[11px] font-bold text-amber-800">ציון</div><div class="text-lg font-black text-amber-950">${Number(r.total || 0)}</div></div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">${statusTag(r)}${r.cefr ? `<span class="text-[11px] text-slate-500">רמה: ${escapeHtml(r.cefr)}</span>` : ""}</div>
+                ${r.feedback ? `<p class="text-xs text-slate-700 bg-slate-50 rounded-xl p-2.5">${escapeHtml(r.feedback)}</p>` : ""}
+            </div>`).join("") : `<div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 text-center text-sm text-slate-600">עדיין אין ציונים שפורסמו. אחרי שהמורה יפרסם/תפרסם ציון, הוא יופיע כאן.</div>`}`;
+        box.classList.remove("hidden");
+    }
     </script>
 </body>
 </html>
