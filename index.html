@@ -296,6 +296,12 @@
                         <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         <span id="examTimerText">30:00</span>
                     </div>
+                    <div class="flex items-center rounded-xl border border-indigo-200 bg-indigo-50 overflow-hidden" title="הגדלה והקטנה של המסך">
+                        <button type="button" onclick="changeExamZoom(1)" class="px-3 py-1.5 text-sm font-black text-indigo-800 hover:bg-indigo-100" aria-label="הגדלה" dir="ltr">A+</button>
+                        <button type="button" onclick="changeExamZoom(0)" id="examZoomLabel" class="px-2 py-1.5 text-xs font-bold text-indigo-900 border-x border-indigo-200 hover:bg-indigo-100 min-w-[52px]" aria-label="גודל רגיל">100%</button>
+                        <button type="button" onclick="changeExamZoom(-1)" class="px-3 py-1.5 text-xs font-black text-indigo-800 hover:bg-indigo-100" aria-label="הקטנה" dir="ltr">A−</button>
+                    </div>
+                    <button type="button" onclick="openSubmitConfirmModal()" class="px-4 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs md:text-sm font-extrabold shadow-xs">⏹ סיום המבחן</button>
                 </div>
             </div>
 
@@ -2810,6 +2816,23 @@
                 publishLiveStudentStatus();
             }
         });
+
+        // ----- Screen zoom (bigger / smaller) for students, remembered on this device -----
+        const EXAM_ZOOM_LEVELS = [0.8, 0.9, 1, 1.1, 1.25, 1.4, 1.6];
+        function applyExamZoom(z) {
+            document.documentElement.style.zoom = z === 1 ? "" : String(z);
+            const lbl = document.getElementById("examZoomLabel");
+            if (lbl) lbl.textContent = Math.round(z * 100) + "%";
+        }
+        function changeExamZoom(dir) {
+            let cur = 1;
+            try { cur = parseFloat(localStorage.getItem("kb_zoom")) || 1; } catch (e) {}
+            let i = EXAM_ZOOM_LEVELS.indexOf(cur); if (i < 0) i = 2;
+            const next = dir === 0 ? 1 : EXAM_ZOOM_LEVELS[Math.max(0, Math.min(EXAM_ZOOM_LEVELS.length - 1, i + dir))];
+            try { localStorage.setItem("kb_zoom", String(next)); } catch (e) {}
+            applyExamZoom(next);
+        }
+        document.addEventListener("DOMContentLoaded", () => { try { const z = parseFloat(localStorage.getItem("kb_zoom")); if (z && z !== 1) applyExamZoom(z); } catch (e) {} });
 
         function openSubmitConfirmModal() {
             if (!activeExamSession) return;
