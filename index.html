@@ -1215,6 +1215,15 @@
                     </div>
                     <p class="text-[11px] text-slate-600">הציונים מופיעים גם באזור האישי של כל תלמיד (לפי הקוד האישי שלו). ההגדרה נשמרת מיד.</p>
                 </div>
+                <div class="rounded-xl bg-sky-50/70 border border-sky-200 p-3 flex flex-wrap items-center gap-2">
+                    <label for="editExamMaxAttempts" class="text-xs font-extrabold text-sky-900">🔁 כמה פעמים תלמיד יכול לגשת למבחן?</label>
+                    <select id="editExamMaxAttempts" onchange="setExamMaxAttempts(this.value)" class="px-3 py-2 rounded-xl border border-sky-300 bg-white text-xs font-bold">
+                        <option value="1">פעם אחת</option><option value="2">2 פעמים</option><option value="3">3 פעמים</option><option value="4">4 פעמים</option><option value="5">5 פעמים</option>
+                        <option value="6">6 פעמים</option><option value="7">7 פעמים</option><option value="8">8 פעמים</option><option value="9">9 פעמים</option><option value="10">10 פעמים</option>
+                        <option value="0">ללא הגבלה</option>
+                    </select>
+                    <span class="text-[11px] text-slate-600">כל הגשה נשמרת בנפרד בתוצאות. איפוס תלמיד מחזיר לו ניסיון אחד.</span>
+                </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">מצב הופעה:</label>
@@ -2286,18 +2295,28 @@
                 catch (e) { showToast("אין חיבור לשרת. בדקו את האינטרנט ונסו שוב.", "error"); return; }
             }
             const cls = systemState.classes.find(c => c.id === verifiedStudentClass.id) || verifiedStudentClass;
+            const attemptsLimit = ex => { const m = Number(ex && ex.maxAttempts); return Number.isFinite(m) && ex && ex.maxAttempts !== undefined && ex.maxAttempts !== "" ? m : (ex && ex.isPractice ? 0 : 1); };
+            const attemptsBlocked = async ex => {
+                if (isAdminStudentMode()) return false;
+                const limit = attemptsLimit(ex);
+                if (!limit) return false;
+                let used;
+                if (Cloud.enabled()) used = await Cloud.attemptsUsed(cls.id, studentName, ex.isPractice ? ex.id : null).catch(() => 0);
+                else used = (systemState.submissions || []).filter(sub => sub.classId === cls.id && String(sub.studentName).trim() === studentName && (ex.isPractice ? (sub.practice && sub.examId === ex.id) : !sub.practice)).length;
+                if (used >= limit) {
+                    showToast(limit === 1 ? "כבר הגשת את המבחן. אם צריך להיבחן שוב, המורה יכול/ה לאפס לך את המבחן."
+                        : `ניצלת את כל ${limit} הניסיונות במבחן הזה. אם צריך ניסיון נוסף, פנו למורה.`, "error");
+                    return true;
+                }
+                if (used > 0) showToast(`ניסיון ${used + 1} מתוך ${limit}`, "info");
+                return false;
+            };
             if (verifiedPracticeExam) {
                 const px = systemState.exams.find(e => e.id === verifiedPracticeExam.id) || verifiedPracticeExam;
                 if (!isExamCurrentlyOpen(px)) { showToast("מבחן התרגול סגור כרגע. פנו למורה.", "error"); return; }
+                if (await attemptsBlocked(px)) return;
                 launchExamSession(studentName, cls, px, isAdminStudentMode());
                 if (activeExamSession) { activeExamSession.isPractice = true; publishLiveStudentStatus(); }
-                return;
-            }
-            const alreadySubmitted = isAdminStudentMode() ? false : Cloud.enabled()
-                ? await Cloud.alreadySubmitted(cls.id, studentName)
-                : (systemState.submissions || []).some(sub => !sub.practice && sub.classId === cls.id && String(sub.studentName).trim() === studentName);
-            if (alreadySubmitted) {
-                showToast("כבר הגשת את המבחן. אם צריך להיבחן שוב, המורה יכול/ה לאפס לך את המבחן.", "error");
                 return;
             }
             if (cls.assignMode === "manual" && cls.examAssignments && cls.examAssignments[studentName]) {
@@ -2307,6 +2326,7 @@
                         showToast("המבחן שלך עוד לא פתוח. פנו למורה.", "error");
                         return;
                     }
+                    if (await attemptsBlocked(assigned)) return;
                     launchExamSession(studentName, verifiedStudentClass, assigned, isAdminStudentMode());
                     return;
                 }
@@ -2319,6 +2339,7 @@
             }
 
             const chosenExam = pickBalancedExamVersion(cls, candidates);
+            if (await attemptsBlocked(chosenExam)) return;
             launchExamSession(studentName, verifiedStudentClass, chosenExam, isAdminStudentMode());
         }
 
@@ -4345,6 +4366,14 @@
             renderEditorPart2Prompts(ex);
             renderExamVoiceTemplate();
             if (typeof renderGradeReleaseControls === "function") renderGradeReleaseControls(ex);
+            const ma = document.getElementById("editExamMaxAttempts");
+            if (ma) ma.value = String(ex.maxAttempts !== undefined && ex.maxAttempts !== "" ? Number(ex.maxAttempts) : (ex.isPractice ? 0 : 1));
+        }
+        function setExamMaxAttempts(v) {
+            const ex = systemState.exams.find(e => e.id === editingExamId); if (!ex) return;
+            ex.maxAttempts = Math.max(0, Math.min(10, Number(v) || 0));
+            saveSystemState();
+            showToast(ex.maxAttempts ? `כל תלמיד יוכל לגשת למבחן עד ${ex.maxAttempts === 1 ? "פעם אחת" : ex.maxAttempts + " פעמים"}` : "אין הגבלה על מספר הניסיונות", "success");
         }
 
         function renderEditorPart1Questions(ex) {
@@ -6709,6 +6738,30 @@
             const v = await this.get(`submittedIndex/${classId}/${key}`).catch(() => null);
             return v === true;
         },
+        // attempt markers: 1st real attempt = <key> (as before), next ones <key>_a2, <key>_a3 …; practice: <key>_p_<exam>_<n>
+        async attemptKey(classId, name, n, practiceExamId) {
+            const base = await studentNameKey(name);
+            if (practiceExamId) return `${base}_p_${String(practiceExamId).replace(/[^A-Za-z0-9_-]/g, "_")}_${n}`;
+            return n === 1 ? base : `${base}_a${n}`;
+        },
+        async attemptsUsed(classId, name, practiceExamId) {
+            let n = 0;
+            for (let i = 1; i <= 11; i++) {
+                const v = await this.get(`submittedIndex/${classId}/${await this.attemptKey(classId, name, i, practiceExamId)}`).catch(() => null);
+                if (v === true) n = i; else break;
+            }
+            return n;
+        },
+        async markAttempt(sub) {
+            const pid = sub.practice ? sub.examId : null;
+            const used = await this.attemptsUsed(sub.classId, sub.studentName, pid);
+            await this.req("PUT", `submittedIndex/${sub.classId}/${await this.attemptKey(sub.classId, sub.studentName, used + 1, pid)}`, true).catch(() => {});
+        },
+        async unmarkAttempt(sub) {
+            const pid = sub.practice ? sub.examId : null;
+            const used = await this.attemptsUsed(sub.classId, sub.studentName, pid);
+            if (used > 0) await this.req("DELETE", `submittedIndex/${sub.classId}/${await this.attemptKey(sub.classId, sub.studentName, used, pid)}`).catch(() => {});
+        },
         putLive(entry) {
             const uid = myUid();
             if (!uid) return;
@@ -6729,9 +6782,8 @@
                 meta.uid = myUid();
                 await this.put(`submissions/${sub.classId}/${sub.id}`, meta);
                 if (sub.recordings && Object.keys(sub.recordings).length) await this.put(`submissionAudio/${sub.classId}/${sub.id}`, sub.recordings);
+                this.markAttempt(sub);
                 if (!sub.practice) {
-                    const key = await studentNameKey(sub.studentName);
-                    this.put(`submittedIndex/${sub.classId}/${key}`, true);
                     try {
                         const cur = await this.get(`examUseCounts/${sub.classId}/${sub.examId}`);
                         await this.req("PUT", `examUseCounts/${sub.classId}/${sub.examId}`, Number(cur || 0) + 1);
@@ -6747,7 +6799,7 @@
             if (!sub) return;
             this.del(`submissions/${sub.classId}/${sub.id}`);
             this.del(`submissionAudio/${sub.classId}/${sub.id}`);
-            if (!sub.practice) this.del(`submittedIndex/${sub.classId}/${await studentNameKey(sub.studentName)}`);
+            this.unmarkAttempt(sub);
         },
         getSubmissionAudio(sub) { return this.get(`submissionAudio/${sub.classId}/${sub.id}`); },
 
@@ -7429,10 +7481,9 @@
                     if (sub.recordings && Object.keys(sub.recordings).length) await putOnce(`submissionAudio/${sub.classId}/${sub.id}`, sub.recordings, it.tries > 0);
                     it.audioDone = true; writeOutbox();
                 }
+                try { await Cloud.markAttempt(sub); } catch (e) {}
                 if (!sub.practice) {
                     try {
-                        const key = await studentNameKey(sub.studentName);
-                        await Cloud.req("PUT", `submittedIndex/${sub.classId}/${key}`, true).catch(() => {});
                         const cur = await Cloud.get(`examUseCounts/${sub.classId}/${sub.examId}`).catch(() => 0);
                         await Cloud.req("PUT", `examUseCounts/${sub.classId}/${sub.examId}`, Number(cur || 0) + 1).catch(() => {});
                     } catch (e) {}
