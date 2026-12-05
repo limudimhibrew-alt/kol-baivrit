@@ -240,9 +240,9 @@
                 <button id="navStudentViewBtn" onclick="switchToStudentEntryView()" class="px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold bg-gradient-to-l from-indigo-50 to-purple-50 text-indigo-800 border border-indigo-200 hover:from-indigo-100 hover:to-purple-100 transition">
                     כניסת תלמיד
                 </button>
-                <button id="navStaffViewBtn" onclick="openStaffAuthOrDashboard()" style="display:none" class="px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold bg-gradient-to-l from-teal-700 via-indigo-800 to-purple-900 text-white hover:opacity-95 transition flex items-center gap-1.5 shadow-sm">
+                <button id="navStaffViewBtn" onclick="openStaffAuthOrDashboard()" class="px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold bg-gradient-to-l from-teal-700 via-indigo-800 to-purple-900 text-white hover:opacity-95 transition flex items-center gap-1.5 shadow-sm">
                     <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"/></svg>
-                    <span>דשבורד מורים ומנהלת</span>
+                    <span id="navStaffViewLabel">כניסת מורים</span>
                 </button>
             </div>
         </div>
@@ -692,7 +692,7 @@
                 </div>
 
                 <!-- Explicit Role Mode Selector (Teacher vs Admin) -->
-                <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
+                <div id="loginModeToggleRow" class="grid grid-cols-2 gap-2 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
                     <button type="button" id="loginModeTeacherBtn" onclick="selectStaffLoginMode('teacher')" class="py-2 px-3 rounded-xl text-xs md:text-sm font-extrabold bg-white text-indigo-800 shadow-2xs transition">
                         כניסת מורה
                     </button>
@@ -7762,22 +7762,36 @@
     }
     </script>
     <script id="kb-staff-link">
-    /* Staff entry is reached through a private link (…/kol-baivrit/#staff). Students never see the button. */
+    /* Students and teachers share the main link. The site admin signs in only through a separate link: …/kol-baivrit/#admin */
     (function () {
-        function wantsStaff() { return /(^|[#&?])staff\b/i.test(location.hash + "&" + location.search); }
-        function staffActive() { try { return !!(typeof currentUserSession !== "undefined" && currentUserSession); } catch (e) { return false; } }
-        function syncStaffButton() {
-            const btn = document.getElementById("navStaffViewBtn");
-            if (!btn) return;
-            const show = wantsStaff() || staffActive();
-            btn.style.display = show ? "" : "none";
+        function wantsAdmin() { return /(^|[#&?])admin\b/i.test(location.hash + "&" + location.search); }
+        function loggedIn() { try { return !!(typeof currentUserSession !== "undefined" && currentUserSession); } catch (e) { return false; } }
+        function syncUi() {
+            const row = document.getElementById("loginModeToggleRow");
+            const adminBtn = document.getElementById("loginModeAdminBtn");
+            const admin = wantsAdmin();
+            if (row) row.classList.toggle("hidden", !admin);
+            if (adminBtn) adminBtn.classList.toggle("hidden", !admin);
+            const lbl = document.getElementById("navStaffViewLabel");
+            if (lbl) lbl.textContent = loggedIn() ? "לוח הבקרה" : (admin ? "כניסת מנהלת" : "כניסת מורים");
         }
+        const origMode = window.selectStaffLoginMode;
+        window.selectStaffLoginMode = function (mode) {
+            if (mode === "admin" && !wantsAdmin()) mode = "teacher";
+            const r = origMode.call(this, mode); syncUi(); return r;
+        };
+        const origOpen = window.openStaffAuthOrDashboard;
+        window.openStaffAuthOrDashboard = function () {
+            const r = origOpen.apply(this, arguments);
+            if (!loggedIn()) { try { selectStaffLoginMode(wantsAdmin() ? "admin" : "teacher"); } catch (e) {} }
+            syncUi(); return r;
+        };
         window.addEventListener("load", () => {
-            syncStaffButton();
-            if (wantsStaff() && !staffActive()) setTimeout(() => { try { openStaffAuthOrDashboard(); } catch (e) {} }, 400);
+            syncUi();
+            if (wantsAdmin() && !loggedIn()) setTimeout(() => { try { openStaffAuthOrDashboard(); } catch (e) {} }, 400);
         });
-        window.addEventListener("hashchange", () => { syncStaffButton(); if (wantsStaff()) { try { openStaffAuthOrDashboard(); } catch (e) {} } });
-        setInterval(syncStaffButton, 1500);
+        window.addEventListener("hashchange", () => { syncUi(); if (wantsAdmin() && !loggedIn()) { try { openStaffAuthOrDashboard(); } catch (e) {} } });
+        setInterval(syncUi, 1500);
     })();
     </script>
 
