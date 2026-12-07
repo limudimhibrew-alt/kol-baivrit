@@ -9484,46 +9484,47 @@
                     <button onclick="openStudentPortal()" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700">יציאה</button>
                 </div>
             </div>
-            ${rows.length ? rows.map(r => `
+            ${rows.length ? rows.map(r => {
+                const isB = r.examFormat === "bagrut_14386" || /14386/.test(String(r.examLabel || ""));
+                return `
             <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="font-extrabold text-slate-900">${r.practice ? '<span class="px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-bold">🎯 תרגול</span> ' : ""}${escapeHtml(r.examLabel || "מבחן")}</div>
                     <div class="text-xs text-slate-500">${escapeHtml(r.date || "")}</div>
                 </div>
                 <div class="grid grid-cols-3 gap-2 text-center">
-                    <div class="rounded-xl bg-indigo-50 border border-indigo-100 py-2"><div class="text-[11px] font-bold text-indigo-700">פרק א'</div><div class="font-black text-indigo-950">${Number(r.part1 || 0)} / 70</div></div>
-                    <div class="rounded-xl bg-teal-50 border border-teal-100 py-2"><div class="text-[11px] font-bold text-teal-700">פרק ב'</div><div class="font-black text-teal-950">${Number(r.part2 || 0)} / 30</div></div>
+                    <div class="rounded-xl bg-indigo-50 border border-indigo-100 py-2"><div class="text-[11px] font-bold text-indigo-700">פרק א'</div><div class="font-black text-indigo-950">${Number(r.part1 || 0)} / ${isB ? 50 : 70}</div></div>
+                    <div class="rounded-xl bg-teal-50 border border-teal-100 py-2"><div class="text-[11px] font-bold text-teal-700">פרק ב'</div><div class="font-black text-teal-950">${Number(r.part2 || 0)} / ${isB ? 50 : 30}</div></div>
                     <div class="rounded-xl bg-amber-50 border border-amber-200 py-2"><div class="text-[11px] font-bold text-amber-800">ציון</div><div class="text-lg font-black text-amber-950">${Number(r.total || 0)}</div></div>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">${statusTag(r)}${r.cefr ? `<span class="text-[11px] text-slate-500">רמה: ${escapeHtml(r.cefr)}</span>` : ""}</div>
                 ${r.feedback ? `<p class="text-xs text-slate-700 bg-slate-50 rounded-xl p-2.5">${escapeHtml(r.feedback)}</p>` : ""}
-            </div>`).join("") : `<div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 text-center text-sm text-slate-600">עדיין אין ציונים שפורסמו. אחרי שהמורה יפרסם/תפרסם ציון, הוא יופיע כאן.</div>`}`;
+            </div>`;
+            }).join("") : `<div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 text-center text-sm text-slate-600">עדיין אין ציונים שפורסמו. אחרי שהמורה יפרסם/תפרסם ציון, הוא יופיע כאן.</div>`}`;
         box.classList.remove("hidden");
     }
     </script>
     <script id="kb-staff-link">
-    /* Students and teachers share the main link. The site admin signs in only through a separate link: …/kol-baivrit/#admin */
+    /* Staff login exposes both Teacher and Site Admin tabs directly; #admin still auto-opens directly on the Admin tab */
     (function () {
         function wantsAdmin() { return /(^|[#&?])admin\b/i.test(location.hash + "&" + location.search); }
         function loggedIn() { try { return !!(typeof currentUserSession !== "undefined" && currentUserSession); } catch (e) { return false; } }
         function syncUi() {
             const row = document.getElementById("loginModeToggleRow");
             const adminBtn = document.getElementById("loginModeAdminBtn");
-            const admin = wantsAdmin();
-            if (row) row.classList.toggle("hidden", !admin);
-            if (adminBtn) adminBtn.classList.toggle("hidden", !admin);
+            if (row) row.classList.remove("hidden");
+            if (adminBtn) adminBtn.classList.remove("hidden");
             const lbl = document.getElementById("navStaffViewLabel");
-            if (lbl) lbl.textContent = loggedIn() ? "לוח הבקרה" : (admin ? "כניסת מנהלת" : "כניסת מורים");
+            if (lbl) lbl.textContent = loggedIn() ? "לוח הבקרה" : (wantsAdmin() ? "כניסת מנהלת" : "כניסת מורים ומנהלת");
         }
         const origMode = window.selectStaffLoginMode;
         window.selectStaffLoginMode = function (mode) {
-            if (mode === "admin" && !wantsAdmin()) mode = "teacher";
             const r = origMode.call(this, mode); syncUi(); return r;
         };
         const origOpen = window.openStaffAuthOrDashboard;
         window.openStaffAuthOrDashboard = function () {
             const r = origOpen.apply(this, arguments);
-            if (!loggedIn()) { try { selectStaffLoginMode(wantsAdmin() ? "admin" : "teacher"); } catch (e) {} }
+            if (!loggedIn() && wantsAdmin()) { try { selectStaffLoginMode("admin"); } catch (e) {} }
             syncUi(); return r;
         };
         window.addEventListener("load", () => {
