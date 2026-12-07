@@ -8339,7 +8339,7 @@
             const isBagrut = isBagrut14386Sub(sub);
             const n = isBagrut ? Math.max(prompts.length, 4) : Math.max(prompts.length, 1);
             let sum = 0, graded = 0, recheck = 0, pending = 0;
-            let p1Sum = 0, p1Graded = 0, p2Sum = 0, p2Graded = 0;
+            let p1Sum = 0, p1Graded = 0, p1Recheck = 0, p2Sum = 0, p2Graded = 0, p2Recheck = 0;
             for (let k = 0; k < n; k++) {
                 const e = draft[k];
                 const hasRec = recs ? normalizePromptRecordings(recs[k]).length > 0 : true;
@@ -8348,7 +8348,11 @@
                     if (isBagrut) { if (k < 2) p1Graded++; else p2Graded++; }
                     continue; // not recorded -> 0
                 }
-                if (e && e.recheck) { recheck++; continue; }
+                if (e && e.recheck) {
+                    recheck++;
+                    if (isBagrut) { if (k < 2) p1Recheck++; else p2Recheck++; }
+                    continue; // inaudible -> 0 in score calculation, flagged for teacher verification
+                }
                 const sc = rubricAnswerScore(e, k, sub);
                 if (sc === null) { pending++; continue; }
                 sum += sc; graded++;
@@ -8358,18 +8362,35 @@
                 }
             }
             const status = recheck ? "recheck" : pending ? "pending" : "graded";
+            const evaluatedCount = graded + recheck;
+            const p1Evaluated = p1Graded + p1Recheck;
+            const p2Evaluated = p2Graded + p2Recheck;
             const part1Score50 = isBagrut ? Math.min(50, Math.round((p1Sum / 2) * 0.5)) : null;
             const part2Score50 = isBagrut ? Math.min(50, Math.round((p2Sum / 2) * 0.5)) : null;
+            const provisionalP1Score50 = isBagrut && p1Evaluated > 0
+                ? Math.min(50, Math.round((p1Sum / (p1Evaluated >= 2 ? 2 : p1Evaluated)) * 0.5))
+                : null;
+            const provisionalP2Score50 = isBagrut && p2Evaluated > 0
+                ? Math.min(50, Math.round((p2Sum / (p2Evaluated >= 2 ? 2 : p2Evaluated)) * 0.5))
+                : null;
+            const provisionalScore100 = evaluatedCount > 0 ? Math.round(sum / evaluatedCount) : 0;
             return {
                 status,
                 score100: isBagrut ? Math.min(100, (part1Score50 || 0) + (part2Score50 || 0)) : Math.round(sum / n),
+                provisionalScore100,
+                evaluatedCount,
+                totalCount: n,
                 graded,
                 pending,
                 recheck,
-                p1Complete: isBagrut && p1Graded >= 2,
-                p2Complete: isBagrut && p2Graded >= 2,
+                p1Complete: isBagrut && p1Evaluated >= 2,
+                p2Complete: isBagrut && p2Evaluated >= 2,
+                p1Evaluated,
+                p2Evaluated,
                 part1Score50,
-                part2Score50
+                part2Score50,
+                provisionalP1Score50,
+                provisionalP2Score50
             };
         }
 
@@ -8380,7 +8401,7 @@
             const recs = sub.recordings || {};
             const count = Math.max((sub.prompts || []).length, ...Object.keys(recs).map(k => Number(k) + 1), 0);
             for (let k = 0; k < count; k++) {
-                const e = rubricDraft[k];
+                const e = rubricEntry(k);
                 const items = normalizePromptRecordings(recs[k]);
                 const raw = rubricRawContentScore(e, sub);
                 const sc = rubricAnswerScore(e, k, sub);
@@ -8392,7 +8413,7 @@
                         el.textContent = "0 / 100 (לא הוקלט)";
                         el.className = "px-2 py-0.5 rounded-lg bg-rose-50 border border-rose-200 text-xs font-black text-rose-700";
                     } else if (e && e.recheck) {
-                        el.textContent = "בדיקה חוזרת";
+                        el.textContent = "0 / 100 (בדיקה חוזרת)";
                         el.className = "px-2 py-0.5 rounded-lg bg-amber-50 border border-amber-200 text-xs font-black text-amber-800";
                     } else if (sc === null) {
                         el.textContent = isHalved ? "טרם נבדק (יחושב 50%)" : "טרם נבדק";
@@ -8419,10 +8440,18 @@
                 const gradedLabel = isBagrut
                     ? `✔ נבדק לפי מחוון 14386: פרק א׳ ${sum.part1Score50}/50 + פרק ב׳ ${sum.part2Score50}/50 = ${sum.score100}/100`
                     : `✔ נבדק לפי המחוון: ${sum.score100}/100 → ${Math.round(sum.score100 * 0.3)}/30`;
+                const recheckLabel = sum.pending === 0
+                    ? (isBagrut
+                        ? `⚠ נבדק (כולל הקלטה לא ברורה = 0): פרק א׳ ${sum.part1Score50}/50 + פרק ב׳ ${sum.part2Score50}/50`
+                        : `⚠ נבדק (כולל הקלטה לא ברורה = 0): ${sum.score100}/100 → ${Math.round(sum.score100 * 0.3)}/30`)
+                    : "⚠ נדרשת בדיקה חוזרת";
+                const pendingLabel = sum.evaluatedCount > 0 && !isBagrut
+                    ? `נבדקו ${sum.evaluatedCount}/${sum.totalCount} שאלות (ציון ביניים: ${Math.round(sum.provisionalScore100 * 0.3)}/30 • נותרו ${sum.pending})`
+                    : `ממתין לבדיקה (${sum.pending} תשובות טרם נבדקו)`;
                 const map = {
                     graded: [gradedLabel, "bg-emerald-50 text-emerald-800 border-emerald-200"],
-                    pending: [`ממתין לבדיקה (${sum.pending} תשובות טרם נבדקו)`, "bg-amber-50 text-amber-800 border-amber-300"],
-                    recheck: ["⚠ נדרשת בדיקה חוזרת", "bg-rose-50 text-rose-700 border-rose-200"]
+                    pending: [pendingLabel, "bg-amber-50 text-amber-800 border-amber-300"],
+                    recheck: [recheckLabel, "bg-rose-50 text-rose-700 border-rose-200"]
                 };
                 badge.textContent = map[sum.status][0];
                 badge.className = `px-2.5 py-1 rounded-lg border text-[11px] font-bold ${map[sum.status][1]}`;
@@ -8430,10 +8459,15 @@
             if (applyToPart2) {
                 if (isBagrut) {
                     if (sum.p1Complete) document.getElementById("editSubPart1Score").value = sum.part1Score50;
+                    else if (sum.provisionalP1Score50 !== null) document.getElementById("editSubPart1Score").value = sum.provisionalP1Score50;
                     if (sum.p2Complete) document.getElementById("editSubPart2Score").value = sum.part2Score50;
-                    if (sum.p1Complete || sum.p2Complete) recalcModalTotalScore();
-                } else if (sum.status === "graded") {
+                    else if (sum.provisionalP2Score50 !== null) document.getElementById("editSubPart2Score").value = sum.provisionalP2Score50;
+                    if (sum.p1Evaluated > 0 || sum.p2Evaluated > 0) recalcModalTotalScore();
+                } else if (sum.status === "graded" || (sum.status === "recheck" && sum.pending === 0)) {
                     document.getElementById("editSubPart2Score").value = Math.round(sum.score100 * 0.3);
+                    recalcModalTotalScore();
+                } else if (sum.evaluatedCount > 0) {
+                    document.getElementById("editSubPart2Score").value = Math.round(sum.provisionalScore100 * 0.3);
                     recalcModalTotalScore();
                 }
             }
@@ -8454,8 +8488,23 @@
                 btn.textContent = "⏳ בודק ב-AI...";
                 btn.classList.add("opacity-60");
             }
+            window.__lastAiEvalError = "";
             try {
-                const dur = getSubmissionPromptDurationSec(sub, k);
+                let dur = getSubmissionPromptDurationSec(sub, k);
+                if (dur === null) {
+                    let sumD = 0;
+                    for (const it of items) {
+                        if (typeof it.durationSec === "number" && it.durationSec > 0) sumD += it.durationSec;
+                        else {
+                            const p = await probeAudioDataUrlDuration(it.dataUrl);
+                            if (p && p > 0) { it.durationSec = Math.round(p * 10) / 10; sumD += it.durationSec; }
+                        }
+                    }
+                    if (sumD > 0) {
+                        dur = Math.round(sumD);
+                        rubricProbedDurations[`${sub.id}|${k}`] = { byIdx: {}, totalSec: dur };
+                    }
+                }
                 const res = await fetch("/api/evaluate-recording", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
@@ -8471,7 +8520,7 @@
                 });
                 const ct = res.headers.get("content-type") || "";
                 if (!ct.includes("application/json")) {
-                    throw new Error("בדיקת ה-AI האוטומטית פעילה דרך שרת האפליקציה. בגרסת GitHub Pages ניתן ללחוץ על 'העתק מחוון AI' לבדיקה חיצונית.");
+                    throw new Error("בדיקת ה-AI האוטומטית פעילה דרך שרת האפליקציה (AI Studio). בגרסת GitHub Pages ניתן ללחוץ על 'העתק מחוון AI' לבדיקה חיצונית.");
                 }
                 const data = await res.json();
                 if (!res.ok || !data.ok || !data.evaluation) {
@@ -8520,10 +8569,12 @@
                     updateRubricDurationBadge(sub, k);
                 }
                 updateRubricTotals(true);
-                if (!silent) showToast(`שאלה ${k + 1} נבדקה בהצלחה ב-AI לפי מחוון 14386! ✔`, "success");
+                if (!silent) showToast(`שאלה ${k + 1} נבדקה בהצלחה ב-AI לפי המחוון! ✔ (לחצו 'שמירת ציון ועדכון' לשמירה בענן)`, "success");
                 return true;
             } catch (err) {
-                if (!silent) showToast(err && err.message ? err.message : "לא ניתן להפעיל את בדיקת ה-AI כרגע.", "error");
+                const msg = err && err.message ? err.message : "לא ניתן להפעיל את בדיקת ה-AI כרגע.";
+                window.__lastAiEvalError = msg;
+                if (!silent) showToast(msg, "error");
                 return false;
             } finally {
                 const liveBtn = document.getElementById(`aiEvalBtn_${k}`);
@@ -8552,12 +8603,16 @@
             const origText = btn ? btn.textContent : "";
             if (btn) { btn.disabled = true; btn.classList.add("opacity-60"); }
             let okCount = 0;
+            let lastErr = "";
             for (let i = 0; i < indices.length; i++) {
                 const k = indices[i];
                 if (btn) btn.textContent = `⏳ בודק הקלטה ${i + 1} מתוך ${indices.length}...`;
                 const ok = await evaluateSingleRecordingWithAI(k, true);
                 if (ok) okCount++;
-                else if (i === 0) break;
+                else {
+                    lastErr = window.__lastAiEvalError || lastErr;
+                    if (i === 0 && lastErr && (lastErr.includes("GitHub Pages") || lastErr.includes("GEMINI_API_KEY"))) break;
+                }
             }
             if (btn) {
                 btn.disabled = false;
@@ -8565,12 +8620,13 @@
                 btn.classList.remove("opacity-60");
             }
             if (okCount > 0) {
+                updateRubricTotals(true);
                 const fbList = indices.map(k => rubricDraft[k] && rubricDraft[k].feedback).filter(Boolean);
                 const fbEl = document.getElementById("editSubFeedback");
                 if (fbEl && fbList.length) fbEl.value = fbList.join(" | ");
-                showToast(`נבדקו ${okCount} מתוך ${indices.length} הקלטות ב-AI לפי מחוון 14386! בדקו את הציונים ולחצו 'שמירת ציון ועדכון'.`, "success");
+                showToast(`נבדקו ${okCount} מתוך ${indices.length} הקלטות ב-AI! הציון עודכן — לחצו 'שמירת ציון ועדכון' לשמירה בענן.`, "success");
             } else {
-                showToast("לא ניתן היה להשלים את הבדיקה האוטומטית ב-AI. ניתן להשתמש בכפתור 'העתק מחוון AI' או לבדוק ידנית.", "error");
+                showToast(lastErr || "לא ניתן היה להשלים את הבדיקה האוטומטית ב-AI. ניתן להשתמש בכפתור 'העתק מחוון AI' או לבדוק ידנית.", "error");
             }
         }
 
@@ -8581,13 +8637,13 @@
             if (!sub) return false;
             const now = new Date();
             const d = now.getDate(), m = now.getMonth() + 1, y = now.getFullYear();
+            const isSameDay = (dt) => dt && !Number.isNaN(dt.getTime()) && dt.getDate() === d && dt.getMonth() + 1 === m && dt.getFullYear() === y;
+            if (sub.submittedAtMs && isSameDay(new Date(Number(sub.submittedAtMs)))) return true;
             // Check timestamp inside sub.id (e.g., sub_1733...)
             const idMatch = String(sub.id || "").match(/(\d{13})/);
-            if (idMatch) {
-                const dt = new Date(Number(idMatch[1]));
-                if (dt.getDate() === d && dt.getMonth() + 1 === m && dt.getFullYear() === y) return true;
-            }
-            const raw = String(sub.submittedAt || "");
+            if (idMatch && isSameDay(new Date(Number(idMatch[1])))) return true;
+            // Strip invisible BiDi marks injected by toLocaleString("he-IL")
+            const raw = String(sub.submittedAt || "").replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "").trim();
             if (!raw) return false;
             const pad = n => String(n).padStart(2, "0");
             const needles = [
@@ -8596,7 +8652,17 @@
                 `${y}-${pad(m)}-${pad(d)}`,
                 `${m}/${d}/${y}`, `${pad(m)}/${pad(d)}/${y}`
             ];
-            return needles.some(n => raw.includes(n));
+            if (needles.some(n => raw.includes(n))) return true;
+            const parsed = new Date(raw);
+            return isSameDay(parsed);
+        }
+
+        function isSubmissionGradeT(sub) {
+            if (!sub) return false;
+            const norm = s => String(s || "").replace(/['"״׳]/g, "").trim();
+            const cls = (systemState.classes || []).find(c => c.id === sub.classId);
+            const hay = [norm(sub.grade), norm(sub.className), cls ? norm(cls.grade) : "", cls ? norm(cls.name) : ""].join(" ");
+            return hay.includes("ט") || /^T_/i.test(String(sub.examId || ""));
         }
 
         function stopBatchAiRegrade() {
@@ -8615,9 +8681,9 @@
             const classFilter = (document.getElementById("filterSubmissionClass") || {}).value || "ALL";
             const search = ((document.getElementById("filterSubmissionSearch") || {}).value || "").trim().toLowerCase();
 
-            const targets = (systemState.submissions || []).filter(s => {
-                if (!accessible.includes(s.classId)) return false;
-                const isGradeT = String(s.grade || "").includes("ט") || String(s.className || "").includes("ט");
+            const allAccessible = (systemState.submissions || []).filter(s => accessible.includes(s.classId));
+            const targets = allAccessible.filter(s => {
+                const isGradeT = isSubmissionGradeT(s);
                 if (scope === "TODAY_T") return isGradeT && isSubmissionFromToday(s);
                 if (scope === "ALL_TODAY") return isSubmissionFromToday(s);
                 if (scope === "GRADE_T") return isGradeT;
@@ -8626,8 +8692,23 @@
                 return true;
             });
 
+            const wrap = document.getElementById("batchAiProgressWrap");
+            const txtEl = document.getElementById("batchAiProgressText");
+            const cntEl = document.getElementById("batchAiProgressCount");
+            const barEl = document.getElementById("batchAiProgressBar");
+            const logEl = document.getElementById("batchAiResultsLog");
+
             if (!targets.length) {
-                showToast("לא נמצאו הגשות תואמות לבחירה זו. נסי לבחור 'כל ההגשות של כיתה ט׳' או 'כל ההגשות המוצגות בסינון הנוכחי'.", "info");
+                const totalGradeT = allAccessible.filter(isSubmissionGradeT).length;
+                const msg = scope === "TODAY_T" && totalGradeT > 0
+                    ? `לא נמצאו הגשות מהיום עבור כיתה ט׳ (יש ${totalGradeT} הגשות של כיתה ט׳ מתאריכים קודמים — שני בתפריט ל-"כל ההגשות של כיתה ט׳" ולחצי שוב).`
+                    : "לא נמצאו הגשות תואמות לבחירה זו. נסי לבחור 'כל ההגשות של כיתה ט׳' או 'כל ההגשות המוצגות בסינון הנוכחי'.";
+                if (wrap) wrap.classList.remove("hidden");
+                if (txtEl) txtEl.textContent = msg;
+                if (cntEl) cntEl.textContent = "0/0";
+                if (barEl) barEl.style.width = "0%";
+                if (logEl) logEl.innerHTML = "";
+                showToast(msg, "info");
                 return;
             }
 
@@ -8635,11 +8716,6 @@
             batchAiCancelRequested = false;
             const runBtn = document.getElementById("batchAiRunBtn");
             const stopBtn = document.getElementById("batchAiStopBtn");
-            const wrap = document.getElementById("batchAiProgressWrap");
-            const txtEl = document.getElementById("batchAiProgressText");
-            const cntEl = document.getElementById("batchAiProgressCount");
-            const barEl = document.getElementById("batchAiProgressBar");
-            const logEl = document.getElementById("batchAiResultsLog");
             if (runBtn) { runBtn.disabled = true; runBtn.classList.add("opacity-60"); }
             if (stopBtn) stopBtn.classList.remove("hidden");
             if (wrap) wrap.classList.remove("hidden");
@@ -8650,8 +8726,10 @@
 
             for (let idx = 0; idx < targets.length; idx++) {
                 if (batchAiCancelRequested) break;
-                const sub = targets[idx];
+                const targetId = targets[idx].id;
+                const sub = (systemState.submissions || []).find(s => s.id === targetId) || targets[idx];
                 const oldTotal = Number(sub.totalScore || 0);
+                const oldP2 = Number(sub.part2Score || 0);
                 if (txtEl) txtEl.textContent = `בודק את ${sub.studentName} (כיתה ${sub.className})...`;
                 if (cntEl) cntEl.textContent = `${idx + 1}/${targets.length}`;
                 if (barEl) barEl.style.width = `${Math.round(((idx) / targets.length) * 100)}%`;
@@ -8677,46 +8755,74 @@
                         if (batchAiCancelRequested) break;
                         const items = normalizePromptRecordings(recs[k]);
                         if (!items.length) {
-                            draft[k] = Object.assign({}, draft[k] || {}, { scores: {}, feedback: "לא הוקלטה תשובה לשאלה זו (ציון 0).", durationNote: "ללא הקלטה" });
+                            draft[k] = Object.assign({}, draft[k] || {}, { scores: {}, recheck: false, feedback: "לא הוקלטה תשובה לשאלה זו (ציון 0).", durationNote: "ללא הקלטה" });
                             continue;
                         }
-                        // Ensure durations are known
+                        // Ensure durations are known and persisted for rubricAnswerScore() (< 30s halving rule)
                         let dur = getSubmissionPromptDurationSec(sub, k);
                         if (dur === null) {
                             let sumD = 0;
+                            const durs = [];
                             for (const it of items) {
-                                if (typeof it.durationSec === "number" && it.durationSec > 0) sumD += it.durationSec;
-                                else {
+                                if (typeof it.durationSec === "number" && it.durationSec > 0) {
+                                    sumD += it.durationSec;
+                                    durs.push(it.durationSec);
+                                } else {
                                     const p = await probeAudioDataUrlDuration(it.dataUrl);
-                                    if (p && p > 0) { it.durationSec = Math.round(p * 10) / 10; sumD += it.durationSec; }
+                                    if (p && p > 0) {
+                                        it.durationSec = Math.round(p * 10) / 10;
+                                        sumD += it.durationSec;
+                                        durs.push(it.durationSec);
+                                    }
                                 }
                             }
-                            if (sumD > 0) dur = Math.round(sumD);
+                            if (sumD > 0) {
+                                dur = Math.round(sumD);
+                                rubricProbedDurations[`${sub.id}|${k}`] = { byIdx: {}, totalSec: dur };
+                                if (!sub.recordingDurations || typeof sub.recordingDurations !== "object") sub.recordingDurations = {};
+                                sub.recordingDurations[k] = { count: items.length, totalSec: dur, durations: durs };
+                            }
                         }
 
-                        const res = await fetch("/api/evaluate-recording", {
-                            method: "POST",
-                            headers: { "Content-Type": "application/json" },
-                            body: JSON.stringify({
-                                audioDataUrls: items.map(it => it.dataUrl),
-                                promptText: prompts[k] || "",
-                                topicTitle: sub.chosenPersonalTopic || "",
-                                videoSummary: sub.videoMoral || "",
-                                durationSec: dur,
-                                grade: sub.grade || "",
-                                examFormat: isBagrut ? "bagrut_14386" : "standard"
-                            })
-                        });
-                        const ct = res.headers.get("content-type") || "";
-                        if (!ct.includes("application/json")) {
-                            throw new Error("בדיקת AI אוטומטית זמינה רק דרך קישור השרת (AI Studio) ולא מ-GitHub Pages.");
+                        let res = null, data = null;
+                        for (let attempt = 0; attempt < 2; attempt++) {
+                            if (attempt > 0) await new Promise(r => setTimeout(r, 3000));
+                            res = await fetch("/api/evaluate-recording", {
+                                method: "POST",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({
+                                    audioDataUrls: items.map(it => it.dataUrl),
+                                    promptText: prompts[k] || "",
+                                    topicTitle: sub.chosenPersonalTopic || "",
+                                    videoSummary: sub.videoMoral || "",
+                                    durationSec: dur,
+                                    grade: sub.grade || "",
+                                    examFormat: isBagrut ? "bagrut_14386" : "standard"
+                                })
+                            });
+                            const ct = res.headers.get("content-type") || "";
+                            if (!ct.includes("application/json")) {
+                                throw new Error("בדיקת AI אוטומטית זמינה רק דרך קישור השרת (AI Studio) ולא מ-GitHub Pages.");
+                            }
+                            data = await res.json();
+                            if (res.ok && data.ok && data.evaluation) break;
+                            if (res.status !== 503 && res.status !== 429) break;
                         }
-                        const data = await res.json();
-                        if (!res.ok || !data.ok || !data.evaluation) {
-                            throw new Error(data.error || "שגיאה בבדיקת ההקלטה");
+                        if (!res || !res.ok || !data || !data.ok || !data.evaluation) {
+                            throw new Error((data && data.error) || "שגיאה בבדיקת ההקלטה");
                         }
+                        await new Promise(r => setTimeout(r, 500));
                         const ev = data.evaluation;
-                        const entry = { scores: {}, cefr: ev.cefr || "A2", strengths: ev.strengths || "", improve: ev.improve || "", languageErrors: ev.languageErrors || "", durationNote: ev.durationNote || "", feedback: ev.feedback || "", recheck: !ev.audible };
+                        const entry = {
+                            scores: {},
+                            cefr: ev.cefr || "A2",
+                            strengths: ev.strengths || "",
+                            improve: ev.improve || "",
+                            languageErrors: ev.languageErrors || "",
+                            durationNote: ev.durationNote || "",
+                            feedback: ev.feedback || "",
+                            recheck: !ev.audible
+                        };
                         if (ev.audible) {
                             if (isBagrut) {
                                 entry.rubricMode = "14386";
@@ -8738,27 +8844,32 @@
                     }
 
                     if (!batchAiCancelRequested) {
-                        sub.rubric = draft;
-                        const rsum = computeRubricSummary(sub, draft);
-                        sub.rubricStatus = rsum.status;
-                        sub.rubricScore100 = rsum.status === "graded" ? rsum.score100 : null;
+                        const liveSub = (systemState.submissions || []).find(s => s.id === targetId) || sub;
+                        liveSub.recordings = sub.recordings;
+                        if (sub.recordingDurations) liveSub.recordingDurations = sub.recordingDurations;
+                        liveSub.rubric = draft;
+                        const rsum = computeRubricSummary(liveSub, draft);
+                        liveSub.rubricStatus = rsum.status;
+                        liveSub.rubricScore100 = rsum.pending === 0 ? rsum.score100 : null;
                         if (isBagrut) {
-                            if (rsum.p1Complete) sub.part1Score = rsum.part1Score50;
-                            if (rsum.p2Complete) sub.part2Score = rsum.part2Score50;
-                        } else if (rsum.status === "graded") {
-                            sub.part2Score = Math.round(rsum.score100 * 0.3);
+                            if (rsum.p1Complete) liveSub.part1Score = rsum.part1Score50;
+                            if (rsum.p2Complete) liveSub.part2Score = rsum.part2Score50;
+                        } else if (rsum.pending === 0) {
+                            liveSub.part2Score = Math.round(rsum.score100 * 0.3);
                         } else if (count > 0 && countRecordedPrompts(recs) === 0) {
-                            sub.part2Score = 0;
+                            liveSub.part2Score = 0;
                         }
-                        sub.totalScore = Number(sub.part1Score || 0) + Number(sub.part2Score || 0);
+                        liveSub.totalScore = Number(liveSub.part1Score || 0) + Number(liveSub.part2Score || 0);
                         const levels = Object.values(draft).map(e => e && e.cefr).filter(Boolean);
-                        if (levels.length) sub.cefrEstimate = levels.sort((a, b) => levels.filter(x => x === b).length - levels.filter(x => x === a).length)[0];
-                        if (feedbacks.length) sub.feedback = feedbacks.join(" | ");
+                        if (levels.length) liveSub.cefrEstimate = levels.sort((a, b) => levels.filter(x => x === b).length - levels.filter(x => x === a).length)[0];
+                        if (feedbacks.length) liveSub.feedback = feedbacks.join(" | ");
                         saveSystemState();
-                        Cloud.saveSubmission(sub, false);
+                        await Cloud.saveSubmission(liveSub, false);
+                        renderDashboardSubmissions();
                         updatedCount++;
+                        const recheckNote = rsum.recheck > 0 ? ` <span class="text-amber-700">(⚠ ${rsum.recheck} לא ברורה = 0)</span>` : "";
                         if (logEl) {
-                            logEl.insertAdjacentHTML("afterbegin", `<div class="rounded-xl bg-white border border-emerald-200 px-3 py-1.5 flex items-center justify-between gap-2"><span class="font-bold text-slate-900">✔ ${escapeHtml(sub.studentName)} (${escapeHtml(sub.className)})</span><span class="font-extrabold text-emerald-700">${oldTotal} → ${sub.totalScore} / 100</span></div>`);
+                            logEl.insertAdjacentHTML("afterbegin", `<div class="rounded-xl bg-white border border-emerald-200 px-3 py-1.5 flex items-center justify-between gap-2"><span class="font-bold text-slate-900">✔ ${escapeHtml(liveSub.studentName)} (${escapeHtml(liveSub.className)})${recheckNote}</span><span class="font-extrabold text-emerald-700">פרק ב׳: ${oldP2}→${liveSub.part2Score} | סופי: ${oldTotal} → ${liveSub.totalScore} / 100</span></div>`);
                         }
                     }
                 } catch (err) {
@@ -8779,7 +8890,8 @@
             if (stopBtn) stopBtn.classList.add("hidden");
             batchAiRunning = false;
             renderDashboard();
-            if (updatedCount > 0) showToast(`עודכנו בהצלחה ${updatedCount} הגשות לפי המחוונים! ✔`, "success");
+            if (updatedCount > 0) showToast(`עודכנו ונשמרו בענן ${updatedCount} הגשות לפי המחוונים! ✔`, "success");
+            else if (errorCount > 0) showToast("הבדיקה הסתיימה עם שגיאות — ראי את הפירוט ביומן הבדיקה.", "error");
         }
 
         function copyAiRubric14386Prompt() {
@@ -8824,7 +8936,7 @@
             document.getElementById("editSubTotalPreview").textContent = `${p1 + p2} / 100`;
         }
 
-        function saveEditedSubmission() {
+        async function saveEditedSubmission() {
             const sub = systemState.submissions.find(s => s.id === editingSubmissionId);
             if (!sub) return;
             const isBagrut = isBagrut14386Sub(sub);
@@ -8838,14 +8950,19 @@
             sub.rubric = JSON.parse(JSON.stringify(rubricDraft || {}));
             const rsum = computeRubricSummary(sub, sub.rubric);
             sub.rubricStatus = rsum.status;
-            sub.rubricScore100 = rsum.status === "graded" ? rsum.score100 : null;
+            sub.rubricScore100 = rsum.pending === 0 ? rsum.score100 : null;
             const levels = Object.values(sub.rubric).map(e => e && e.cefr).filter(Boolean);
             sub.cefrEstimate = levels.length ? levels.sort((a, b) => levels.filter(x => x === b).length - levels.filter(x => x === a).length)[0] : "";
             saveSystemState();
-            Cloud.saveSubmission(sub, false);
-            renderDashboard();
-            closeSubmissionDetailModal();
-            showToast("פרטי התלמיד והציון עודכנו בהצלחה!", "success");
+            try {
+                await Cloud.saveSubmission(sub, false);
+                renderDashboard();
+                closeSubmissionDetailModal();
+                showToast("פרטי התלמיד והציון עודכנו ונשמרו בענן בהצלחה! ✔", "success");
+            } catch (e) {
+                renderDashboard();
+                showToast("שמירת הציון בענן נכשלה: " + (e && e.message ? e.message : "שגיאת חיבור") + ". נסי שוב.", "error");
+            }
         }
 
         function deleteCurrentSubmission() {
@@ -9643,7 +9760,7 @@
                     } catch (e) {}
                 }
             } else {
-                this.put(`submissions/${sub.classId}/${sub.id}`, meta);
+                await this.req("PUT", `submissions/${sub.classId}/${sub.id}`, meta);
             }
         },
         async deleteSubmission(id) {
@@ -9829,7 +9946,7 @@
         },
 
         async staffRefresh() {
-            if (this.refreshing || !currentUserSession) return;
+            if (this.refreshing || !currentUserSession || (typeof batchAiRunning !== "undefined" && batchAiRunning)) return;
             this.refreshing = true;
             try {
                 const before = (systemState.submissions || []).map(s => s.id + ":" + s.totalScore + ":" + (s.rubricStatus || "")).join("|") + JSON.stringify(systemState.classes) + JSON.stringify(systemState.teachers) + JSON.stringify(systemState.exams.map(e => [e.id, e.label, e.visibility, e.startTime, e.endTime]));
