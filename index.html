@@ -11,7 +11,7 @@
     </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&family=Varela+Round&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Varela+Round&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Rubik', 'Varela Round', 'Assistant', sans-serif;
@@ -260,6 +260,147 @@
         .kb-bagrut-upload-link{display:inline-block;font-size:.75rem;font-weight:700;color:#64748b;text-decoration:underline;cursor:pointer;transition:color .15s}
         .kb-bagrut-upload-link:hover{color:#0f172a}
         .kb-bagrut-mic-quiet{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem 1rem;border-radius:.9rem;background:#f8fafc;border:1px solid #e2e8f0}
+
+        /* ===== Calm Exam Mode (Grades ט'–י"א): Heebo Font, Cover Page, Vocab Side Drawer, Single-Question Stage & Question Map ===== */
+        body.kb-exam-active{
+            background:#f4f7fb !important;
+            background-image:none !important;
+        }
+        #studentExamView,
+        #studentExamView button,
+        #studentExamView input,
+        #studentExamView select,
+        #studentExamView textarea,
+        #vocabSideDrawer,
+        #vocabSideDrawer button,
+        #vocabSideDrawer input,
+        #vocabSideFab{
+            font-family:'Heebo','Assistant','Varela Round',sans-serif !important;
+            letter-spacing:0 !important;
+        }
+        #studentExamView{
+            color:#1e293b;
+            line-height:1.7;
+        }
+
+        /* Exam Cover / Instructions Page */
+        .kb-cover-wrap{max-width:52rem;margin:0 auto}
+        .kb-cover-card{background:#ffffff;border:1px solid #e2e8f0;border-radius:1.75rem;box-shadow:0 12px 36px -14px rgba(15,23,42,.08);overflow:hidden}
+        .kb-cover-head{background:linear-gradient(135deg,#eef2ff 0%,#f8fafc 55%,#f0fdfa 100%);border-bottom:1px solid #e2e8f0;padding:1.75rem 1.5rem}
+        @media (min-width:768px){.kb-cover-head{padding:2.25rem 2.5rem}}
+        .kb-cover-kicker{font-size:.8rem;font-weight:800;color:#4338ca;letter-spacing:.02em;margin-bottom:.35rem;display:block}
+        .kb-cover-title{font-size:1.5rem;line-height:1.35;font-weight:900;color:#0f172a}
+        @media (min-width:768px){.kb-cover-title{font-size:1.85rem}}
+        .kb-cover-sub{font-size:.95rem;color:#475569;font-weight:500;margin-top:.35rem}
+        .kb-cover-meta-strip{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;margin-top:1.15rem;padding-top:1rem;border-top:1px solid rgba(148,163,184,.25);font-size:.875rem;font-weight:700;color:#334155}
+        .kb-cover-body{padding:1.5rem;display:flex;flex-direction:column;gap:1.5rem}
+        @media (min-width:768px){.kb-cover-body{padding:2rem 2.5rem}}
+        .kb-cover-parts{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+        @media (min-width:640px){.kb-cover-parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        .kb-cover-part-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:1.25rem;padding:1.15rem 1.25rem;display:flex;flex-direction:column;gap:.35rem}
+        .kb-cover-part-box.is-part-a{border-right:4px solid #4f46e5}
+        .kb-cover-part-box.is-part-b{border-right:4px solid #0d9488}
+        .kb-cover-rules{background:#fffbeb;border:1px solid #fde68a;border-radius:1.25rem;padding:1.15rem 1.35rem;display:flex;flex-direction:column;gap:.55rem}
+        .kb-cover-rule-item{display:flex;align-items:flex-start;gap:.6rem;font-size:.92rem;line-height:1.65;color:#1e293b;font-weight:500}
+        .kb-cover-rule-dot{flex:none;width:1.4rem;height:1.4rem;border-radius:.45rem;background:#fef3c7;color:#92400e;font-size:.75rem;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:.15rem}
+        .kb-cover-tools-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;padding:1rem 1.25rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:1.25rem}
+        .kb-cover-cta{width:100%;padding:1rem 1.75rem;border-radius:1.1rem;background:linear-gradient(135deg,#4f46e5 0%,#0f766e 100%);color:#ffffff;font-size:1.05rem;font-weight:800;display:flex;align-items:center;justify-content:center;gap:.6rem;box-shadow:0 10px 24px -8px rgba(79,70,229,.4);transition:transform .16s,opacity .16s}
+        .kb-cover-cta:hover{opacity:.96;transform:translateY(-1px)}
+
+        /* Calm Sticky Exam Top Bar */
+        .kb-exam-topbar{background:rgba(255,255,255,.97);border:1px solid #e2e8f0;border-radius:1.25rem;padding:.85rem 1.15rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;box-shadow:0 2px 10px -4px rgba(15,23,42,.06)}
+        .kb-topbar-btn{display:inline-flex;align-items:center;gap:.35rem;padding:.45rem .85rem;border-radius:.75rem;background:#f8fafc;border:1px solid #cbd5e1;color:#1e293b;font-size:.82rem;font-weight:700;transition:background .15s,border-color .15s}
+        .kb-topbar-btn:hover{background:#eef2ff;border-color:#a5b4fc;color:#312e81}
+        .kb-topbar-btn.is-vocab{background:#fffbeb;border-color:#fcd34d;color:#92400e}
+        .kb-topbar-btn.is-vocab:hover{background:#fef3c7}
+
+        /* 2-Column Calm Exam Workspace (RTL: Question Map Right + Focused Single-Item Stage Left) */
+        .kb-exam-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;align-items:start}
+        @media (min-width:1024px){
+            .kb-exam-workspace{grid-template-columns:270px minmax(0,1fr);gap:1.75rem}
+        }
+        .kb-exam-sidebar{min-width:0}
+        @media (min-width:1024px){
+            .kb-exam-sidebar{position:sticky;top:5.25rem}
+        }
+        .kb-exam-stage{min-width:0;display:flex;flex-direction:column;gap:1.25rem}
+
+        /* Side Question Map Card */
+        .kb-qmap-card{background:#ffffff;border:1px solid #e2e8f0;border-radius:1.35rem;padding:1.15rem;box-shadow:0 4px 18px -10px rgba(15,23,42,.07);display:flex;flex-direction:column;gap:1rem}
+        .kb-qmap-mobile-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;gap:.5rem;background:transparent;border:0;padding:0;text-align:right;cursor:pointer}
+        @media (min-width:1024px){.kb-qmap-mobile-chevron{display:none}}
+        .kb-qmap-body{display:flex;flex-direction:column;gap:.95rem}
+        .kb-qmap-body.is-mobile-collapsed{display:none}
+        @media (min-width:1024px){.kb-qmap-body.is-mobile-collapsed{display:flex}}
+        .kb-qmap-progress-track{width:100%;height:.45rem;border-radius:9999px;background:#e2e8f0;overflow:hidden}
+        .kb-qmap-progress-fill{height:100%;border-radius:9999px;background:linear-gradient(90deg,#4f46e5,#0d9488);transition:width .3s ease}
+        .kb-qmap-section-lbl{font-size:.75rem;font-weight:800;color:#475569;margin-bottom:.4rem;display:flex;align-items:center;justify-content:space-between}
+        .kb-qmap-list{display:flex;flex-direction:column;gap:.4rem}
+        .kb-qmap-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem}
+        .kb-qmap-btn{display:flex;align-items:center;justify-content:space-between;gap:.45rem;width:100%;padding:.52rem .72rem;border-radius:.8rem;border:1.5px solid #e2e8f0;background:#f8fafc;color:#334155;font-size:.82rem;font-weight:700;text-align:right;transition:all .15s;cursor:pointer}
+        .kb-qmap-btn:hover{background:#ffffff;border-color:#a5b4fc;color:#1e293b}
+        .kb-qmap-btn.is-tile{flex-direction:column;justify-content:center;gap:.1rem;padding:.48rem .25rem;text-align:center}
+        .kb-qmap-btn.is-done{background:#ecfdf5;border-color:#6ee7b7;color:#065f46}
+        .kb-qmap-btn.is-short{background:#fffbeb;border-color:#fcd34d;color:#92400e}
+        .kb-qmap-btn.is-flagged{border-color:#f59e0b;box-shadow:inset 0 0 0 1px #f59e0b}
+        .kb-qmap-btn.is-current{background:#eef2ff !important;border-color:#4f46e5 !important;color:#312e81 !important;box-shadow:0 0 0 3px rgba(79,70,229,.16)}
+        .kb-qmap-btn.is-locked{opacity:.52;cursor:not-allowed}
+        .kb-qmap-status-ic{font-size:.76rem;font-weight:900;line-height:1;flex:none}
+        .kb-qmap-legend{display:flex;flex-wrap:wrap;gap:.45rem .8rem;padding-top:.65rem;border-top:1px solid #f1f5f9;font-size:.72rem;font-weight:600;color:#64748b}
+        .kb-qmap-actions{display:flex;flex-direction:column;gap:.45rem;padding-top:.65rem;border-top:1px solid #f1f5f9}
+
+        /* Compact Calm Listening Bar (Grade ט'/י') */
+        .kb-listening-bar{background:#ffffff;border:1px solid #dbeafe;border-right:4px solid #4f46e5;border-radius:1.35rem;padding:1.1rem 1.25rem;box-shadow:0 2px 12px -6px rgba(15,23,42,.06);display:flex;flex-direction:column;gap:.85rem}
+        .kb-listening-notice-inline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem .85rem;border-radius:.85rem;background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;font-size:.82rem;font-weight:700}
+
+        /* Calm Standard Part 1 Question Card */
+        .kb-std-q-card{background:#ffffff;border:1px solid #cbd5e1;border-top:4px solid #4f46e5;border-radius:1.5rem;padding:1.5rem;box-shadow:0 8px 24px -12px rgba(15,23,42,.08);display:flex;flex-direction:column;gap:1.15rem}
+        @media (min-width:768px){.kb-std-q-card{padding:1.85rem 2rem}}
+        .kb-std-q-prompt{font-size:1.125rem;line-height:1.75;font-weight:800;color:#0f172a}
+        @media (min-width:768px){.kb-std-q-prompt{font-size:1.22rem}}
+        .kb-mcq-opt{display:flex;align-items:center;gap:.75rem;padding:.9rem 1.05rem;border-radius:1rem;border:1.5px solid #e2e8f0;background:#f8fafc;cursor:pointer;transition:all .15s;font-size:.96rem;line-height:1.55;font-weight:600;color:#1e293b}
+        .kb-mcq-opt:hover{background:#ffffff;border-color:#818cf8}
+        .kb-mcq-opt:has(input:checked){background:#eef2ff;border-color:#4f46e5;color:#1e1b4b;box-shadow:0 0 0 2px rgba(79,70,229,.12)}
+
+        /* Inline Video Rewatch Bar (shown on Part 2 questions) */
+        .kb-inline-video-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65rem;padding:.75rem 1.1rem;border-radius:1rem;background:#f0fdfa;border:1px solid #99f6e4;color:#115e59;font-size:.86rem;font-weight:700}
+        .kb-inline-video-btn{padding:.42rem .9rem;border-radius:.7rem;background:#ffffff;border:1px solid #5eead4;color:#0f766e;font-size:.82rem;font-weight:800;transition:background .15s}
+        .kb-inline-video-btn:hover{background:#ccfbf1}
+
+        /* Single-Question Stage Footer Navigation */
+        .kb-stage-footer{background:#ffffff;border:1px solid #e2e8f0;border-radius:1.25rem;padding:.9rem 1.15rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;box-shadow:0 4px 16px -10px rgba(15,23,42,.08)}
+        .kb-nav-prev-btn{padding:.68rem 1.15rem;border-radius:.9rem;background:#f8fafc;border:1.5px solid #cbd5e1;color:#334155;font-size:.9rem;font-weight:800;display:inline-flex;align-items:center;gap:.4rem;transition:all .15s}
+        .kb-nav-prev-btn:hover:not(:disabled){background:#f1f5f9;border-color:#94a3b8}
+        .kb-nav-prev-btn:disabled{opacity:.42;cursor:not-allowed}
+        .kb-nav-next-btn{padding:.72rem 1.35rem;border-radius:.9rem;background:#4f46e5;color:#ffffff;font-size:.92rem;font-weight:800;display:inline-flex;align-items:center;gap:.45rem;box-shadow:0 6px 16px -6px rgba(79,70,229,.45);transition:all .15s}
+        .kb-nav-next-btn:hover{background:#4338ca}
+        .kb-nav-next-btn.is-submit{background:linear-gradient(135deg,#059669 0%,#0f766e 100%);box-shadow:0 6px 16px -6px rgba(5,150,105,.45)}
+        .kb-nav-flag-btn{padding:.52rem .9rem;border-radius:.8rem;background:#f8fafc;border:1.5px solid #e2e8f0;color:#475569;font-size:.82rem;font-weight:700;display:inline-flex;align-items:center;gap:.35rem;transition:all .15s}
+        .kb-nav-flag-btn:hover{border-color:#f59e0b;color:#92400e;background:#fffbeb}
+        .kb-nav-flag-btn.is-flagged{background:#fef3c7;border-color:#f59e0b;color:#92400e;font-weight:800}
+
+        /* Live 30-Second Visual Recording Meter */
+        .kb-rec-meter-wrap{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.95rem;padding:.75rem 1rem;display:flex;flex-direction:column;gap:.45rem}
+        .kb-rec-meter-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-size:.8rem;font-weight:700;color:#475569}
+        .kb-rec-meter-track{width:100%;height:.55rem;border-radius:9999px;background:#e2e8f0;overflow:hidden;position:relative}
+        .kb-rec-meter-fill{height:100%;width:0%;border-radius:9999px;background:#f59e0b;transition:width .25s linear,background-color .25s ease}
+        .kb-rec-meter-fill.is-ok{background:#10b981}
+
+        /* Collapsible Side Vocabulary Drawer (Left Edge in RTL — Never Collides with Right Question Map) */
+        .kb-vocab-fab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:45;display:inline-flex;align-items:center;gap:.4rem;padding:.75rem .9rem .75rem 1rem;border-radius:0 1rem 1rem 0;background:#ffffff;border:1.5px solid #fcd34d;border-left:0;color:#92400e;font-size:.85rem;font-weight:800;box-shadow:4px 6px 20px -4px rgba(15,23,42,.15);transition:transform .18s,background .15s}
+        .kb-vocab-fab:hover{background:#fffbeb;transform:translateY(-50%) translateX(2px)}
+        .kb-vocab-backdrop{position:fixed;inset:0;z-index:55;background:rgba(15,23,42,.36);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .22s ease}
+        .kb-vocab-backdrop.is-open{opacity:1;pointer-events:auto}
+        .kb-vocab-drawer{position:fixed;top:0;bottom:0;left:0;z-index:60;width:min(92vw,370px);background:#ffffff;border-right:1px solid #e2e8f0;box-shadow:12px 0 36px -8px rgba(15,23,42,.22);display:flex;flex-direction:column;transform:translateX(-105%);transition:transform .26s cubic-bezier(.22,.8,.26,1)}
+        .kb-vocab-drawer.is-open{transform:translateX(0)}
+        .kb-vocab-drawer-head{padding:1.15rem 1.25rem;background:linear-gradient(135deg,#fffbeb 0%,#ffffff 100%);border-bottom:1px solid #fde68a;display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+        .kb-vocab-search-wrap{padding:.85rem 1.15rem;border-bottom:1px solid #f1f5f9;background:#f8fafc}
+        .kb-vocab-search{width:100%;padding:.6rem .9rem;border-radius:.8rem;border:1.5px solid #cbd5e1;background:#ffffff;font-size:.9rem;font-weight:600;color:#0f172a;outline:none}
+        .kb-vocab-search:focus{border-color:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.14)}
+        .kb-vocab-list{flex:1 1 auto;overflow-y:auto;padding:1rem 1.15rem;display:flex;flex-direction:column;gap:.55rem}
+        .kb-vocab-row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem .95rem;border-radius:.95rem;background:#ffffff;border:1px solid #e2e8f0;border-right:3px solid #f59e0b}
+        .kb-vocab-he{font-size:.96rem;font-weight:800;color:#0f172a}
+        .kb-vocab-ar{font-size:.88rem;font-weight:700;color:#92400e;text-align:left}
     </style>
 <script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
 <body class="min-h-screen flex flex-col">
@@ -425,7 +566,7 @@
         <!-- ========================================================= -->
         <!-- VIEW 2: ACTIVE STUDENT EXAM                               -->
         <!-- ========================================================= -->
-        <section id="studentExamView" class="hidden space-y-6 fade-in pb-24">
+        <section id="studentExamView" class="hidden space-y-5 fade-in pb-24">
             <div id="teacherMessageBanner" class="hidden rounded-2xl border-2 border-amber-300 bg-amber-50 p-4 flex items-start justify-between gap-3">
                 <div>
                     <p class="text-xs font-extrabold text-amber-900">📣 הודעה מהמורה</p>
@@ -434,251 +575,355 @@
                 <button type="button" onclick="document.getElementById('teacherMessageBanner').classList.add('hidden')" class="px-3 py-1 rounded-lg bg-white border border-amber-300 text-amber-900 text-xs font-bold">הבנתי</button>
             </div>
 
-
-            <!-- Sticky Exam Status Header -->
-            <div class="bg-white/95 rounded-2xl shadow-sm border-2 border-indigo-100 p-4 flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white flex items-center justify-center font-bold text-sm shadow-xs" id="examStudentAvatar">ת</div>
-                    <div>
-                        <h3 class="text-sm md:text-base font-extrabold text-slate-900" id="examStudentNameDisplay">שם התלמיד</h3>
-                        <p class="text-xs text-slate-500 font-medium" id="examClassLevelDisplay">כיתה • רמת CEFR</p>
+            <!-- ========================================================= -->
+            <!-- EXAM COVER / INSTRUCTIONS PAGE (ALL GRADES ט'–י"א)        -->
+            <!-- ========================================================= -->
+            <div id="examCoverPage" class="hidden kb-cover-wrap fade-in">
+                <div class="kb-cover-card">
+                    <div class="kb-cover-head">
+                        <span id="examCoverKicker" class="kb-cover-kicker">דף שער והוראות המבחן · קול בעברית</span>
+                        <h2 id="examCoverTitle" class="kb-cover-title">מבחן בעברית דבורה</h2>
+                        <p id="examCoverSubtitle" class="kb-cover-sub">קראו בנחת את ההוראות לפני שמתחילים — השעון יתחיל לרוץ רק בלחיצה על ״התחל/י את המבחן״.</p>
+                        <div class="kb-cover-meta-strip">
+                            <span>👤 תלמיד/ה: <strong id="examCoverStudentName">—</strong></span>
+                            <span>🏫 <strong id="examCoverClassInfo">—</strong></span>
+                            <span>⏱ זמן המבחן: <strong id="examCoverDuration">30 דקות</strong></span>
+                        </div>
                     </div>
-                </div>
 
-                <div class="flex flex-wrap items-center gap-2 md:gap-3">
-                    <div id="tabExitCounterBadge" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">
-                        יציאות מהחלון: <span id="tabExitCountNum">0</span>
-                    </div>
-                    <div id="examTimerBadge" class="px-4 py-1.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-200 text-sm font-black flex items-center gap-1.5">
-                        <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        <span id="examTimerText">30:00</span>
-                    </div>
-                    <div class="flex items-center rounded-xl border border-indigo-200 bg-indigo-50 overflow-hidden" title="הגדלה והקטנה של המסך">
-                        <button type="button" onclick="changeExamZoom(1)" class="px-3 py-1.5 text-sm font-black text-indigo-800 hover:bg-indigo-100" aria-label="הגדלה" dir="ltr">A+</button>
-                        <button type="button" onclick="changeExamZoom(0)" id="examZoomLabel" class="px-2 py-1.5 text-xs font-bold text-indigo-900 border-x border-indigo-200 hover:bg-indigo-100 min-w-[52px]" aria-label="גודל רגיל">100%</button>
-                        <button type="button" onclick="changeExamZoom(-1)" class="px-3 py-1.5 text-xs font-black text-indigo-800 hover:bg-indigo-100" aria-label="הקטנה" dir="ltr">A−</button>
-                    </div>
-                    <button type="button" onclick="openSubmitConfirmModal()" class="px-4 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs md:text-sm font-extrabold shadow-xs">⏹ סיום המבחן</button>
-                </div>
-            </div>
-
-            <!-- Stepper Tabs (Part A -> Vocabulary Bridge -> Part B) -->
-            <div class="grid grid-cols-3 gap-2 bg-white/90 p-2 rounded-2xl border border-indigo-100 shadow-xs">
-                <button id="stepTab1" onclick="goToExamStep(1)" class="py-2.5 px-3 rounded-xl text-xs md:text-sm font-extrabold bg-gradient-to-l from-indigo-600 to-purple-600 text-white transition shadow-xs">
-                    1. פרק א': הבנת הנשמע
-                </button>
-                <button id="stepTab2" onclick="goToExamStep(2)" class="py-2.5 px-3 rounded-xl text-xs md:text-sm font-bold text-slate-600 hover:bg-amber-50 transition">
-                    2. אוצר מילים לפרק ב'
-                </button>
-                <button id="stepTab3" onclick="goToExamStep(3)" class="py-2.5 px-3 rounded-xl text-xs md:text-sm font-bold text-slate-600 hover:bg-teal-50 transition">
-                    3. פרק ב': סרטון והבעה
-                </button>
-            </div>
-
-            <!-- STEP 1: PART A - LISTENING (standard) OR PERSONAL TOPIC CHOICE (Bagrut 14386) -->
-            <div id="examStep1" class="space-y-6">
-                <div id="standardPart1Wrapper" class="space-y-6">
-                    <div class="bg-white rounded-3xl shadow-sm border-2 border-indigo-100 p-6 space-y-4">
-                        <div class="flex flex-wrap items-center justify-between gap-3">
-                            <div>
-                                <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-100 text-indigo-800 mb-1">פרק א' • 70 נקודות</span>
-                                <h3 class="text-lg md:text-xl font-extrabold text-slate-900" id="part1PassageTitle">האזנה לקטע ומענה על שאלות</h3>
-                            </div>
-                            <div class="px-3.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-extrabold text-amber-900" id="listeningPlaysRemainingBadge">
-                                האזנות שנותרו: 2 מתוך 2
-                            </div>
+                    <div class="kb-cover-body">
+                        <!-- Exam Structure (2 Parts) -->
+                        <div class="space-y-2">
+                            <h3 class="text-sm font-extrabold text-slate-700">מבנה המבחן</h3>
+                            <div id="examCoverPartsGrid" class="kb-cover-parts"></div>
                         </div>
 
-                        <!-- Prominent Listening Limit Notice -->
-                        <div id="listeningTwiceNoticeBanner" class="rounded-2xl border-2 border-rose-400 bg-rose-50 px-4 py-3.5 flex items-start gap-3 shadow-xs">
-                            <span class="text-2xl leading-none shrink-0" aria-hidden="true">⚠️</span>
-                            <div class="space-y-0.5">
-                                <p class="text-sm md:text-base font-black text-rose-900">שימו לב! ההאזנה לקטע השמע במבחן זה היא פעמיים בלבד (2 השמעות).</p>
-                                <p class="text-xs font-bold text-rose-800">מומלץ לעבור על השאלות לפני ההשמעה ולהקשיב בריכוז מלא — לאחר שתי השמעות לא ניתן יהיה להאזין שוב.</p>
-                                <p class="text-xs font-bold text-rose-700" dir="rtl" lang="ar">انتبهوا! يمكن الاستماع إلى المقطع الصوتي مرّتين فقط.</p>
-                            </div>
+                        <!-- Key Instructions -->
+                        <div class="kb-cover-rules">
+                            <h3 class="text-sm font-extrabold text-amber-950">הוראות חשובות להצלחה במבחן</h3>
+                            <div id="examCoverRulesList" class="space-y-2"></div>
                         </div>
 
-                        <!-- Audio Player Controls -->
-                        <div class="bg-gradient-to-l from-indigo-50 via-purple-50 to-blue-50 border border-indigo-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-                            <div class="flex items-center gap-3">
-                                <button id="playListeningBtn" onclick="playExamListeningPassage()" class="px-5 py-3 rounded-xl bg-gradient-to-l from-indigo-600 to-purple-600 hover:opacity-95 text-white font-extrabold text-sm flex items-center gap-2 shadow-md transition">
-                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                                    <span id="playListeningBtnText">השמע קטע שמע</span>
+                        <!-- Pre-Exam Tools: Quick Mic Test & Vocab Preview -->
+                        <div class="kb-cover-tools-row">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <button type="button" id="coverMicTesterBtn" onclick="toggleMicTester()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 text-xs md:text-sm font-extrabold transition">
+                                    🎙️ בדיקת מיקרופון מהירה
                                 </button>
-                                <button id="pauseListeningBtn" onclick="togglePauseListening()" class="hidden px-4 py-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-extrabold text-sm transition">
-                                    ⏸ השהיה
-                                </button>
-                                <button id="stopListeningBtn" onclick="stopExamListeningPassage()" class="hidden px-4 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm transition">
-                                    ⏹ עצירה
-                                </button>
+                                <span id="coverMicStatusText" class="text-xs font-bold text-slate-600">מומלץ לוודא שהמיקרופון עובד לפני שמתחילים</span>
                             </div>
-                            <div class="w-full sm:w-1/2 space-y-1">
-                                <div class="flex justify-between text-xs font-bold text-indigo-900">
-                                    <span id="listeningStatusLabel">מוכן להשמעה</span>
-                                    <span id="listeningProgressPct">0%</span>
-                                </div>
-                                <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-indigo-200">
-                                    <div id="listeningProgressBar" class="h-full bg-gradient-to-l from-indigo-600 to-teal-500 transition-all duration-300" style="width: 0%"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="pt-1 space-y-1">
-                            <audio id="examCustomAudioElement" preload="metadata" class="hidden"></audio>
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <p id="examAudioSourceBadge" class="text-[11px] font-bold text-indigo-700">הקראה קולית ברורה בעברית מוכנה להפעלה ✔</p>
-                                
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Part A Questions List -->
-                    <div id="part1QuestionsContainer" class="space-y-4"></div>
-                </div>
-
-                <!-- BAGRUT 14386 PART 1: PERSONAL TOPIC (50 PTS • CHOICE OF 2 TOPICS • 2 SPOKEN QUESTIONS) -->
-                <div id="bagrutPart1Wrapper" class="hidden kb-bagrut-shell">
-                    <div class="kb-bagrut-surface">
-                        <div class="flex flex-wrap items-start justify-between gap-3">
-                            <div>
-                                <span class="kb-bagrut-kicker">פרק א׳ · נושא אישי · 50 נקודות · 2 שאלות</span>
-                                <h3 class="kb-bagrut-title">בחירה בין שני נושאים אישיים</h3>
-                            </div>
-                            <button type="button" onclick="openPreExamVocabModal(true)" class="kb-bagrut-vocab-btn">
-                                📖 אוצר מילים לגרסה
+                            <button type="button" onclick="toggleVocabSideDrawer(true)" class="kb-topbar-btn is-vocab">
+                                📖 הצצה באוצר המילים
                             </button>
                         </div>
 
-                        <div class="kb-bagrut-meta-row">
-                            <span>בחרו <strong>נושא אחד בלבד</strong> מבין השניים וקראו את ההקדמה לפני ההקלטה.</span>
-                            <span>⏱ מינימום 30 שניות להקלטה · מתחת ל-30 שנ׳: מחצית הציון</span>
+                        <div class="pt-1">
+                            <button type="button" id="examCoverStartBtn" onclick="beginExamFromCover()" class="kb-cover-cta">
+                                <span id="examCoverStartBtnText">התחל/י את המבחן כעת</span>
+                                <span aria-hidden="true">←</span>
+                            </button>
                         </div>
-
-                        <div id="bagrutTopicSelectorGrid" class="kb-bagrut-topic-grid"></div>
                     </div>
-
-                    <div id="bagrutPart1VocabStrip" class="hidden">
-                        <div id="bagrutPart1VocabChips"></div>
-                    </div>
-
-                    <div id="bagrutPart1QuestionsContainer" class="kb-bagrut-shell"></div>
-                </div>
-
-                <div class="flex justify-end">
-                    <button onclick="goToExamStep(2)" class="px-6 py-3.5 rounded-xl bg-gradient-to-l from-indigo-600 via-purple-600 to-amber-600 hover:opacity-95 text-white font-extrabold text-sm md:text-base shadow-md transition flex items-center gap-2">
-                        <span id="part1ContinueBtnText">המשך לבנק מילות העזר ולפרק ב'</span>
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
-                    </button>
                 </div>
             </div>
 
-            <!-- STEP 2: BILINGUAL VOCABULARY BRIDGE -->
-            <div id="examStep2" class="hidden space-y-6">
-                <div class="bg-white rounded-3xl shadow-sm border-2 border-amber-200/80 p-6 space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
+            <!-- ========================================================= -->
+            <!-- ACTIVE CALM EXAM WORKSPACE (TOP BAR + MAP + SINGLE STAGE) -->
+            <!-- ========================================================= -->
+            <div id="examActiveWorkspace" class="space-y-5">
+                <!-- Calm Sticky Exam Status Header -->
+                <div class="kb-exam-topbar">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-teal-600 text-white flex items-center justify-center font-bold text-sm shadow-xs" id="examStudentAvatar">ת</div>
                         <div>
-                            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 mb-1">הכנה לפרק ב' • תמיכה שפתית</span>
-                            <h3 class="text-lg md:text-xl font-extrabold text-slate-900">בנק 10 מילות עזר להבעה בעל פה (עברית – ערבית)</h3>
-                            <p class="text-xs md:text-sm text-slate-600 mt-1">היעזרו במילים האלה בהקלטה בפרק הבא</p>
+                            <h3 class="text-sm md:text-base font-extrabold text-slate-900" id="examStudentNameDisplay">שם התלמיד</h3>
+                            <p class="text-xs text-slate-500 font-medium" id="examClassLevelDisplay">כיתה • רמת CEFR</p>
                         </div>
                     </div>
 
-                    <div id="vocabCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-2"></div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="toggleVocabSideDrawer()" class="kb-topbar-btn is-vocab" title="פתיחת אוצר מילים ומילות עזר בצד">
+                            📖 אוצר מילים
+                        </button>
+                        <button type="button" onclick="reopenExamInstructions()" class="kb-topbar-btn" title="חזרה לדף ההוראות">
+                            📋 הוראות
+                        </button>
+                        <div id="tabExitCounterBadge" class="px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">
+                            יציאות: <span id="tabExitCountNum">0</span>
+                        </div>
+                        <div id="examTimerBadge" class="px-3.5 py-1.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-200 text-sm font-black flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span id="examTimerText">30:00</span>
+                        </div>
+                        <div class="flex items-center rounded-xl border border-slate-200 bg-slate-50 overflow-hidden" title="הגדלה והקטנה של הכתב">
+                            <button type="button" onclick="changeExamZoom(1)" class="px-2.5 py-1.5 text-sm font-black text-slate-700 hover:bg-slate-200" aria-label="הגדלה" dir="ltr">A+</button>
+                            <button type="button" onclick="changeExamZoom(0)" id="examZoomLabel" class="px-2 py-1.5 text-xs font-bold text-slate-800 border-x border-slate-200 hover:bg-slate-200 min-w-[48px]" aria-label="גודל רגיל">100%</button>
+                            <button type="button" onclick="changeExamZoom(-1)" class="px-2.5 py-1.5 text-xs font-black text-slate-700 hover:bg-slate-200" aria-label="הקטנה" dir="ltr">A−</button>
+                        </div>
+                        <button type="button" onclick="openSubmitConfirmModal()" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs md:text-sm font-extrabold shadow-xs">⏹ סיום והגשה</button>
+                    </div>
                 </div>
 
-                <div class="flex items-center justify-between gap-3">
-                    <button onclick="goToExamStep(1)" class="px-5 py-3 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 font-bold text-sm transition">
-                        חזרה לפרק א'
-                    </button>
-                    <button onclick="goToExamStep(3)" class="px-6 py-3.5 rounded-xl bg-gradient-to-l from-teal-600 to-emerald-600 hover:opacity-95 text-white font-extrabold text-sm md:text-base shadow-md transition flex items-center gap-2">
-                        <span>מעבר לצפייה בסרטון ולהקלטה (פרק ב')</span>
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
-                    </button>
+                <!-- Hidden legacy stepper tabs kept for compatibility -->
+                <div class="hidden">
+                    <button id="stepTab1" onclick="goToExamStep(1)">1</button>
+                    <button id="stepTab2" onclick="goToExamStep(2)">2</button>
+                    <button id="stepTab3" onclick="goToExamStep(3)">3</button>
+                </div>
+
+                <!-- 2-COLUMN CALM WORKSPACE: SIDE QUESTION MAP (RIGHT) + FOCUSED QUESTION STAGE (LEFT) -->
+                <div class="kb-exam-workspace">
+                    <!-- SIDE QUESTION MAP PANEL -->
+                    <aside id="examQuestionMapPanel" class="kb-exam-sidebar" aria-label="מפת שאלות המבחן">
+                        <div class="kb-qmap-card">
+                            <button type="button" onclick="toggleMobileQuestionMap()" class="kb-qmap-mobile-toggle">
+                                <div>
+                                    <div class="text-sm font-black text-slate-900">🗺️ מפת השאלות</div>
+                                    <div id="qmapProgressSubtitle" class="text-xs font-semibold text-slate-500">הושלמו 0 מתוך 0</div>
+                                </div>
+                                <span id="qmapMobileChevron" class="kb-qmap-mobile-chevron text-xs font-extrabold text-indigo-700 px-2.5 py-1 rounded-lg bg-indigo-50 border border-indigo-200">הצג/הסתר ▾</span>
+                            </button>
+
+                            <div class="kb-qmap-progress-track">
+                                <div id="qmapProgressFill" class="kb-qmap-progress-fill" style="width: 0%"></div>
+                            </div>
+
+                            <div id="qmapCollapsibleBody" class="kb-qmap-body is-mobile-collapsed">
+                                <div id="examQuestionMapSections" class="space-y-4"></div>
+
+                                <div class="kb-qmap-legend">
+                                    <span>✓ הושלם</span>
+                                    <span>⏱ קצר מ-30 שנ׳</span>
+                                    <span>⚑ לחזרה</span>
+                                </div>
+
+                                <div class="kb-qmap-actions">
+                                    <button type="button" onclick="toggleVocabSideDrawer(true)" class="w-full py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-extrabold transition">
+                                        📖 פתח אוצר מילים בצד
+                                    </button>
+                                    <button type="button" onclick="openSubmitConfirmModal()" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition shadow-xs">
+                                        ✔ הגשת המבחן הסופית
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- MAIN SINGLE-QUESTION FOCUS STAGE -->
+                    <div class="kb-exam-stage">
+                        <!-- STEP 1: PART A - LISTENING (standard) OR PERSONAL TOPIC CHOICE (Bagrut 14386) -->
+                        <div id="examStep1" class="space-y-5">
+                            <div id="standardPart1Wrapper" class="space-y-5">
+                                <!-- Compact Calm Listening Bar (stays accessible above every single Part 1 question) -->
+                                <div class="kb-listening-bar">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <div>
+                                            <span class="kb-bagrut-kicker">פרק א׳ · הבנת הנשמע · 70 נקודות</span>
+                                            <h3 class="text-base md:text-lg font-black text-slate-900" id="part1PassageTitle">האזנה לקטע ומענה על שאלות</h3>
+                                        </div>
+                                        <div class="px-3 py-1 rounded-xl bg-amber-50 border border-amber-200 text-xs font-extrabold text-amber-900" id="listeningPlaysRemainingBadge">
+                                            האזנות שנותרו: 2 מתוך 2
+                                        </div>
+                                    </div>
+
+                                    <!-- Calm Inline Listening Limit Notice -->
+                                    <div id="listeningTwiceNoticeBanner" class="kb-listening-notice-inline">
+                                        <span>⚠️ שימו לב: ניתן להאזין לקטע השמע <strong>פעמיים בלבד</strong> (2 השמעות).</span>
+                                        <span class="text-xs font-bold text-rose-700" dir="rtl" lang="ar">يمكن الاستماع مرّتين فقط</span>
+                                    </div>
+
+                                    <!-- Audio Player Controls -->
+                                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3.5">
+                                        <div class="flex items-center gap-2.5">
+                                            <button id="playListeningBtn" onclick="playExamListeningPassage()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm flex items-center gap-2 shadow-xs transition">
+                                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                                <span id="playListeningBtnText">השמע קטע שמע</span>
+                                            </button>
+                                            <button id="pauseListeningBtn" onclick="togglePauseListening()" class="hidden px-3.5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-extrabold text-sm transition">
+                                                ⏸ השהיה
+                                            </button>
+                                            <button id="stopListeningBtn" onclick="stopExamListeningPassage()" class="hidden px-3.5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm transition">
+                                                ⏹ עצירה
+                                            </button>
+                                        </div>
+                                        <div class="w-full sm:w-1/2 space-y-1">
+                                            <div class="flex justify-between text-xs font-bold text-slate-700">
+                                                <span id="listeningStatusLabel">מוכן להשמעה</span>
+                                                <span id="listeningProgressPct">0%</span>
+                                            </div>
+                                            <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-slate-200">
+                                                <div id="listeningProgressBar" class="h-full bg-gradient-to-l from-indigo-600 to-teal-500 transition-all duration-300" style="width: 0%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <audio id="examCustomAudioElement" preload="metadata" class="hidden"></audio>
+                                    <p id="examAudioSourceBadge" class="text-[11px] font-semibold text-slate-500">הקראה קולית ברורה בעברית מוכנה להפעלה ✔</p>
+                                </div>
+
+                                <!-- Part A Questions (only the active question is shown at a time) -->
+                                <div id="part1QuestionsContainer" class="space-y-4"></div>
+                            </div>
+
+                            <!-- BAGRUT 14386 PART 1: PERSONAL TOPIC (50 PTS • CHOICE OF 2 TOPICS • 2 SPOKEN QUESTIONS) -->
+                            <div id="bagrutPart1Wrapper" class="hidden kb-bagrut-shell">
+                                <div id="bagrutTopicSelectorCard" class="kb-bagrut-surface">
+                                    <div class="flex flex-wrap items-start justify-between gap-3">
+                                        <div>
+                                            <span class="kb-bagrut-kicker">פרק א׳ · נושא אישי · 50 נקודות · 2 שאלות</span>
+                                            <h3 class="kb-bagrut-title">בחירה בין שני נושאים אישיים</h3>
+                                        </div>
+                                        <button type="button" onclick="toggleVocabSideDrawer(true)" class="kb-bagrut-vocab-btn">
+                                            📖 אוצר מילים בצד
+                                        </button>
+                                    </div>
+
+                                    <div class="kb-bagrut-meta-row">
+                                        <span>בחרו <strong>נושא אחד בלבד</strong> מבין השניים וקראו את ההקדמה לפני המעבר לשאלות.</span>
+                                        <span>⏱ מינימום 30 שניות להקלטה · מתחת ל-30 שנ׳: מחצית הציון</span>
+                                    </div>
+
+                                    <div id="bagrutTopicSelectorGrid" class="kb-bagrut-topic-grid"></div>
+
+                                    <div id="bagrutTopicChosenAction" class="hidden pt-4 mt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                                        <span id="bagrutTopicChosenLabel" class="text-sm font-extrabold text-indigo-800"></span>
+                                        <button type="button" onclick="showExamNavItem('p1_q_0')" class="kb-nav-next-btn">
+                                            <span>מעבר לשאלה 1 בנושא שבחרת</span>
+                                            <span aria-hidden="true">←</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div id="bagrutPart1VocabStrip" class="hidden">
+                                    <div id="bagrutPart1VocabChips"></div>
+                                </div>
+
+                                <div id="bagrutPart1QuestionsContainer" class="kb-bagrut-shell"></div>
+                            </div>
+                        </div>
+
+                        <!-- STEP 2: LEGACY VOCABULARY BRIDGE (Hidden — replaced cleanly by Collapsible Side Vocab Drawer) -->
+                        <div id="examStep2" class="hidden space-y-6">
+                            <div class="bg-white rounded-3xl shadow-sm border border-amber-200 p-6 space-y-4">
+                                <div id="vocabCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-2"></div>
+                            </div>
+                        </div>
+
+                        <!-- STEP 3: PART B - VIDEO & SPOKEN RECORDING -->
+                        <div id="examStep3" class="hidden space-y-5">
+                            <!-- Compact inline toggle bar shown when student is on Part 2 Question 1 or 2 -->
+                            <div id="examInlineVideoToggleBar" class="hidden kb-inline-video-bar">
+                                <span id="examInlineVideoTitleHint">🎬 רוצים לצפות שוב בסרטון או לקרוא את ההקדמה?</span>
+                                <button type="button" id="examInlineVideoToggleBtn" onclick="togglePart2InlineVideo()" class="kb-inline-video-btn">
+                                    🎬 הצג סרטון והקדמה
+                                </button>
+                            </div>
+
+                            <div id="part2MainCard" class="kb-bagrut-surface space-y-5">
+                                <div class="flex flex-wrap items-start justify-between gap-3">
+                                    <div>
+                                        <span id="part2HeaderBadge" class="kb-bagrut-kicker kb-bagrut-kicker-teal">פרק ב׳ · סרטון והבעה בעל פה</span>
+                                        <h3 class="kb-bagrut-title" id="part2VideoTitle">צפייה בסרטון והבעה בעל פה</h3>
+                                        <p id="part2SubtitleLine" class="text-sm text-slate-600 mt-1">קראו את ההקדמה, צפו בסרטון והמשיכו לשאלות ההקלטה בזו אחר זו.</p>
+                                    </div>
+                                    <button type="button" id="part2BagrutVocabBtn" onclick="toggleVocabSideDrawer(true)" class="kb-bagrut-vocab-btn">
+                                        📖 אוצר מילים בצד
+                                    </button>
+                                </div>
+
+                                <!-- Video Introduction / Context (Grades ט'–י"א) -->
+                                <div id="part2IntroContainer" class="hidden kb-bagrut-intro-panel"></div>
+
+                                <!-- Embedded YouTube Player -->
+                                <div class="relative w-full max-w-3xl mx-auto rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-slate-950 aspect-video">
+                                    <iframe id="part2YoutubeIframe" class="w-full h-full" src="" title="סרטון המשימה" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                                    <div id="part2FallbackCard" class="hidden absolute inset-0 bg-gradient-to-br from-slate-900 via-indigo-950 to-teal-950 text-white p-5 flex flex-col justify-between">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-extrabold">🎬 תקציר חזותי מובנה בדף המשימה</span>
+                                            <button type="button" onclick="togglePart2VideoFallback(false)" class="px-3 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold">חזור לנגן הסרטון</button>
+                                        </div>
+                                        <div class="my-auto text-center space-y-2 max-w-xl mx-auto">
+                                            <h4 id="part2FallbackTitle" class="text-lg md:text-xl font-black text-amber-200"></h4>
+                                            <p id="part2FallbackMoral" class="text-xs md:text-sm text-slate-100 leading-relaxed"></p>
+                                        </div>
+                                        <p class="text-[11px] text-center text-teal-200">התמקדו במוסר ההשכל ובאוצר המילים בעת הקלטת תשובותיכם</p>
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap items-center justify-between gap-2 max-w-3xl mx-auto">
+                                    <a id="part2OpenYoutubeLink" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-600 hover:text-slate-900 underline">פתיחת הסרטון ב-YouTube בלשונית חדשה</a>
+                                    <button type="button" id="part2ToggleFallbackBtn" onclick="togglePart2VideoFallback(true)" class="text-xs font-bold text-slate-600 hover:text-slate-900 underline">
+                                        הסרטון נחסם ברשת בית הספר? לחצו להצגת תקציר הסרטון בתוך הדף
+                                    </button>
+                                </div>
+
+                                <div id="envProblemBanner" class="hidden bg-amber-50 border border-amber-300 text-amber-950 rounded-2xl p-3.5 text-xs md:text-sm font-bold leading-relaxed"></div>
+
+                                <!-- Quiet Microphone Check Bar -->
+                                <div id="part2MicBar" class="kb-bagrut-mic-quiet">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-teal-500"></span>
+                                        <span class="text-xs md:text-sm font-bold text-slate-700" id="micTestStatusText">לפני ההקלטה מומלץ לוודא שהמיקרופון פועל תקין</span>
+                                    </div>
+                                    <button id="micTesterBtn" onclick="toggleMicTester()" class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-800 hover:bg-slate-50 font-extrabold text-xs transition">
+                                        🎙️ בדיקת מיקרופון
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Hidden legacy vocab strip (replaced by Collapsible Side Vocab Drawer) -->
+                            <div id="part2VocabStrip" class="hidden"><div id="part2VocabChips"></div></div>
+                            <div id="part2QuestionsHeader" class="hidden"></div>
+
+                            <!-- Part B Spoken Recording Questions (only active question visible at a time) -->
+                            <div id="part2QuestionsContainer" class="space-y-4"></div>
+                        </div>
+
+                        <!-- CALM SINGLE-QUESTION FOOTER NAVIGATION -->
+                        <div id="examStageFooterNav" class="kb-stage-footer">
+                            <button type="button" id="stagePrevBtn" onclick="goExamPrevItem()" class="kb-nav-prev-btn">
+                                <span aria-hidden="true">→</span>
+                                <span id="stagePrevBtnText">הקודם</span>
+                            </button>
+
+                            <div class="flex flex-wrap items-center justify-center gap-2.5">
+                                <span id="stageItemCounter" class="text-xs md:text-sm font-extrabold text-slate-600">שלב 1 מתוך 1</span>
+                                <button type="button" id="stageFlagBtn" onclick="toggleFlagCurrentQuestion()" class="kb-nav-flag-btn">
+                                    <span id="stageFlagBtnText">⚑ סמן לחזרה</span>
+                                </button>
+                            </div>
+
+                            <button type="button" id="stageNextBtn" onclick="goExamNextItem()" class="kb-nav-next-btn">
+                                <span id="stageNextBtnText">השאלה הבאה</span>
+                                <span aria-hidden="true">←</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- STEP 3: PART B - VIDEO & SPOKEN RECORDING ONLY -->
-            <div id="examStep3" class="hidden space-y-6">
-                <div id="part2MainCard" class="bg-white rounded-3xl shadow-sm border-2 border-teal-100 p-6 space-y-5">
-                    <div class="flex flex-wrap items-start justify-between gap-3">
-                        <div>
-                            <span id="part2HeaderBadge" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-teal-100 text-teal-900 mb-1">פרק ב' • 30 נקודות</span>
-                            <h3 class="text-lg md:text-xl font-extrabold text-slate-900" id="part2VideoTitle">צפייה בסרטון והבעה בעל פה</h3>
-                            <p id="part2SubtitleLine" class="text-xs md:text-sm text-slate-600 mt-1">צפו בסרטון המוטמע כאן בדף ולאחר מכן הקליטו את תשובותיכם הקוליות לכל שאלה</p>
-                        </div>
-                        <button type="button" id="part2BagrutVocabBtn" onclick="openPreExamVocabModal(true)" class="hidden kb-bagrut-vocab-btn">
-                            📖 אוצר מילים לגרסה
-                        </button>
+            <!-- FLOATING SIDE VOCABULARY HANDLE (LEFT EDGE IN RTL) -->
+            <button type="button" id="vocabSideFab" onclick="toggleVocabSideDrawer()" class="hidden kb-vocab-fab" aria-label="פתיחת אוצר מילים בצד">
+                <span>📖</span>
+                <span>אוצר מילים</span>
+            </button>
+
+            <!-- COLLAPSIBLE SIDE VOCABULARY DRAWER -->
+            <div id="vocabSideDrawerBackdrop" class="kb-vocab-backdrop" onclick="toggleVocabSideDrawer(false)"></div>
+            <aside id="vocabSideDrawer" class="kb-vocab-drawer" aria-label="אוצר מילים ככלי עזר">
+                <div class="kb-vocab-drawer-head">
+                    <div>
+                        <h3 class="text-base font-black text-slate-900">📖 אוצר מילים ומילות עזר</h3>
+                        <p id="vocabDrawerSub" class="text-xs font-semibold text-amber-900">כלי עזר פתוח בכל שלב במבחן · עברית – ערבית</p>
                     </div>
-
-                    <!-- Bagrut Video Introduction / Context -->
-                    <div id="part2IntroContainer" class="hidden kb-bagrut-intro-panel"></div>
-
-                    <!-- Embedded YouTube Player -->
-                    <div class="relative w-full max-w-3xl mx-auto rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-slate-950 aspect-video">
-                        <iframe id="part2YoutubeIframe" class="w-full h-full" src="" title="סרטון המשימה" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-                        <div id="part2FallbackCard" class="hidden absolute inset-0 bg-gradient-to-br from-slate-900 via-indigo-950 to-teal-950 text-white p-5 flex flex-col justify-between">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-extrabold">🎬 תקציר חזותי מובנה בדף המשימה</span>
-                                <button type="button" onclick="togglePart2VideoFallback(false)" class="px-3 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold">חזור לנגן הסרטון</button>
-                            </div>
-                            <div class="my-auto text-center space-y-2 max-w-xl mx-auto">
-                                <h4 id="part2FallbackTitle" class="text-lg md:text-xl font-black text-amber-200"></h4>
-                                <p id="part2FallbackMoral" class="text-xs md:text-sm text-slate-100 leading-relaxed"></p>
-                            </div>
-                            <p class="text-[11px] text-center text-teal-200">התמקדו במוסר ההשכל ובאוצר המילים בעת הקלטת תשובותיכם למטה</p>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 max-w-3xl mx-auto">
-                        <a id="part2OpenYoutubeLink" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-600 hover:text-slate-900 underline">פתיחת הסרטון ב-YouTube בלשונית חדשה</a>
-                        <button type="button" id="part2ToggleFallbackBtn" onclick="togglePart2VideoFallback(true)" class="text-xs font-bold text-slate-600 hover:text-slate-900 underline">
-                            הסרטון נחסם ברשת בית הספר? לחצו להצגת תקציר הסרטון בתוך הדף
-                        </button>
-                    </div>
-
-                    <div id="envProblemBanner" class="hidden bg-amber-50 border-2 border-amber-300 text-amber-950 rounded-2xl p-3.5 text-xs md:text-sm font-bold leading-relaxed"></div>
-
-                    <!-- Microphone Check Bar -->
-                    <div id="part2MicBar" class="bg-gradient-to-l from-rose-50 via-amber-50 to-teal-50 border border-rose-200/80 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex items-center gap-2.5">
-                            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-                            <span class="text-xs md:text-sm font-bold text-slate-800" id="micTestStatusText">לפני ההקלטה מומלץ לבדוק שהמיקרופון פועל תקין</span>
-                        </div>
-                        <button id="micTesterBtn" onclick="toggleMicTester()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-800 hover:bg-slate-50 font-extrabold text-xs transition shadow-2xs">
-                            בדיקת מיקרופון מהירה
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Vocabulary helper shown right above the recording tasks (Standard grades ט'/י' only) -->
-                <div id="part2VocabStrip" class="hidden rounded-2xl border-2 border-amber-200 bg-gradient-to-br from-amber-50 to-orange-50/60 p-3 md:p-4 space-y-2.5">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h4 class="text-sm md:text-base font-black text-amber-950">📝 מילות עזר להקלטה <span class="text-xs font-bold text-amber-800" dir="rtl" lang="ar">• كلمات مساعدة للتسجيل</span></h4>
-                        <span class="text-[11px] font-bold text-amber-800">נסו להשתמש בכמה מהמילים בתשובה שלכם</span>
-                    </div>
-                    <div id="part2VocabChips" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2"></div>
-                </div>
-
-                <!-- Clean Section Heading for Bagrut Part 2 Questions -->
-                <div id="part2QuestionsHeader" class="hidden kb-bagrut-section-head">
-                    <h4>שאלות הבחינה — פרק ב׳</h4>
-                    <span>2 שאלות הקלטה · 25 נקודות לכל שאלה · מינימום 30 שנ׳</span>
-                </div>
-
-                <!-- Part B Spoken Recording Questions (Audio Recording Only - No Text Typing or Transcript) -->
-                <div id="part2QuestionsContainer" class="space-y-4"></div>
-
-                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-                    <button onclick="goToExamStep(2)" class="px-5 py-3 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 font-bold text-sm transition">
-                        חזרה לבנק המילים
-                    </button>
-                    <button onclick="openSubmitConfirmModal()" class="px-8 py-4 rounded-2xl bg-gradient-to-l from-emerald-600 via-teal-600 to-indigo-700 hover:opacity-95 text-white font-black text-base shadow-lg transition flex items-center gap-2">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
-                        <span>הגשת המבחן הסופית</span>
+                    <button type="button" onclick="toggleVocabSideDrawer(false)" class="px-3 py-1.5 rounded-xl bg-white border border-amber-200 hover:bg-amber-50 text-slate-800 text-xs font-extrabold">
+                        ✕ סגור
                     </button>
                 </div>
-            </div>
+                <div class="kb-vocab-search-wrap">
+                    <input type="text" id="vocabDrawerSearch" oninput="filterVocabSideDrawer()" placeholder="🔍 חיפוש מילה בעברית או בערבית..." class="kb-vocab-search">
+                </div>
+                <div id="vocabDrawerList" class="kb-vocab-list"></div>
+            </aside>
         </section>
 
         <!-- ========================================================= -->
@@ -1033,6 +1278,40 @@
                             <option value="ALL">כל הכיתות</option>
                         </select>
                         <input type="text" id="filterSubmissionSearch" oninput="renderDashboardSubmissions()" placeholder="חיפוש לפי שם תלמיד..." class="px-3 py-2 rounded-xl border border-slate-300 text-xs">
+                    </div>
+                </div>
+
+                <!-- Batch AI Re-Grading Bar (Grade ט' / Today / Filtered) -->
+                <div id="batchAiGradingPanel" class="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h4 class="text-sm font-black text-slate-900">🤖 בדיקה חוזרת אוטומטית ב-AI לפי המחוונים</h4>
+                            <p class="text-xs text-slate-600 mt-0.5">בודק את כל ההקלטות לפי המחוון הרשמי (כולל כלל 30 שניות, משוב, CEFR ואימות ציונים) ומעדכן ישירות בענן.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select id="batchAiScopeSelect" class="px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold text-slate-800">
+                                <option value="TODAY_T">הגשות היום — כיתה ט׳</option>
+                                <option value="ALL_TODAY">כל ההגשות מהיום (כל הכיתות)</option>
+                                <option value="GRADE_T">כל ההגשות של כיתה ט׳</option>
+                                <option value="FILTERED">כל ההגשות המוצגות בסינון הנוכחי</option>
+                            </select>
+                            <button type="button" id="batchAiRunBtn" onclick="runBatchAiRegrade()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs transition">
+                                ▶ הרץ בדיקה חוזרת ב-AI
+                            </button>
+                            <button type="button" id="batchAiStopBtn" onclick="stopBatchAiRegrade()" class="hidden px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold transition">
+                                ⏹ עצור
+                            </button>
+                        </div>
+                    </div>
+                    <div id="batchAiProgressWrap" class="hidden space-y-2">
+                        <div class="flex items-center justify-between gap-2 text-xs font-bold text-indigo-900">
+                            <span id="batchAiProgressText">מכין בדיקה...</span>
+                            <span id="batchAiProgressCount">0/0</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-white border border-indigo-200 overflow-hidden">
+                            <div id="batchAiProgressBar" class="h-full bg-indigo-600 transition-all duration-300" style="width:0%"></div>
+                        </div>
+                        <div id="batchAiResultsLog" class="max-h-48 overflow-y-auto space-y-1.5 pt-1 text-xs"></div>
                     </div>
                 </div>
 
@@ -1775,6 +2054,8 @@
                     { he: "לדעתי האישית", ar: "برأيي الشخصي" }
                 ],
                 part2Title: "צפייה בסרטון אנימציה: פיפ (Pip) – אומץ ועזרה לזולת",
+                part2Intro: "לפניכם סרטון אנימציה קצר העוסק בכלבלב קטן בשם פיפ, המתאמן כדי להפוך לכלב נחייה. למרות קשייו ואתגריו באימונים, פיפ אינו מוותר — ובזמן אמת מגלה אומץ לב, ערנות וחמלה. צפו בסרטון והכינו את עצמכם לספר מה קרה ולשתף מניסיונכם האישי.",
+                part2IntroAr: "أمامكم فيلم رسوم متحركة قصير عن جرو صغير يُدعى بيب يتدرّب ليصبح كلب إرشاد. رغم الصعوبات والتحديات لا يستسلم، وفي اللحظة الحاسمة يُظهر الشجاعة واليقظة والرحمة. شاهدوا الفيلم واستعدّوا لسرد الأحداث ومشاركة تجربتكم الشخصية.",
                 youtubeId: "07d2dXHYb94",
                 part2Moral: "סרטון אנימציה: כלבלב קטן שמתאמן לעזור לזולת אינו מוותר ברגע האמת ומציל אישה עיוורת מסכנה ברחוב מתוך ערנות וחמלה.",
                 part2Prompts: [
@@ -1815,6 +2096,8 @@
                     { he: "אני חושב ש...", ar: "أعتقد أن..." }
                 ],
                 part2Title: "צפייה בסרטון אנימציה: הגשר (Bridge) – ויתור ושיתוף פעולה",
+                part2Intro: "לפניכם סרטון אנימציה קצר שבו שני בעלי חיים גדולים נפגשים באמצע גשר עץ צר מעל תהום, ומסרבים לוותר זה לזה. בהמשך מגיעים שני בעלי חיים קטנים שמראים דרך אחרת של התחשבות ושיתוף פעולה. צפו בסרטון ושימו לב לפתרון ולמסר המרכזי.",
+                part2IntroAr: "أمامكم فيلم رسوم متحركة قصير يلتقي فيه حيوانان كبيران في منتصف جسر خشبي ضيق ويرفضان التنازل لبعضهما، ثم يأتي حيوانان صغيران يُظهران طريقاً آخر يقوم على المراعاة والتعاون. شاهدوا الفيلم وركّزوا على الحل والرسالة المركزية.",
                 youtubeId: "AmXWbU6KIbc",
                 part2Moral: "סרטון אנימציה: דוב ואייל נפגשים באמצע גשר צר ומסרבים לוותר, בעוד ששני בעלי חיים קטנים מראים איך ויתור ושיתוף פעולה מאפשרים מעבר בטוח.",
                 part2Prompts: [
@@ -1855,6 +2138,8 @@
                     { he: "חשוב לי לומר", ar: "يهمني أن أقول" }
                 ],
                 part2Title: "צפייה בסרטון אנימציה: איאן (Ian) – קבלה, הכלה וחברות",
+                part2Intro: "לפניכם סרטון אנימציה מרגש העוסק באיאן, ילד בכיסא גלגלים המבקש להצטרף למשחק עם ילדי השכונה בגן המשחקים. בתחילה הוא נתקל בדחייה ובלעג, אך שינוי אחד אמיץ פותח את הדלת לחברות ולקבלה אמיתית. צפו בסרטון והתמקדו ברגשות הדמויות ובשינוי שמתרחש בסוף.",
+                part2IntroAr: "أمامكم فيلم رسوم متحركة مؤثر عن إيان، طفل على كرسي متحرك يرغب في اللعب مع الأطفال في الحديقة. في البداية يواجه الرفض والسخرية، لكن مبادرة شجاعة تغيّر الوضع وتفتح باب الصداقة والقبول. شاهدوا الفيلم وركّزوا على مشاعر الشخصيات والتغيّر في النهاية.",
                 youtubeId: "6dLEO8mwYWQ",
                 part2Moral: "סרטון אנימציה: איאן, ילד בכיסא גלגלים, רוצה לשחק עם הילדים בגן המשחקים אך נתקל בדחייה ובלעג — עד שילדה אמיצה שוברת את המחיצה וכולם מקבלים אותו לשחק יחד.",
                 part2Prompts: [
@@ -1895,6 +2180,8 @@
                     { he: "לסיכום דבריי", ar: "وفي ختام حديثي" }
                 ],
                 part2Title: "צפייה בסרטון אנימציה: מתקפת החטיפים (Snack Attack) – נתינה וערבות הדדית",
+                part2Intro: "לפניכם סרטון אנימציה קצר המתרחש בתחנת רכבת, בין אישה מבוגרת לנער צעיר היושבים על אותו ספסל ליד חבילת עוגיות. אי-הבנה משעשעת חושפת בסוף הסרטון שיעור חשוב על שיפוט מהיר, נדיבות ושיתוף בין דורות. צפו בתשומת לב וענו על השאלות שבהמשך.",
+                part2IntroAr: "أمامكم فيلم رسوم متحركة قصير تدور أحداثه في محطة قطار بين سيدة مسنّة وفتى شاب يجلسان على نفس المقعد بجانب علبة بسكويت. يكشف سوء فهم طريف في النهاية درساً مهماً عن التسرع في الحكم والكرم والمشاركة بين الأجيال.",
                 youtubeId: "38y_1EWIE9I",
                 part2Moral: "סרטון אנימציה: אישה מבוגרת ונער צעיר בתחנת רכבת מגלים כי נדיבות, שיתוף ונתינה הדדית משנים את התמונה ומחברים בין דורות.",
                 part2Prompts: [
@@ -1935,6 +2222,8 @@
                     { he: "אני סבור ש...", ar: "أرى أن..." }
                 ],
                 part2Title: "צפייה בסרטון אנימציה: הקיפוד (The Hedgehog) – אמפתיה והכלה",
+                part2Intro: "לפניכם סרטון אנימציה קצר על קיפוד קטן המצטרף לכיתה חדשה ומתקשה להתקרב לחבריו בגלל הקוצים שלו. דווקא כשנדמה שאין פתרון, חבריו לכיתה מגלים רגישות ומוצאים דרך יצירתית לשלב אותו. צפו בסרטון וחשבו כיצד אפשר ליצור כיתה מכילה לכל תלמיד.",
+                part2IntroAr: "أمامكم فيلم رسوم متحركة قصير عن قنفذ صغير ينضم إلى صف جديد ويواجه صعوبة في الاقتراب من زملائه بسبب أشواكه، إلى أن يبتكر زملاؤه طريقة إبداعية ومحتوية لدمجه. شاهدوا الفيلم وفكّروا في كيفية بناء صف مرحّب بالجميع.",
                 youtubeId: "JoYyduuQvPs",
                 part2Moral: "סרטון אנימציה: קיפוד קטן מתקשה להתקרב לחבריו לכיתה בגלל הקוצים שלו, עד שהכיתה מוצאת דרך יצירתית ומכילה לשלב אותו מבלי לוותר על מי שהוא.",
                 part2Prompts: [
@@ -1975,6 +2264,8 @@
                     { he: "מניסיוני האישי", ar: "من تجربتي الشخصية" }
                 ],
                 part2Title: "צפייה בסרטון אנימציה: המתנה (The Present) – להרים את המבט מהמסך",
+                part2Intro: "לפניכם סרטון אנימציה מרגש על נער המבלה את רוב זמנו מול משחקי מסך בחדר חשוך, עד שאמו מביאה לו מתנה מפתיעה — כלבלב קטן עם מאפיין מיוחד. המפגש ביניהם משנה את יחסו לעצמו ולסביבה. צפו בסרטון והתמקדו בתהליך השינוי שעובר הנער.",
+                part2IntroAr: "أمامكم فيلم رسوم متحركة مؤثر عن فتى يقضي معظم وقته أمام ألعاب الشاشة في غرفة مظلمة، حتى تحضر له والدته هدية مفاجئة تغيّر نظرته لنفسه ولمحيطه. شاهدوا الفيلم وركّزوا على التغيّر الذي يمرّ به الفتى.",
                 youtubeId: "WjqiU5FgsYc",
                 part2Moral: "סרטון אנימציה: נער ששקוע כל היום במשחקי מסך בחדר חשוך מקבל כלבלב קטן שגורם לו לצאת החוצה, לשים לב לסביבה ולגלות אמפתיה.",
                 part2Prompts: [
@@ -2107,6 +2398,8 @@
                     }
                 ],
                 "part2Title": "צפייה בסרטון: סיפור לבן – קבלת השונה",
+                "part2Intro": "לפניכם סרטון קצר המבוסס על הספר \"סיפור לבן\", המספר על ילד שנראה שונה מחבריו וראייתו חלשה. למרות הדחייה שהוא חווה בתחילה בכיתה, הוא מלמד את כולם להביט מעבר למראה החיצוני ולקבל כל אדם כפי שהוא.",
+                "part2IntroAr": "أمامكم فيديو قصير مستوحى من كتاب \"قصة بيضاء\" عن طفل يبدو مختلفاً وبصره ضعيف، ورغم الرفض الذي يواجهه في البداية، يعلّم زملاءه النظر إلى الجوهر الداخلي وتقبّل المختلف.",
                 "youtubeId": "V12lrVGD6Dw",
                 "part2Moral": "סרטון על הספר \"סיפור לבן\": ילד שנראה שונה וראייתו חלשה נדחה על ידי חבריו לכיתה, ובסוף מלמד אותם להסתכל על מה שבפנים ולא על המראה החיצוני.",
                 "part2Prompts": [
@@ -2817,8 +3110,16 @@
             });
             const target = document.getElementById(sectionId);
             if (target) target.classList.remove("hidden");
+            const inExam = sectionId === "studentExamView";
+            document.body.classList.toggle("kb-exam-active", inExam);
+            const vocabFab = document.getElementById("vocabSideFab");
+            if (vocabFab) vocabFab.classList.toggle("hidden", !inExam);
+            if (!inExam && typeof toggleVocabSideDrawer === "function") toggleVocabSideDrawer(false);
             const bottomNav = document.getElementById("examBottomNav");
-            if (bottomNav) bottomNav.classList.toggle("hidden", sectionId !== "studentExamView");
+            if (bottomNav) {
+                const coverOpen = inExam && activeExamSession && activeExamSession.onCoverPage;
+                bottomNav.classList.toggle("hidden", !inExam || Boolean(coverOpen));
+            }
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
@@ -3074,25 +3375,15 @@
 
         function openPreExamVocabModal(fromInsideExam = false) {
             if (!activeExamSession || !activeExamSession.examObj) return;
+            // Prefer the calm collapsible side vocabulary drawer anytime inside the exam
+            if (typeof toggleVocabSideDrawer === "function") {
+                toggleVocabSideDrawer(true);
+                return;
+            }
             const ex = activeExamSession.examObj;
             const modal = document.getElementById("preExamVocabModal");
-            const titleEl = document.getElementById("preExamVocabTitle");
-            const subEl = document.getElementById("preExamVocabSubtitle");
             const grid = document.getElementById("preExamVocabGrid");
-            const btn = document.getElementById("preExamVocabStartBtn");
             if (!modal || !grid) return;
-
-            if (titleEl) titleEl.textContent = `אוצר מילים לגרסת המבחן: ${ex.label || ""}`;
-            if (subEl) {
-                subEl.textContent = fromInsideExam
-                    ? "רשימת אוצר המילים המותאמת לגרסת המבחן שלך — היעזרו בה בהקלטות בשני הפרקים."
-                    : "עברו בנחת על המילים החשובות לגרסה שקיבלתם — השעון יתחיל לרוץ רק לאחר שתלחצו על \"התחל/י את המבחן\".";
-            }
-            if (btn) {
-                btn.textContent = fromInsideExam
-                    ? "✔ חזרה למבחן"
-                    : "✔ עברתי על אוצר המילים — התחל/י את המבחן כעת";
-            }
             const vb = ex.vocabBank || [];
             grid.innerHTML = vb.map(item => `
                 <div class="rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50/70 border border-amber-200 px-3 py-2.5 text-center shadow-2xs">
@@ -3106,8 +3397,508 @@
         function closePreExamVocabModal() {
             const modal = document.getElementById("preExamVocabModal");
             if (modal) modal.classList.add("hidden");
-            if (activeExamSession && !activeExamSession.timerInterval && activeExamSession.secondsLeft > 0) {
+            if (activeExamSession && !activeExamSession.timerInterval && !activeExamSession.onCoverPage && activeExamSession.secondsLeft > 0) {
                 startExamCountdownTimer();
+            }
+        }
+
+        /* =====================================================================
+           4b. CALM EXAM UX: COVER PAGE, SIDE VOCAB DRAWER, SINGLE-QUESTION & MAP
+        ===================================================================== */
+        let vocabDrawerOpen = false;
+        let mobileQuestionMapOpen = false;
+
+        function renderVocabSideDrawer() {
+            const listEl = document.getElementById("vocabDrawerList");
+            const subEl = document.getElementById("vocabDrawerSub");
+            const searchEl = document.getElementById("vocabDrawerSearch");
+            if (!listEl || !activeExamSession || !activeExamSession.examObj) return;
+            const vb = activeExamSession.examObj.vocabBank || [];
+            if (searchEl) searchEl.value = "";
+            if (subEl) subEl.textContent = `${vb.length} מילות עזר פתוחות בכל שלב · עברית – ערבית`;
+            renderVocabDrawerItems(vb);
+        }
+
+        function renderVocabDrawerItems(items) {
+            const listEl = document.getElementById("vocabDrawerList");
+            if (!listEl) return;
+            if (!items || !items.length) {
+                listEl.innerHTML = `<div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 text-center text-sm font-semibold text-slate-500">לא נמצאו מילים תואמות לחיפוש.</div>`;
+                return;
+            }
+            listEl.innerHTML = items.map(item => `
+                <div class="kb-vocab-row">
+                    <span class="kb-vocab-he">${escapeHtml(item.he || "")}</span>
+                    <span class="kb-vocab-ar" dir="rtl" lang="ar">${escapeHtml(item.ar || "")}</span>
+                </div>
+            `).join("");
+        }
+
+        function filterVocabSideDrawer() {
+            if (!activeExamSession || !activeExamSession.examObj) return;
+            const q = (document.getElementById("vocabDrawerSearch")?.value || "").trim().toLowerCase();
+            const vb = activeExamSession.examObj.vocabBank || [];
+            if (!q) { renderVocabDrawerItems(vb); return; }
+            const filtered = vb.filter(it =>
+                String(it.he || "").toLowerCase().includes(q) ||
+                String(it.ar || "").toLowerCase().includes(q)
+            );
+            renderVocabDrawerItems(filtered);
+        }
+
+        function toggleVocabSideDrawer(forceState) {
+            const drawer = document.getElementById("vocabSideDrawer");
+            const backdrop = document.getElementById("vocabSideDrawerBackdrop");
+            if (!drawer || !backdrop) return;
+            vocabDrawerOpen = typeof forceState === "boolean" ? forceState : !vocabDrawerOpen;
+            drawer.classList.toggle("is-open", vocabDrawerOpen);
+            backdrop.classList.toggle("is-open", vocabDrawerOpen);
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && vocabDrawerOpen) toggleVocabSideDrawer(false);
+        });
+
+        function renderExamCoverPage(isReopen = false) {
+            if (!activeExamSession || !activeExamSession.examObj) return;
+            const ex = activeExamSession.examObj;
+            const cls = activeExamSession.classObj || {};
+            const isBagrut = isBagrut14386Exam(ex);
+            const mins = cls.durationMinutes || Math.round((activeExamSession.secondsLeft || 1800) / 60) || 30;
+            const p1Count = isBagrut ? 2 : (ex.part1Questions || []).length;
+            const p2Count = (ex.part2Prompts || []).length || 2;
+
+            const kickerEl = document.getElementById("examCoverKicker");
+            const titleEl = document.getElementById("examCoverTitle");
+            const subEl = document.getElementById("examCoverSubtitle");
+            const stuEl = document.getElementById("examCoverStudentName");
+            const clsEl = document.getElementById("examCoverClassInfo");
+            const durEl = document.getElementById("examCoverDuration");
+            const partsGrid = document.getElementById("examCoverPartsGrid");
+            const rulesList = document.getElementById("examCoverRulesList");
+            const btnText = document.getElementById("examCoverStartBtnText");
+
+            if (kickerEl) kickerEl.textContent = isBagrut ? "דף שער והוראות · בחינת עברית דבורה (שאלון 14386)" : "דף שער והוראות · מבחן עברית דבורה";
+            if (titleEl) titleEl.textContent = isBagrut
+                ? `מבחן בעברית דבורה — שכבה ${ex.grade || "י\"א"}`
+                : `מבחן הקשבה והבעה בעל פה — שכבה ${ex.grade || cls.grade || ""}`;
+            if (subEl) subEl.textContent = isReopen
+                ? "אלו הוראות המבחן לעיון בכל שלב — התשובות וההקלטות שלכם נשמרו."
+                : "קראו בנחת את המבנה וההוראות לפני שמתחילים. השעון יתחיל לרוץ רק בלחיצה על ״התחל/י את המבחן כעת״.";
+            if (stuEl) stuEl.textContent = activeExamSession.studentName || "תלמיד/ה";
+            if (clsEl) clsEl.textContent = `כיתה ${cls.name || ""} • רמת CEFR ${ex.cefr || ""}`;
+            if (durEl) durEl.textContent = `${mins} דקות`;
+            if (btnText) btnText.textContent = isReopen ? "חזרה למבחן" : "התחל/י את המבחן כעת";
+
+            if (partsGrid) {
+                if (isBagrut) {
+                    partsGrid.innerHTML = `
+                        <div class="kb-cover-part-box is-part-a">
+                            <span class="text-xs font-extrabold text-indigo-700">פרק א׳ · 50 נקודות</span>
+                            <h4 class="text-base font-black text-slate-900">נושא אישי — בחירה 1 מתוך 2</h4>
+                            <p class="text-sm text-slate-600">בוחרים נושא אישי אחד מבין שניים, קוראים את ההקדמה ועונים בהקלטה קולית על 2 שאלות (25 נק׳ לכל שאלה).</p>
+                        </div>
+                        <div class="kb-cover-part-box is-part-b">
+                            <span class="text-xs font-extrabold text-teal-700">פרק ב׳ · 50 נקודות</span>
+                            <h4 class="text-base font-black text-slate-900">סרטון אנימציה והבעה בעל פה</h4>
+                            <p class="text-sm text-slate-600">קוראים את תקציר הסרטון, צופים בסרטון הקצר ועונים בהקלטה קולית על ${p2Count} שאלות (25 נק׳ לכל שאלה).</p>
+                        </div>`;
+                } else {
+                    partsGrid.innerHTML = `
+                        <div class="kb-cover-part-box is-part-a">
+                            <span class="text-xs font-extrabold text-indigo-700">פרק א׳ · 70 נקודות</span>
+                            <h4 class="text-base font-black text-slate-900">הבנת הנשמע (${p1Count} שאלות)</h4>
+                            <p class="text-sm text-slate-600">מאזינים לקטע השמע (<strong>2 השמעות בלבד</strong>) ועונים על השאלות בזו אחר זו בנינוחות.</p>
+                        </div>
+                        <div class="kb-cover-part-box is-part-b">
+                            <span class="text-xs font-extrabold text-teal-700">פרק ב׳ · 30 נקודות</span>
+                            <h4 class="text-base font-black text-slate-900">צפייה בסרטון והבעה בעל פה (${p2Count} שאלות)</h4>
+                            <p class="text-sm text-slate-600">קוראים את ההקדמה, צופים בסרטון האנימציה ומקליטים תשובה קולית לכל שאלה.</p>
+                        </div>`;
+                }
+            }
+
+            if (rulesList) {
+                const rules = [
+                    "המבחן בנוי <strong>שאלה אחר שאלה</strong> בצורה רגועה ומסודרת. תוכלו לנווט בחופשיות בין כל השאלות דרך <strong>מפת השאלות בצד</strong> ואף לסמן שאלות לחזרה (⚑).",
+                    "<strong>אוצר מילים דו-לשוני (עברית–ערבית)</strong> פתוח עבורכם ככלי עזר נפתח ונסגר בצד המסך בכל רגע דרך הכפתור <strong>📖 אוצר מילים</strong>.",
+                    ...(!isBagrut && hasListeningComprehension(ex) ? [
+                        "<strong>פרק א׳ (האזנה):</strong> ניתן להשמיע את קטע השמע <strong>פעמיים בלבד (2 השמעות)</strong> — נגן ההאזנה נשאר זמין למעלה תוך כדי מעבר בין השאלות."
+                    ] : []),
+                    "<strong>כלל ההקלטה הקולית:</strong> יש להקליט תשובה מלאה של <strong>לפחות 30 שניות</strong> לכל שאלת דיבור. הקלטה הקצרה מ-30 שניות מזכה במחצית הציון בלבד, ושאלה ללא הקלטה מקבלת ציון 0.",
+                    "يمكنكم فتح <strong>قاموس الكلمات المساعدة (📖 אוצר מילים)</strong> وإغلاقه من الجانب في أي وقت، والتنقل بهدوء سؤالاً تلو الآخر."
+                ];
+                rulesList.innerHTML = rules.map((r, i) => `
+                    <div class="kb-cover-rule-item">
+                        <span class="kb-cover-rule-dot">${i + 1}</span>
+                        <span>${r}</span>
+                    </div>
+                `).join("");
+            }
+        }
+
+        function showExamCoverPage(isReopen = false) {
+            if (!activeExamSession) return;
+            activeExamSession.onCoverPage = true;
+            renderExamCoverPage(isReopen);
+            const coverEl = document.getElementById("examCoverPage");
+            const workEl = document.getElementById("examActiveWorkspace");
+            const bottomNav = document.getElementById("examBottomNav");
+            if (coverEl) coverEl.classList.remove("hidden");
+            if (workEl) workEl.classList.add("hidden");
+            if (bottomNav) bottomNav.classList.add("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function beginExamFromCover() {
+            if (!activeExamSession) return;
+            activeExamSession.onCoverPage = false;
+            const coverEl = document.getElementById("examCoverPage");
+            const workEl = document.getElementById("examActiveWorkspace");
+            const bottomNav = document.getElementById("examBottomNav");
+            if (coverEl) coverEl.classList.add("hidden");
+            if (workEl) workEl.classList.remove("hidden");
+            if (bottomNav) bottomNav.classList.remove("hidden");
+            const targetId = activeExamSession.activeNavId || (buildExamNavItems(activeExamSession.examObj)[0]?.id);
+            if (targetId) showExamNavItem(targetId, { skipPause: true });
+            if (!activeExamSession.timerInterval && activeExamSession.secondsLeft > 0) {
+                startExamCountdownTimer();
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function reopenExamInstructions() {
+            if (!activeExamSession) return;
+            pauseAllExamMedia();
+            showExamCoverPage(true);
+        }
+
+        function buildExamNavItems(ex) {
+            if (!ex) return [];
+            const isBagrut = isBagrut14386Exam(ex);
+            const items = [];
+            if (isBagrut) {
+                items.push({ id: "p1_topic", step: 1, part: "A", label: "בחירת נושא אישי", shortLabel: "נושא", isQuestion: false });
+                const topics = ex.personalTopics || [];
+                const chosenIdx = (activeExamSession && activeExamSession.chosenTopicIdx !== null && activeExamSession.chosenTopicIdx !== undefined) ? activeExamSession.chosenTopicIdx : 0;
+                const prompts = (topics[chosenIdx] && topics[chosenIdx].prompts) || ["שאלה 1", "שאלה 2"];
+                prompts.forEach((_, i) => {
+                    items.push({ id: `p1_q_${i}`, step: 1, part: "A", label: `פרק א׳ · שאלה ${i + 1}`, shortLabel: `שאלה ${i + 1}`, isQuestion: true, recIdx: i });
+                });
+            } else {
+                const qs = ex.part1Questions || [];
+                qs.forEach((q, i) => {
+                    items.push({ id: `p1_q_${i}`, step: 1, part: "A", label: `פרק א׳ · שאלה ${i + 1}`, shortLabel: `${i + 1}`, isQuestion: true, qId: q.id, qIdx: i });
+                });
+            }
+            items.push({ id: "p2_video", step: 3, part: "B", label: "צפייה בסרטון והקדמה", shortLabel: "🎬 סרטון", isQuestion: false });
+            const p2Prompts = ex.part2Prompts || [];
+            const recOffset = isBagrut ? 2 : 0;
+            p2Prompts.forEach((_, i) => {
+                items.push({ id: `p2_q_${i}`, step: 3, part: "B", label: `פרק ב׳ · שאלה ${i + 1}`, shortLabel: `שאלה ${i + 1}`, isQuestion: true, recIdx: recOffset + i, p2Idx: i });
+            });
+            return items;
+        }
+
+        function getExamNavItemStatus(item) {
+            if (!activeExamSession || !item) return "pending";
+            const ex = activeExamSession.examObj;
+            const isBagrut = isBagrut14386Exam(ex);
+            if (item.id === "p1_topic") {
+                return (activeExamSession.chosenTopicIdx !== null && activeExamSession.chosenTopicIdx !== undefined) ? "done" : "pending";
+            }
+            if (item.id === "p2_video") {
+                return activeExamSession.visitedVideo ? "done" : "pending";
+            }
+            if (item.qId) {
+                const val = activeExamSession.part1Answers ? activeExamSession.part1Answers[item.qId] : undefined;
+                if (Array.isArray(val)) return val.length > 0 ? "done" : "pending";
+                return (val !== undefined && val !== null && val !== "") ? "done" : "pending";
+            }
+            if (item.recIdx !== undefined) {
+                if (isBagrut && item.part === "A" && (activeExamSession.chosenTopicIdx === null || activeExamSession.chosenTopicIdx === undefined)) {
+                    return "locked";
+                }
+                const list = normalizePromptRecordings((activeExamSession.part2Recordings || {})[item.recIdx]);
+                if (!list.length) return "pending";
+                const totalSec = getPromptRecordingsTotalSec(list);
+                if (totalSec !== null && totalSec < 30) return "short";
+                return "done";
+            }
+            return "pending";
+        }
+
+        function toggleMobileQuestionMap() {
+            mobileQuestionMapOpen = !mobileQuestionMapOpen;
+            const body = document.getElementById("qmapCollapsibleBody");
+            const chev = document.getElementById("qmapMobileChevron");
+            if (body) body.classList.toggle("is-mobile-collapsed", !mobileQuestionMapOpen);
+            if (chev) chev.textContent = mobileQuestionMapOpen ? "הסתר ▴" : "הצג/הסתר ▾";
+        }
+
+        function toggleFlagCurrentQuestion() {
+            if (!activeExamSession || !activeExamSession.activeNavId) return;
+            const items = buildExamNavItems(activeExamSession.examObj);
+            const cur = items.find(x => x.id === activeExamSession.activeNavId);
+            if (!cur || !cur.isQuestion) return;
+            if (!activeExamSession.flaggedItems) activeExamSession.flaggedItems = {};
+            if (activeExamSession.flaggedItems[cur.id]) {
+                delete activeExamSession.flaggedItems[cur.id];
+            } else {
+                activeExamSession.flaggedItems[cur.id] = true;
+            }
+            renderExamQuestionMap();
+            updateStageFooterNav();
+        }
+
+        function togglePart2InlineVideo(forceOpen) {
+            const card = document.getElementById("part2MainCard");
+            const btn = document.getElementById("examInlineVideoToggleBtn");
+            if (!card) return;
+            const willShow = typeof forceOpen === "boolean" ? forceOpen : card.classList.contains("hidden");
+            card.classList.toggle("hidden", !willShow);
+            if (!willShow) pauseYoutubeVideo();
+            if (btn) btn.textContent = willShow ? "✕ הסתר סרטון" : "🎬 הצג סרטון והקדמה";
+        }
+
+        function renderExamQuestionMap() {
+            if (!activeExamSession || !activeExamSession.examObj) return;
+            const ex = activeExamSession.examObj;
+            const isBagrut = isBagrut14386Exam(ex);
+            const items = buildExamNavItems(ex);
+            const activeId = activeExamSession.activeNavId || (items[0] && items[0].id);
+            const flagged = activeExamSession.flaggedItems || {};
+
+            const qItems = items.filter(it => it.isQuestion);
+            const completedQ = qItems.filter(it => {
+                const st = getExamNavItemStatus(it);
+                return st === "done" || st === "short";
+            }).length;
+            const pct = qItems.length ? Math.round((completedQ / qItems.length) * 100) : 0;
+
+            const subEl = document.getElementById("qmapProgressSubtitle");
+            const fillEl = document.getElementById("qmapProgressFill");
+            if (subEl) subEl.textContent = `הושלמו ${completedQ} מתוך ${qItems.length} שאלות (${pct}%)`;
+            if (fillEl) fillEl.style.width = `${pct}%`;
+
+            const secEl = document.getElementById("examQuestionMapSections");
+            if (!secEl) return;
+
+            const partA = items.filter(it => it.part === "A");
+            const partB = items.filter(it => it.part === "B");
+
+            const renderBtn = (it, isTile = false) => {
+                const st = getExamNavItemStatus(it);
+                const isCur = it.id === activeId;
+                const isFlagged = Boolean(flagged[it.id]);
+                const classes = ["kb-qmap-btn"];
+                if (isTile) classes.push("is-tile");
+                if (st === "done") classes.push("is-done");
+                else if (st === "short") classes.push("is-short");
+                else if (st === "locked") classes.push("is-locked");
+                if (isFlagged) classes.push("is-flagged");
+                if (isCur) classes.push("is-current");
+
+                let icon = isTile ? "" : "○";
+                if (st === "locked") icon = "🔒";
+                else if (isFlagged) icon = "⚑";
+                else if (st === "done") icon = "✓";
+                else if (st === "short") icon = "⏱";
+
+                if (isTile) {
+                    return `<button type="button" onclick="showExamNavItem('${it.id}')" class="${classes.join(" ")}" title="${escapeHtml(it.label)}">
+                        <span>${escapeHtml(it.shortLabel)}</span>
+                        <span class="kb-qmap-status-ic">${icon || "·"}</span>
+                    </button>`;
+                }
+                return `<button type="button" onclick="showExamNavItem('${it.id}')" class="${classes.join(" ")}">
+                    <span>${escapeHtml(it.id === "p1_topic" ? "בחירת נושא אישי" : it.id === "p2_video" ? "🎬 סרטון והקדמה" : it.shortLabel)}</span>
+                    <span class="kb-qmap-status-ic">${icon}</span>
+                </button>`;
+            };
+
+            const partAHtml = isBagrut
+                ? `<div class="kb-qmap-list">${partA.map(it => renderBtn(it, false)).join("")}</div>`
+                : `<div class="kb-qmap-grid">${partA.map(it => renderBtn(it, true)).join("")}</div>`;
+
+            const partBHtml = `<div class="kb-qmap-list">${partB.map(it => renderBtn(it, false)).join("")}</div>`;
+
+            secEl.innerHTML = `
+                <div>
+                    <div class="kb-qmap-section-lbl">
+                        <span>${isBagrut ? "פרק א׳ · נושא אישי (50 נק׳)" : "פרק א׳ · הבנת הנשמע (70 נק׳)"}</span>
+                    </div>
+                    ${partAHtml}
+                </div>
+                <div>
+                    <div class="kb-qmap-section-lbl">
+                        <span>${isBagrut ? "פרק ב׳ · סרטון אנימציה (50 נק׳)" : "פרק ב׳ · סרטון והבעה (30 נק׳)"}</span>
+                    </div>
+                    ${partBHtml}
+                </div>
+            `;
+        }
+
+        function updateStageFooterNav() {
+            if (!activeExamSession || !activeExamSession.examObj) return;
+            const items = buildExamNavItems(activeExamSession.examObj);
+            const idx = Math.max(0, items.findIndex(it => it.id === activeExamSession.activeNavId));
+            const cur = items[idx];
+            const isFirst = idx <= 0;
+            const isLast = idx >= items.length - 1;
+            const prevBtn = document.getElementById("stagePrevBtn");
+            const nextBtn = document.getElementById("stageNextBtn");
+            const nextTxt = document.getElementById("stageNextBtnText");
+            const counter = document.getElementById("stageItemCounter");
+            const flagBtn = document.getElementById("stageFlagBtn");
+            const flagTxt = document.getElementById("stageFlagBtnText");
+
+            if (prevBtn) prevBtn.disabled = isFirst;
+            if (nextBtn) nextBtn.classList.toggle("is-submit", isLast);
+            if (nextTxt) {
+                if (isLast) nextTxt.textContent = "✔ סיום והגשת המבחן";
+                else if (cur && cur.id === "p1_topic") nextTxt.textContent = "המשך לשאלה 1";
+                else if (cur && cur.id === "p2_video") nextTxt.textContent = "המשך לשאלה 1 על הסרטון";
+                else if (items[idx + 1] && items[idx + 1].id === "p2_video") nextTxt.textContent = "מעבר לפרק ב׳ (סרטון)";
+                else nextTxt.textContent = "השאלה הבאה";
+            }
+            if (counter && cur) {
+                counter.textContent = `${cur.label} (${idx + 1}/${items.length})`;
+            }
+            if (flagBtn && cur) {
+                flagBtn.classList.toggle("hidden", !cur.isQuestion);
+                const isFl = Boolean((activeExamSession.flaggedItems || {})[cur.id]);
+                flagBtn.classList.toggle("is-flagged", isFl);
+                if (flagTxt) flagTxt.textContent = isFl ? "⚑ מסומן לחזרה" : "⚑ סמן לחזרה";
+            }
+            updateExamBottomNav(cur ? cur.step : 1);
+        }
+
+        function showExamNavItem(itemId, opts = {}) {
+            if (!activeExamSession || !activeExamSession.examObj) return;
+            const ex = activeExamSession.examObj;
+            const isBagrut = isBagrut14386Exam(ex);
+            const items = buildExamNavItems(ex);
+            const target = items.find(it => it.id === itemId) || items[0];
+            if (!target) return;
+
+            if (isBagrut && target.part === "A" && target.isQuestion && (activeExamSession.chosenTopicIdx === null || activeExamSession.chosenTopicIdx === undefined)) {
+                showToast("בחרו קודם אחד משני הנושאים האישיים כדי לפתוח את השאלות.", "info");
+                showExamNavItem("p1_topic", opts);
+                return;
+            }
+
+            const prevId = activeExamSession.activeNavId;
+            const prevStep = activeExamSession.currentStep || 1;
+            const switchingStep = prevStep !== target.step;
+
+            if (!opts.skipPause) {
+                // Stop active mic recording if leaving a spoken question
+                if (prevId !== target.id && typeof hasActiveRecorders === "function" && hasActiveRecorders()) {
+                    stopAllActiveRecorders();
+                    showToast("ההקלטה נעצרה ונשמרה כי עברתם לשאלה אחרת.", "info");
+                }
+                if (switchingStep) {
+                    pauseAllExamMedia();
+                } else if (prevId === "p2_video" && target.id !== "p2_video") {
+                    pauseYoutubeVideo();
+                }
+            }
+
+            activeExamSession.activeNavId = target.id;
+            activeExamSession.currentStep = target.step;
+            if (target.id === "p2_video") activeExamSession.visitedVideo = true;
+
+            // Show correct step container
+            [1, 2, 3].forEach(n => {
+                const el = document.getElementById(`examStep${n}`);
+                if (el) el.classList.toggle("hidden", n !== target.step);
+            });
+
+            // Toggle focused single-item visibility inside Part 1 or Part 2
+            if (target.step === 1) {
+                if (isBagrut) {
+                    const selCard = document.getElementById("bagrutTopicSelectorCard");
+                    const qWrap = document.getElementById("bagrutPart1QuestionsContainer");
+                    if (selCard) selCard.classList.toggle("hidden", target.id !== "p1_topic");
+                    if (qWrap) {
+                        qWrap.classList.toggle("hidden", target.id === "p1_topic");
+                        qWrap.querySelectorAll("[data-exam-item]").forEach(el => {
+                            el.classList.toggle("hidden", el.getAttribute("data-exam-item") !== target.id);
+                        });
+                    }
+                } else {
+                    const qWrap = document.getElementById("part1QuestionsContainer");
+                    if (qWrap) {
+                        qWrap.querySelectorAll("[data-exam-item]").forEach(el => {
+                            el.classList.toggle("hidden", el.getAttribute("data-exam-item") !== target.id);
+                        });
+                    }
+                }
+            } else if (target.step === 3) {
+                const p2Main = document.getElementById("part2MainCard");
+                const inlineBar = document.getElementById("examInlineVideoToggleBar");
+                const inlineBtn = document.getElementById("examInlineVideoToggleBtn");
+                const p2Wrap = document.getElementById("part2QuestionsContainer");
+                const onVideo = target.id === "p2_video";
+                if (p2Main) p2Main.classList.toggle("hidden", !onVideo);
+                if (inlineBar) inlineBar.classList.toggle("hidden", onVideo);
+                if (inlineBtn) inlineBtn.textContent = "🎬 הצג סרטון והקדמה";
+                if (p2Wrap) {
+                    p2Wrap.classList.toggle("hidden", onVideo);
+                    p2Wrap.querySelectorAll("[data-exam-item]").forEach(el => {
+                        el.classList.toggle("hidden", el.getAttribute("data-exam-item") !== target.id);
+                    });
+                }
+            }
+
+            renderExamQuestionMap();
+            updateStageFooterNav();
+            publishLiveStudentStatus();
+            if (typeof saveExamProgress === "function") saveExamProgress();
+            navRecord({ view: "studentExamView", tab: null, step: target.step });
+            if (!opts.noScroll) window.scrollTo({ top: 90, behavior: "smooth" });
+        }
+
+        function goExamPrevItem() {
+            if (!activeExamSession || !activeExamSession.examObj) return;
+            const items = buildExamNavItems(activeExamSession.examObj);
+            const idx = items.findIndex(it => it.id === activeExamSession.activeNavId);
+            if (idx > 0) showExamNavItem(items[idx - 1].id);
+        }
+
+        function goExamNextItem() {
+            if (!activeExamSession || !activeExamSession.examObj) return;
+            const items = buildExamNavItems(activeExamSession.examObj);
+            const idx = items.findIndex(it => it.id === activeExamSession.activeNavId);
+            if (idx >= 0 && idx < items.length - 1) {
+                showExamNavItem(items[idx + 1].id);
+            } else {
+                openSubmitConfirmModal();
+            }
+        }
+
+        function updateRec30sMeter(promptIdx, sec, isLive = false) {
+            const fill = document.getElementById(`recMeterFill_${promptIdx}`);
+            const lbl = document.getElementById(`recMeterLabel_${promptIdx}`);
+            const safeSec = Math.max(0, Number(sec) || 0);
+            const pct = Math.min(100, Math.round((safeSec / 30) * 100));
+            const ok = safeSec >= 30;
+            if (fill) {
+                fill.style.width = `${pct}%`;
+                fill.classList.toggle("is-ok", ok);
+            }
+            if (lbl) {
+                if (safeSec <= 0 && !isLive) {
+                    lbl.textContent = "00:00 / 00:30 (יעד מינימום)";
+                    lbl.style.color = "#64748b";
+                } else if (ok) {
+                    lbl.textContent = `✔ ${formatRecSeconds(safeSec)} — עמדת במינימום 30 שניות!`;
+                    lbl.style.color = "#047857";
+                } else {
+                    lbl.textContent = `${isLive ? "🔴 " : "⏱ "}${formatRecSeconds(safeSec)} / 00:30 (נשארו ${Math.max(1, Math.ceil(30 - safeSec))} שנ׳)`;
+                    lbl.style.color = "#b45309";
+                }
             }
         }
 
@@ -3133,6 +3924,10 @@
                 maxPlays: 2,
                 tabExits: 0,
                 currentStep: 1,
+                activeNavId: null,
+                onCoverPage: false,
+                visitedVideo: false,
+                flaggedItems: {},
                 part1Answers: {},
                 part2Recordings: {},
                 chosenTopicIdx: null,
@@ -3145,21 +3940,23 @@
             document.getElementById("tabExitCountNum").textContent = "0";
 
             renderExamContent();
-            goToExamStep(1);
-            showOnlySection("studentExamView");
-            if (resume && resume.examId === activeExamSession.examObj.id && typeof restoreExamProgress === "function") restoreExamProgress(resume);
+            renderVocabSideDrawer();
+            const firstItem = buildExamNavItems(activeExamSession.examObj)[0];
+            if (firstItem) activeExamSession.activeNavId = firstItem.id;
 
-            const isBagrut = isBagrut14386Exam(activeExamSession.examObj);
-            const showPreVocab = isBagrut && !(resume && resume.chosenTopicIdx !== null && resume.chosenTopicIdx !== undefined);
-            const showEntryListeningWarning = !isBagrut && hasListeningComprehension(activeExamSession.examObj) && !(resume && (resume.playsUsed || 0) > 0);
-            if (showPreVocab) {
-                updateTimerDisplay();
-                openPreExamVocabModal(false);
-            } else if (showEntryListeningWarning) {
-                updateTimerDisplay();
-                openListeningEntryNoticeModal();
-            } else {
+            const isResuming = Boolean(resume && resume.examId === activeExamSession.examObj.id && typeof restoreExamProgress === "function");
+            if (isResuming) {
+                activeExamSession.onCoverPage = false;
+                showOnlySection("studentExamView");
+                document.getElementById("examCoverPage")?.classList.add("hidden");
+                document.getElementById("examActiveWorkspace")?.classList.remove("hidden");
+                restoreExamProgress(resume);
                 startExamCountdownTimer();
+            } else {
+                activeExamSession.onCoverPage = true;
+                showOnlySection("studentExamView");
+                updateTimerDisplay();
+                showExamCoverPage(false);
             }
             startLiveSessionHeartbeat();
             if (activeExamSession && activeExamSession.secondsLeft <= 0) { stopActiveExamTimer(); finalizeAndSubmitExam(); }
@@ -3168,76 +3965,48 @@
         /* =====================================================================
            5. RENDER EXAM STEPS, CLEAR HEBREW SPEECH & LOCKED VIDEO
         ===================================================================== */
-        function renderSpokenRecordingCardHtml(promptText, promptArRaw, recIdx, badgeLabel, accent = "teal", bagrutMeta = null) {
+        function renderSpokenRecordingCardHtml(promptText, promptArRaw, recIdx, badgeLabel, accent = "teal", meta = null) {
             const arText = getArabicTranslation(promptText, promptArRaw);
-            if (bagrutMeta && bagrutMeta.isBagrut) {
-                const isTeal = accent === "teal";
-                const qNumStr = String(bagrutMeta.qNumber || 1).padStart(2, "0");
-                const qTotal = bagrutMeta.qTotal || 2;
-                const pts = bagrutMeta.points || 25;
-                return `
-                    <div class="kb-bagrut-q-card ${isTeal ? "is-teal" : ""}">
-                        <div class="kb-bagrut-q-top">
-                            <div class="kb-bagrut-q-num-wrap">
-                                <span class="kb-bagrut-q-num" aria-hidden="true">${qNumStr}</span>
-                                <div>
-                                    <div class="text-sm font-black text-slate-900">שאלה ${bagrutMeta.qNumber || 1} מתוך ${qTotal}</div>
-                                    <div class="kb-bagrut-q-meta">${pts} נקודות · מינימום 30 שניות</div>
-                                </div>
-                            </div>
-                            <div class="shrink-0">
-                                ${arText ? arabicToggleButtonHtml('recAr_' + recIdx) : ''}
-                            </div>
-                        </div>
+            const isTeal = accent === "teal";
+            const qNumber = (meta && meta.qNumber) || 1;
+            const qTotal = (meta && meta.qTotal) || 2;
+            const pts = (meta && meta.points) ? `${meta.points} נקודות · ` : "";
+            const qNumStr = String(qNumber).padStart(2, "0");
+            const dataAttr = (meta && meta.navItemId) ? ` data-exam-item="${escapeHtml(meta.navItemId)}"` : "";
+            const partLabel = (meta && meta.partTitle) || badgeLabel || `שאלה ${qNumber} מתוך ${qTotal}`;
 
-                        <div class="kb-bagrut-q-prompt-box">
-                            <h4 class="kb-bagrut-q-text">${escapeHtml(promptText)}</h4>
-                            ${arText ? arabicBoxHtml('recAr_' + recIdx, arText, 'rar_' + recIdx) : ''}
-                        </div>
-
-                        <div class="kb-bagrut-rec-bar">
-                            <div class="flex items-center gap-3">
-                                <button type="button" id="recStartBtn_${recIdx}" onclick="startPromptAudioRecording(${recIdx})" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs md:text-sm flex items-center gap-2 shadow-sm transition">
-                                    <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
-                                    <span id="recStartBtnText_${recIdx}">התחל הקלטה קולית</span>
-                                </button>
-                                <button type="button" id="recStopBtn_${recIdx}" onclick="stopPromptAudioRecording(${recIdx})" class="hidden px-5 py-2.5 rounded-xl bg-slate-900 text-white font-extrabold text-xs md:text-sm pulse-rec transition">
-                                    עצור הקלטה ושמור
-                                </button>
-                            </div>
-                            <span id="recStatusLabel_${recIdx}" class="text-xs font-bold text-slate-500">טרם הוקלטה תשובה</span>
-                        </div>
-
-                        <div id="recDurationSummary_${recIdx}" class="hidden text-xs font-bold rounded-xl px-3.5 py-2 border"></div>
-
-                        <div id="recPlaybackList_${recIdx}" class="hidden space-y-2.5"></div>
-
-                        <div>
-                            <label class="kb-bagrut-upload-link">
-                                <span>המיקרופון לא עובד? העלו קובץ הקלטה מהמכשיר</span>
-                                <input type="file" accept="audio/*" capture onchange="handlePromptAudioFile(event, ${recIdx})" class="hidden">
-                            </label>
-                        </div>
-                    </div>
-                `;
-            }
-            const borderCls = accent === "indigo" ? "border-indigo-100" : "border-teal-100";
-            const badgeCls = accent === "indigo" ? "bg-indigo-50 text-indigo-800" : "bg-teal-50 text-teal-800";
-            const uploadCls = accent === "indigo" ? "text-indigo-700 hover:text-indigo-900" : "text-teal-700 hover:text-teal-900";
             return `
-                <div class="bg-white rounded-3xl shadow-sm border-2 ${borderCls} p-5 md:p-6 space-y-4">
-                    <div class="flex items-start justify-between gap-2">
-                        <div>
-                            <span class="inline-block px-3 py-0.5 rounded-full text-xs font-extrabold ${badgeCls} mb-1">${escapeHtml(badgeLabel)}</span>
-                            <h4 class="text-base md:text-lg font-extrabold text-slate-900">${escapeHtml(promptText)}</h4>
+                <div class="kb-bagrut-q-card ${isTeal ? "is-teal" : ""}"${dataAttr}>
+                    <div class="kb-bagrut-q-top">
+                        <div class="kb-bagrut-q-num-wrap">
+                            <span class="kb-bagrut-q-num" aria-hidden="true">${qNumStr}</span>
+                            <div>
+                                <div class="text-sm font-black text-slate-900">${escapeHtml(partLabel)}</div>
+                                <div class="kb-bagrut-q-meta">${pts}שאלה ${qNumber} מתוך ${qTotal} · מינימום 30 שניות</div>
+                            </div>
                         </div>
-                        <div class="shrink-0 flex flex-col sm:flex-row items-end sm:items-center gap-2">
+                        <div class="shrink-0 flex items-center gap-2">
                             ${arText ? arabicToggleButtonHtml('recAr_' + recIdx) : ''}
                         </div>
                     </div>
-                    ${arText ? arabicBoxHtml('recAr_' + recIdx, arText, 'rar_' + recIdx) : ''}
 
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                    <div class="kb-bagrut-q-prompt-box">
+                        <h4 class="kb-bagrut-q-text">${escapeHtml(promptText)}</h4>
+                        ${arText ? arabicBoxHtml('recAr_' + recIdx, arText, 'rar_' + recIdx) : ''}
+                    </div>
+
+                    <!-- Live 30-Second Visual Recording Meter -->
+                    <div class="kb-rec-meter-wrap">
+                        <div class="kb-rec-meter-head">
+                            <span>מד זמן הקלטה (יעד מינימום: 30 שניות)</span>
+                            <span id="recMeterLabel_${recIdx}">00:00 / 00:30 (יעד מינימום)</span>
+                        </div>
+                        <div class="kb-rec-meter-track">
+                            <div id="recMeterFill_${recIdx}" class="kb-rec-meter-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="kb-bagrut-rec-bar">
                         <div class="flex items-center gap-3">
                             <button type="button" id="recStartBtn_${recIdx}" onclick="startPromptAudioRecording(${recIdx})" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs md:text-sm flex items-center gap-2 shadow-sm transition">
                                 <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
@@ -3247,17 +4016,19 @@
                                 עצור הקלטה ושמור
                             </button>
                         </div>
-                        <span id="recStatusLabel_${recIdx}" class="text-xs font-bold text-slate-600">טרם הוקלטה תשובה (מינימום הקלטה: 30 שניות)</span>
+                        <span id="recStatusLabel_${recIdx}" class="text-xs font-bold text-slate-500">טרם הוקלטה תשובה</span>
                     </div>
 
                     <div id="recDurationSummary_${recIdx}" class="hidden text-xs font-bold rounded-xl px-3.5 py-2 border"></div>
 
-                    <div id="recPlaybackList_${recIdx}" class="hidden space-y-2.5 pt-1"></div>
+                    <div id="recPlaybackList_${recIdx}" class="hidden space-y-2.5"></div>
 
-                    <label class="inline-block cursor-pointer text-xs font-extrabold ${uploadCls} underline">
-                        <span>המיקרופון לא עובד? הקליטו באפליקציית ההקלטה של המכשיר או העלו קובץ שמע</span>
-                        <input type="file" accept="audio/*" capture onchange="handlePromptAudioFile(event, ${recIdx})" class="hidden">
-                    </label>
+                    <div>
+                        <label class="kb-bagrut-upload-link">
+                            <span>המיקרופון לא עובד? העלו קובץ הקלטה מהמכשיר</span>
+                            <input type="file" accept="audio/*" capture onchange="handlePromptAudioFile(event, ${recIdx})" class="hidden">
+                        </label>
+                    </div>
                 </div>
             `;
         }
@@ -3282,6 +4053,16 @@
                     </button>
                 `;
             }).join("");
+
+            const actionBar = document.getElementById("bagrutTopicChosenAction");
+            const chosenLbl = document.getElementById("bagrutTopicChosenLabel");
+            if (actionBar) {
+                const hasTopic = chosen !== null && chosen !== undefined && topics[chosen];
+                actionBar.classList.toggle("hidden", !hasTopic);
+                if (hasTopic && chosenLbl) {
+                    chosenLbl.textContent = `✔ נבחר הנושא: ${topics[chosen].title}`;
+                }
+            }
         }
 
         function renderBagrutPart1Questions() {
@@ -3291,11 +4072,7 @@
             const topics = activeExamSession.examObj.personalTopics || [];
             const idx = activeExamSession.chosenTopicIdx;
             if (idx === null || idx === undefined || !topics[idx]) {
-                container.innerHTML = `
-                    <div class="kb-bagrut-surface text-center space-y-1.5">
-                        <p class="text-sm md:text-base font-extrabold text-slate-800">בחרו אחד משני הנושאים שלמעלה כדי לפתוח את ההקדמה ואת שאלות הבחינה לפרק א׳</p>
-                        <p class="text-xs font-semibold text-slate-500" dir="rtl" lang="ar">اختاروا أحد الموضوعين أعلاه لعرض المقدمة وسؤالي الامتحان في القسم الأول</p>
-                    </div>`;
+                container.innerHTML = "";
                 return;
             }
             const topic = topics[idx];
@@ -3307,15 +4084,13 @@
                 <div class="kb-bagrut-intro-panel">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <span class="kb-bagrut-intro-label">הקדמה לנושא שנבחר · ${escapeHtml(topic.title)}</span>
-                        ${topicIntroAr ? arabicToggleButtonHtml('bagrutTopicIntroAr_' + idx) : ''}
+                        <div class="flex items-center gap-2">
+                            ${topicIntroAr ? arabicToggleButtonHtml('bagrutTopicIntroAr_' + idx) : ''}
+                            <button type="button" onclick="showExamNavItem('p1_topic')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold text-slate-600">החלף נושא</button>
+                        </div>
                     </div>
                     <p class="kb-bagrut-intro-text">${escapeHtml(topicIntro)}</p>
                     ${topicIntroAr ? arabicBoxHtml('bagrutTopicIntroAr_' + idx, topicIntroAr, 'btia_' + idx) : ''}
-                </div>
-
-                <div class="kb-bagrut-section-head">
-                    <h4>שאלות הבחינה — פרק א׳</h4>
-                    <span>${prompts.length} שאלות הקלטה · 25 נקודות לכל שאלה</span>
                 </div>
 
                 <div class="kb-bagrut-q-list">
@@ -3325,7 +4100,7 @@
                         qIdx,
                         `פרק א׳ · שאלה ${qIdx + 1} מתוך ${prompts.length}`,
                         "indigo",
-                        { isBagrut: true, qNumber: qIdx + 1, qTotal: prompts.length, points: 25 }
+                        { isBagrut: true, qNumber: qIdx + 1, qTotal: prompts.length, points: 25, navItemId: `p1_q_${qIdx}`, partTitle: `פרק א׳ · ${topic.title}` }
                     )).join("")}
                 </div>
             `;
@@ -3347,6 +4122,8 @@
             activeExamSession.chosenTopicIdx = topicIdx;
             renderBagrutPart1TopicCards();
             renderBagrutPart1Questions();
+            renderExamQuestionMap();
+            updateStageFooterNav();
             publishLiveStudentStatus();
             if (typeof saveExamProgress === "function") saveExamProgress();
         }
@@ -3361,51 +4138,25 @@
             if (stdWrap) stdWrap.classList.toggle("hidden", isBagrut);
             if (bagrutWrap) bagrutWrap.classList.toggle("hidden", !isBagrut);
 
-            const tab1 = document.getElementById("stepTab1");
-            const tab2 = document.getElementById("stepTab2");
-            const tab3 = document.getElementById("stepTab3");
-            if (tab1) tab1.textContent = isBagrut ? "1. פרק א': נושא אישי (50 נק')" : "1. פרק א': הבנת הנשמע";
-            if (tab2) tab2.textContent = isBagrut ? "2. אוצר מילים לגרסה" : "2. אוצר מילים לפרק ב'";
-            if (tab3) tab3.textContent = isBagrut ? "3. פרק ב': סרטון אנימציה (50 נק')" : "3. פרק ב': סרטון והבעה";
-
-            const p1ContinueTxt = document.getElementById("part1ContinueBtnText");
-            if (p1ContinueTxt) p1ContinueTxt.textContent = isBagrut ? "המשך לאוצר המילים ולפרק ב' (סרטון אנימציה)" : "המשך לבנק מילות העזר ולפרק ב'";
             const p2Badge = document.getElementById("part2HeaderBadge");
             if (p2Badge) {
-                if (isBagrut) {
-                    p2Badge.className = "kb-bagrut-kicker kb-bagrut-kicker-teal";
-                    p2Badge.textContent = "פרק ב׳ · סרטון אנימציה · 50 נקודות · 2 שאלות";
-                } else {
-                    p2Badge.className = "inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-teal-100 text-teal-900 mb-1";
-                    p2Badge.textContent = "פרק ב' • 30 נקודות (הבעה בעל פה)";
-                }
+                p2Badge.className = "kb-bagrut-kicker kb-bagrut-kicker-teal";
+                p2Badge.textContent = isBagrut
+                    ? "פרק ב׳ · סרטון אנימציה · 50 נקודות · 2 שאלות"
+                    : "פרק ב׳ · סרטון והבעה בעל פה · 30 נקודות";
             }
             const p2MainCard = document.getElementById("part2MainCard");
-            if (p2MainCard) {
-                p2MainCard.className = isBagrut
-                    ? "kb-bagrut-surface space-y-5"
-                    : "bg-white rounded-3xl shadow-sm border-2 border-teal-100 p-6 space-y-4";
-            }
+            if (p2MainCard) p2MainCard.className = "kb-bagrut-surface space-y-5";
             const p2TitleEl = document.getElementById("part2VideoTitle");
-            if (p2TitleEl) {
-                p2TitleEl.className = isBagrut ? "kb-bagrut-title" : "text-lg md:text-xl font-extrabold text-slate-900";
-            }
+            if (p2TitleEl) p2TitleEl.className = "kb-bagrut-title";
             const p2SubLine = document.getElementById("part2SubtitleLine");
             if (p2SubLine) {
-                p2SubLine.textContent = isBagrut
-                    ? "קראו את ההקדמה, צפו בסרטון והקליטו תשובה קולית לכל שאלה למטה (מינימום 30 שניות להקלטה)."
-                    : "צפו בסרטון המוטמע כאן בדף ולאחר מכן הקליטו את תשובותיכם הקוליות לכל שאלה";
+                p2SubLine.textContent = "קראו את ההקדמה, צפו בסרטון והמשיכו לשאלות ההקלטה בזו אחר זו (מינימום 30 שניות להקלטה).";
             }
             const p2VocabBtn = document.getElementById("part2BagrutVocabBtn");
-            if (p2VocabBtn) p2VocabBtn.classList.toggle("hidden", !isBagrut);
+            if (p2VocabBtn) p2VocabBtn.classList.remove("hidden");
             const p2MicBar = document.getElementById("part2MicBar");
-            if (p2MicBar) {
-                p2MicBar.className = isBagrut
-                    ? "kb-bagrut-mic-quiet"
-                    : "bg-gradient-to-l from-rose-50 via-amber-50 to-teal-50 border border-rose-200/80 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3";
-            }
-            const p2QHead = document.getElementById("part2QuestionsHeader");
-            if (p2QHead) p2QHead.classList.toggle("hidden", !isBagrut);
+            if (p2MicBar) p2MicBar.className = "kb-bagrut-mic-quiet";
 
             const listeningNoticeBanner = document.getElementById("listeningTwiceNoticeBanner");
             if (listeningNoticeBanner) {
@@ -3413,7 +4164,6 @@
             }
 
             if (isBagrut) {
-                // Keep vocab strip hidden on Bagrut to avoid crowding — vocab is available via button & Step 2
                 const strip1 = document.getElementById("bagrutPart1VocabStrip");
                 if (strip1) strip1.classList.add("hidden");
                 renderBagrutPart1TopicCards();
@@ -3442,97 +4192,97 @@
                         : "מוכן להקראה קולית ברורה בעברית (לחצו על 'השמע קטע שמע') ✔";
                 }
 
-                // Render Part 1 Questions
+                // Render Calm Single-Question Part 1 Cards
                 const qContainer = document.getElementById("part1QuestionsContainer");
-                qContainer.innerHTML = (ex.part1Questions || []).map((q, idx) => {
+                const qsList = ex.part1Questions || [];
+                qContainer.innerHTML = qsList.map((q, idx) => {
                     let bodyHtml = "";
                     if (q.type === "mcq") {
-                        bodyHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                        bodyHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                             ${q.options.map((opt, optIdx) => `
-                                <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 cursor-pointer transition">
-                                    <input type="radio" name="p1_q_${q.id}" value="${optIdx}" onchange="recordPart1Answer('${q.id}', ${optIdx})" class="w-4 h-4 text-indigo-600">
-                                    <span class="text-xs md:text-sm font-medium text-slate-800">${escapeHtml(opt)}</span>
+                                <label class="kb-mcq-opt">
+                                    <input type="radio" name="p1_q_${q.id}" value="${optIdx}" onchange="recordPart1Answer('${q.id}', ${optIdx})" class="w-4 h-4 text-indigo-600 shrink-0">
+                                    <span>${escapeHtml(opt)}</span>
                                 </label>
                             `).join("")}
                         </div>`;
                     } else if (q.type === "fill") {
-                        bodyHtml = `<div class="flex flex-wrap gap-2 pt-2">
+                        bodyHtml = `<div class="flex flex-wrap gap-2.5 pt-1">
                             ${(q.options || []).map(word => `
-                                <button type="button" onclick="selectFillWord('${q.id}', '${escapeJs(word)}', this)" class="fill-btn-${q.id} px-4 py-2 rounded-xl border-2 border-slate-200 bg-slate-50 hover:border-teal-400 text-xs md:text-sm font-bold text-slate-800 transition">
+                                <button type="button" onclick="selectFillWord('${q.id}', '${escapeJs(word)}', this)" class="fill-btn-${q.id} px-5 py-2.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:border-teal-400 text-sm md:text-base font-bold text-slate-800 transition">
                                     ${escapeHtml(word)}
                                 </button>
                             `).join("")}
                         </div>`;
                     } else if (q.type === "order") {
                         const shuffled = [...(q.words || [])].sort(() => Math.random() - 0.5);
-                        bodyHtml = `<div class="space-y-2.5 pt-2">
-                            <div id="orderBuilt_${q.id}" class="min-h-[44px] p-2.5 rounded-xl bg-indigo-50/60 border border-indigo-200 flex flex-wrap gap-2 items-center">
-                                <span class="text-xs text-slate-400">לחצו על המילים למטה לפי הסדר הנכון...</span>
+                        bodyHtml = `<div class="space-y-3 pt-1">
+                            <div id="orderBuilt_${q.id}" class="min-h-[52px] p-3 rounded-xl bg-indigo-50/60 border border-indigo-200 flex flex-wrap gap-2 items-center">
+                                <span class="text-sm text-slate-400">לחצו על המילים למטה לפי הסדר הנכון...</span>
                             </div>
                             <div class="flex flex-wrap gap-2">
                                 ${shuffled.map(w => `
-                                    <button type="button" onclick="appendOrderWord('${q.id}', '${escapeJs(w)}')" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:border-indigo-500 text-xs md:text-sm font-bold text-slate-800 shadow-2xs transition">
+                                    <button type="button" onclick="appendOrderWord('${q.id}', '${escapeJs(w)}')" class="px-4 py-2 rounded-xl bg-white border border-slate-300 hover:border-indigo-500 text-sm font-bold text-slate-800 shadow-2xs transition">
                                         ${escapeHtml(w)}
                                     </button>
                                 `).join("")}
-                                <button type="button" onclick="clearOrderWords('${q.id}')" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">
-                                    נקה משפט
+                                <button type="button" onclick="clearOrderWords('${q.id}')" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-extrabold">
+                                    ↺ נקה משפט
                                 </button>
                             </div>
                         </div>`;
                     }
 
                     const qAr = getArabicTranslation(q.prompt, q.promptAr);
-                    return `<div class="bg-white rounded-2xl shadow-2xs border border-slate-200 p-5 space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-lg">שאלה ${idx + 1} מתוך ${ex.part1Questions.length}</span>
-                            <div class="flex items-center gap-2">
+                    const qNumStr = String(idx + 1).padStart(2, "0");
+                    return `<div class="kb-std-q-card" data-exam-item="p1_q_${idx}">
+                        <div class="kb-bagrut-q-top">
+                            <div class="kb-bagrut-q-num-wrap">
+                                <span class="kb-bagrut-q-num" aria-hidden="true">${qNumStr}</span>
+                                <div>
+                                    <div class="text-sm font-black text-slate-900">שאלה ${idx + 1} מתוך ${qsList.length}</div>
+                                    <div class="kb-bagrut-q-meta">פרק א׳ · הבנת הנשמע</div>
+                                </div>
+                            </div>
+                            <div class="shrink-0">
                                 ${qAr ? arabicToggleButtonHtml('qAr_' + q.id) : ''}
                             </div>
                         </div>
-                        <p class="text-sm md:text-base font-bold text-slate-900">${escapeHtml(q.prompt)}</p>
-                        ${qAr ? arabicBoxHtml('qAr_' + q.id, qAr, 'qar_' + q.id) : ''}
+                        <div class="kb-bagrut-q-prompt-box">
+                            <p class="kb-std-q-prompt">${escapeHtml(q.prompt)}</p>
+                            ${qAr ? arabicBoxHtml('qAr_' + q.id, qAr, 'qar_' + q.id) : ''}
+                        </div>
                         ${bodyHtml}
                     </div>`;
                 }).join("");
             }
 
-            // Render Vocab Bank (keep strip hidden on Bagrut 14386 to avoid crowding — button + Step 2 available)
-            {
-                const strip = document.getElementById("part2VocabStrip");
-                const chips = document.getElementById("part2VocabChips");
-                const vb = ex.vocabBank || [];
-                if (strip && chips) {
-                    strip.classList.toggle("hidden", isBagrut || !vb.length);
-                    if (!isBagrut) {
-                        chips.innerHTML = vb.map(item => `
-                            <div class="rounded-xl bg-white border border-amber-200 px-3 py-2 text-center shadow-2xs">
-                                <div class="text-sm md:text-base font-extrabold text-slate-900 leading-snug">${escapeHtml(item.he)}</div>
-                                <div class="text-xs font-bold text-amber-900 leading-snug" dir="rtl" lang="ar">${escapeHtml(item.ar || "")}</div>
-                            </div>`).join("");
-                    }
-                }
-            }
+            // Keep inline vocab strips hidden — vocabulary is now cleanly in the Collapsible Side Vocab Drawer
+            const strip = document.getElementById("part2VocabStrip");
+            if (strip) strip.classList.add("hidden");
             const vGrid = document.getElementById("vocabCardsGrid");
-            vGrid.innerHTML = (ex.vocabBank || []).map((item) => `
-                <div class="text-right p-3.5 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50/70 border border-amber-200 flex flex-col justify-between gap-1.5">
-                    <span class="text-sm font-extrabold text-slate-900">${escapeHtml(item.he)}</span>
-                    <span class="text-xs font-bold text-amber-900" dir="rtl">${escapeHtml(item.ar)}</span>
-                </div>
-            `).join("");
+            if (vGrid) {
+                vGrid.innerHTML = (ex.vocabBank || []).map((item) => `
+                    <div class="text-right p-3.5 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col justify-between gap-1.5">
+                        <span class="text-sm font-extrabold text-slate-900">${escapeHtml(item.he)}</span>
+                        <span class="text-xs font-bold text-amber-900" dir="rtl">${escapeHtml(item.ar)}</span>
+                    </div>
+                `).join("");
+            }
 
-            // Render Part 2 Video Introduction, Player & Speaking Prompts
+            // Render Part 2 Video Introduction (ALL Grades ט'–י"א!), Player & Speaking Prompts
             document.getElementById("part2VideoTitle").textContent = ex.part2Title || "צפייה בסרטון והבעה בעל פה";
             const introBox = document.getElementById("part2IntroContainer");
             if (introBox) {
-                if (ex.part2Intro) {
+                const introTxt = ex.part2Intro || ex.part2Moral || "";
+                if (introTxt) {
                     introBox.classList.remove("hidden");
                     introBox.innerHTML = `
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <span class="kb-bagrut-intro-label">הקדמה ותקציר לצפייה בסרטון</span>
                             ${ex.part2IntroAr ? arabicToggleButtonHtml('part2IntroArBox') : ''}
                         </div>
-                        <p class="kb-bagrut-intro-text">${escapeHtml(ex.part2Intro)}</p>
+                        <p class="kb-bagrut-intro-text">${escapeHtml(introTxt)}</p>
                         ${ex.part2IntroAr ? arabicBoxHtml('part2IntroArBox', ex.part2IntroAr, 'p2ia') : ''}
                     `;
                 } else {
@@ -3570,44 +4320,33 @@
             const recOffset = isBagrut ? 2 : 0;
             const p2Container = document.getElementById("part2QuestionsContainer");
             if (p2Container) {
-                p2Container.className = isBagrut ? "kb-bagrut-q-list" : "space-y-4";
+                p2Container.className = "kb-bagrut-q-list";
                 const promptsList = ex.part2Prompts || [];
+                const perPromptPts = isBagrut ? 25 : Math.round(30 / Math.max(1, promptsList.length));
                 p2Container.innerHTML = promptsList.map((promptText, idx) => {
                     const recIdx = recOffset + idx;
-                    const badgeLbl = isBagrut
-                        ? `פרק ב׳ · שאלה ${idx + 1} מתוך ${promptsList.length}`
-                        : `משימת דיבור ${idx + 1}`;
                     return renderSpokenRecordingCardHtml(
                         promptText,
                         (ex.part2PromptsAr || [])[idx],
                         recIdx,
-                        badgeLbl,
+                        `פרק ב׳ · שאלה ${idx + 1} מתוך ${promptsList.length}`,
                         "teal",
-                        isBagrut ? { isBagrut: true, qNumber: idx + 1, qTotal: promptsList.length, points: 25 } : null
+                        { isBagrut, qNumber: idx + 1, qTotal: promptsList.length, points: perPromptPts, navItemId: `p2_q_${idx}`, partTitle: "פרק ב׳ · סרטון והבעה בעל פה" }
                     );
                 }).join("");
+                promptsList.forEach((_, idx) => renderPromptRecordingsList(recOffset + idx));
             }
         }
 
         function goToExamStep(stepNum) {
-            pauseAllExamMedia();
-            if (activeExamSession) {
-                activeExamSession.currentStep = stepNum;
-                publishLiveStudentStatus();
-                if (typeof saveExamProgress === "function") saveExamProgress();
+            if (!activeExamSession || !activeExamSession.examObj) return;
+            if (stepNum === 2) {
+                toggleVocabSideDrawer(true);
+                return;
             }
-            [1, 2, 3].forEach(n => {
-                document.getElementById(`examStep${n}`).classList.toggle("hidden", n !== stepNum);
-                const tab = document.getElementById(`stepTab${n}`);
-                if (n === stepNum) {
-                    tab.className = "py-2.5 px-3 rounded-xl text-xs md:text-sm font-extrabold bg-gradient-to-l from-indigo-600 to-purple-600 text-white transition shadow-xs";
-                } else {
-                    tab.className = "py-2.5 px-3 rounded-xl text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition";
-                }
-            });
-            window.scrollTo({ top: 140, behavior: "smooth" });
-            updateExamBottomNav(stepNum);
-            navRecord({ view: "studentExamView", tab: null, step: stepNum });
+            const items = buildExamNavItems(activeExamSession.examObj);
+            const target = items.find(it => it.step === stepNum) || items[0];
+            if (target) showExamNavItem(target.id);
         }
         // Listening player state: "idle" | "loading" | "playing" | "paused"
         let listeningState = "idle";
@@ -3835,6 +4574,7 @@
         function recordPart1Answer(qId, val) {
             if (!activeExamSession) return;
             activeExamSession.part1Answers[qId] = val;
+            if (typeof renderExamQuestionMap === "function") renderExamQuestionMap();
             if (typeof saveExamProgress === "function") saveExamProgress();
         }
 
@@ -3854,6 +4594,7 @@
             current.push(word);
             activeExamSession.part1Answers[qId] = current;
             renderOrderBuiltWords(qId);
+            if (typeof renderExamQuestionMap === "function") renderExamQuestionMap();
             if (typeof saveExamProgress === "function") saveExamProgress();
         }
 
@@ -3861,6 +4602,7 @@
             if (!activeExamSession) return;
             activeExamSession.part1Answers[qId] = [];
             renderOrderBuiltWords(qId);
+            if (typeof renderExamQuestionMap === "function") renderExamQuestionMap();
             if (typeof saveExamProgress === "function") saveExamProgress();
         }
 
@@ -3875,22 +4617,24 @@
         }
 
         async function toggleMicTester() {
-            const statusEl = document.getElementById("micTestStatusText");
-            const btn = document.getElementById("micTesterBtn");
+            const statusEls = [document.getElementById("micTestStatusText"), document.getElementById("coverMicStatusText")].filter(Boolean);
+            const btns = [document.getElementById("micTesterBtn"), document.getElementById("coverMicTesterBtn")].filter(Boolean);
+            const setStatus = (txt) => statusEls.forEach(el => { el.textContent = txt; });
+            const setBtn = (txt) => btns.forEach(b => { b.textContent = txt; });
             try {
                 if (micTesterStream) {
                     micTesterStream.getTracks().forEach(t => t.stop());
                     micTesterStream = null;
-                    statusEl.textContent = "בדיקת המיקרופון הושלמה בהצלחה ✔";
-                    btn.textContent = "בדיקת מיקרופון מהירה";
+                    setStatus("בדיקת המיקרופון הושלמה בהצלחה ✔");
+                    setBtn("🎙️ בדיקת מיקרופון מהירה");
                     return;
                 }
                 micTesterStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                statusEl.textContent = "המיקרופון מחובר ופעיל! ניתן להתחיל בהקלטות ✔";
-                btn.textContent = "סגור בדיקה";
+                setStatus("המיקרופון מחובר ופעיל! ניתן להתחיל בהקלטות ✔");
+                setBtn("⏹ סגור בדיקת מיקרופון");
                 showToast("המיקרופון פעיל ומוכן להקלטה!", "success");
             } catch (err) {
-                statusEl.textContent = getEnvironmentProblem() || "לא זוהתה גישה למיקרופון. יש לאשר הרשאת מיקרופון בדפדפן.";
+                setStatus(getEnvironmentProblem() || "לא זוהתה גישה למיקרופון. יש לאשר הרשאת מיקרופון בדפדפן.");
                 showToast("יש לאשר גישה למיקרופון בדפדפן", "error");
             }
         }
@@ -4048,6 +4792,10 @@
                     ? `נשמרו ${list.length} ${list.length === 1 ? "הקלטה" : "הקלטות"} ✔`
                     : "טרם הוקלטה תשובה (מומלץ להקליט לפחות 30 שניות)";
             }
+            if (!isRecording && typeof updateRec30sMeter === "function") {
+                updateRec30sMeter(promptIdx, totalSec || 0, false);
+            }
+            if (typeof renderExamQuestionMap === "function") renderExamQuestionMap();
         }
 
         function deletePromptRecording(promptIdx, recIdx) {
@@ -4107,11 +4855,15 @@
                 if (activeRecorderMeta[promptIdx] && activeRecorderMeta[promptIdx].timerId) {
                     clearInterval(activeRecorderMeta[promptIdx].timerId);
                 }
+                const existingSec = (activeExamSession && getPromptRecordingsTotalSec(normalizePromptRecordings(activeExamSession.part2Recordings[promptIdx]))) || 0;
                 const liveTimerId = setInterval(() => {
                     const elapsed = Math.floor((Date.now() - startTimeMs) / 1000);
                     const lbl = document.getElementById(`recStatusLabel_${promptIdx}`);
                     if (lbl) {
                         lbl.textContent = `🔴 מקליט כעת... ${formatRecSeconds(elapsed)}${elapsed < 30 ? " (מומלץ 30+ שניות)" : " ✔"}`;
+                    }
+                    if (typeof updateRec30sMeter === "function") {
+                        updateRec30sMeter(promptIdx, existingSec + elapsed, true);
                     }
                 }, 250);
                 activeRecorderMeta[promptIdx] = { startTimeMs, timerId: liveTimerId, replaceIdx };
@@ -6990,25 +7742,20 @@
             const prev = document.getElementById("examPrevBtn");
             const nextTxt = document.getElementById("examNextBtnText");
             const ind = document.getElementById("examStepIndicator");
-            if (!prev) return;
-            prev.disabled = step <= 1;
-            prev.classList.toggle("opacity-40", step <= 1);
-            nextTxt.textContent = step >= 3 ? "הגשה" : "הבא";
-            const isBagrut = activeExamSession && isBagrut14386Exam(activeExamSession.examObj);
-            const names = isBagrut
-                ? { 1: "פרק א': נושא אישי", 2: "אוצר מילים לגרסה", 3: "פרק ב': סרטון אנימציה" }
-                : { 1: "פרק א': האזנה", 2: "אוצר מילים", 3: "פרק ב': סרטון והקלטה" };
-            ind.textContent = `חלק ${step} מתוך 3 • ${names[step] || ""}`;
+            if (!prev || !activeExamSession || !activeExamSession.examObj) return;
+            const items = buildExamNavItems(activeExamSession.examObj);
+            const idx = Math.max(0, items.findIndex(it => it.id === activeExamSession.activeNavId));
+            const cur = items[idx];
+            prev.disabled = idx <= 0;
+            prev.classList.toggle("opacity-40", idx <= 0);
+            if (nextTxt) nextTxt.textContent = idx >= items.length - 1 ? "הגשה" : "הבא";
+            if (ind && cur) ind.textContent = `${cur.label} (${idx + 1}/${items.length})`;
         }
         function examStepPrev() {
-            if (!activeExamSession) return;
-            const s = activeExamSession.currentStep || 1;
-            if (s > 1) goToExamStep(s - 1);
+            if (typeof goExamPrevItem === "function") goExamPrevItem();
         }
         function examStepNext() {
-            if (!activeExamSession) return;
-            const s = activeExamSession.currentStep || 1;
-            if (s < 3) goToExamStep(s + 1); else openSubmitConfirmModal();
+            if (typeof goExamNextItem === "function") goExamNextItem();
         }
 
         /* ---------- Teacher class tools ---------- */
@@ -7717,7 +8464,9 @@
                         promptText: (sub.prompts || [])[k] || "",
                         topicTitle: sub.chosenPersonalTopic || "",
                         videoSummary: sub.videoMoral || "",
-                        durationSec: dur
+                        durationSec: dur,
+                        grade: sub.grade || "",
+                        examFormat: sub.examFormat || (isBagrut14386Sub(sub) ? "bagrut_14386" : "standard")
                     })
                 });
                 const ct = res.headers.get("content-type") || "";
@@ -7823,6 +8572,214 @@
             } else {
                 showToast("לא ניתן היה להשלים את הבדיקה האוטומטית ב-AI. ניתן להשתמש בכפתור 'העתק מחוון AI' או לבדוק ידנית.", "error");
             }
+        }
+
+        let batchAiCancelRequested = false;
+        let batchAiRunning = false;
+
+        function isSubmissionFromToday(sub) {
+            if (!sub) return false;
+            const now = new Date();
+            const d = now.getDate(), m = now.getMonth() + 1, y = now.getFullYear();
+            // Check timestamp inside sub.id (e.g., sub_1733...)
+            const idMatch = String(sub.id || "").match(/(\d{13})/);
+            if (idMatch) {
+                const dt = new Date(Number(idMatch[1]));
+                if (dt.getDate() === d && dt.getMonth() + 1 === m && dt.getFullYear() === y) return true;
+            }
+            const raw = String(sub.submittedAt || "");
+            if (!raw) return false;
+            const pad = n => String(n).padStart(2, "0");
+            const needles = [
+                `${d}.${m}.${y}`, `${pad(d)}.${pad(m)}.${y}`,
+                `${d}/${m}/${y}`, `${pad(d)}/${pad(m)}/${y}`,
+                `${y}-${pad(m)}-${pad(d)}`,
+                `${m}/${d}/${y}`, `${pad(m)}/${pad(d)}/${y}`
+            ];
+            return needles.some(n => raw.includes(n));
+        }
+
+        function stopBatchAiRegrade() {
+            batchAiCancelRequested = true;
+            showToast("עוצר את הבדיקה החוזרת לאחר התלמיד הנוכחי...", "info");
+        }
+
+        async function runBatchAiRegrade() {
+            if (!isTeacherRole()) {
+                showToast("הבדיקה החוזרת זמינה למורה/מנהלת בלבד.", "error");
+                return;
+            }
+            if (batchAiRunning) return;
+            const scope = (document.getElementById("batchAiScopeSelect") || {}).value || "TODAY_T";
+            const accessible = getTeacherAccessibleClassIds();
+            const classFilter = (document.getElementById("filterSubmissionClass") || {}).value || "ALL";
+            const search = ((document.getElementById("filterSubmissionSearch") || {}).value || "").trim().toLowerCase();
+
+            const targets = (systemState.submissions || []).filter(s => {
+                if (!accessible.includes(s.classId)) return false;
+                const isGradeT = String(s.grade || "").includes("ט") || String(s.className || "").includes("ט");
+                if (scope === "TODAY_T") return isGradeT && isSubmissionFromToday(s);
+                if (scope === "ALL_TODAY") return isSubmissionFromToday(s);
+                if (scope === "GRADE_T") return isGradeT;
+                if (classFilter !== "ALL" && s.classId !== classFilter) return false;
+                if (search && !String(s.studentName || "").toLowerCase().includes(search)) return false;
+                return true;
+            });
+
+            if (!targets.length) {
+                showToast("לא נמצאו הגשות תואמות לבחירה זו. נסי לבחור 'כל ההגשות של כיתה ט׳' או 'כל ההגשות המוצגות בסינון הנוכחי'.", "info");
+                return;
+            }
+
+            batchAiRunning = true;
+            batchAiCancelRequested = false;
+            const runBtn = document.getElementById("batchAiRunBtn");
+            const stopBtn = document.getElementById("batchAiStopBtn");
+            const wrap = document.getElementById("batchAiProgressWrap");
+            const txtEl = document.getElementById("batchAiProgressText");
+            const cntEl = document.getElementById("batchAiProgressCount");
+            const barEl = document.getElementById("batchAiProgressBar");
+            const logEl = document.getElementById("batchAiResultsLog");
+            if (runBtn) { runBtn.disabled = true; runBtn.classList.add("opacity-60"); }
+            if (stopBtn) stopBtn.classList.remove("hidden");
+            if (wrap) wrap.classList.remove("hidden");
+            if (logEl) logEl.innerHTML = "";
+
+            let updatedCount = 0;
+            let errorCount = 0;
+
+            for (let idx = 0; idx < targets.length; idx++) {
+                if (batchAiCancelRequested) break;
+                const sub = targets[idx];
+                const oldTotal = Number(sub.totalScore || 0);
+                if (txtEl) txtEl.textContent = `בודק את ${sub.studentName} (כיתה ${sub.className})...`;
+                if (cntEl) cntEl.textContent = `${idx + 1}/${targets.length}`;
+                if (barEl) barEl.style.width = `${Math.round(((idx) / targets.length) * 100)}%`;
+
+                try {
+                    // Load recordings from Firebase if not already in memory
+                    if ((!sub.recordings || !Object.keys(sub.recordings).length) && typeof Cloud !== "undefined" && Cloud.enabled()) {
+                        try {
+                            const audioMap = await Cloud.getSubmissionAudio(sub);
+                            if (audioMap && typeof audioMap === "object") sub.recordings = audioMap;
+                            sub._audioChecked = true;
+                        } catch (e) {}
+                    }
+
+                    const isBagrut = isBagrut14386Sub(sub);
+                    const recs = sub.recordings || {};
+                    const prompts = sub.prompts || [];
+                    const count = Math.max(prompts.length, ...Object.keys(recs).map(k => Number(k) + 1), 0);
+                    const draft = JSON.parse(JSON.stringify(sub.rubric || {}));
+                    const feedbacks = [];
+
+                    for (let k = 0; k < count; k++) {
+                        if (batchAiCancelRequested) break;
+                        const items = normalizePromptRecordings(recs[k]);
+                        if (!items.length) {
+                            draft[k] = Object.assign({}, draft[k] || {}, { scores: {}, feedback: "לא הוקלטה תשובה לשאלה זו (ציון 0).", durationNote: "ללא הקלטה" });
+                            continue;
+                        }
+                        // Ensure durations are known
+                        let dur = getSubmissionPromptDurationSec(sub, k);
+                        if (dur === null) {
+                            let sumD = 0;
+                            for (const it of items) {
+                                if (typeof it.durationSec === "number" && it.durationSec > 0) sumD += it.durationSec;
+                                else {
+                                    const p = await probeAudioDataUrlDuration(it.dataUrl);
+                                    if (p && p > 0) { it.durationSec = Math.round(p * 10) / 10; sumD += it.durationSec; }
+                                }
+                            }
+                            if (sumD > 0) dur = Math.round(sumD);
+                        }
+
+                        const res = await fetch("/api/evaluate-recording", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                                audioDataUrls: items.map(it => it.dataUrl),
+                                promptText: prompts[k] || "",
+                                topicTitle: sub.chosenPersonalTopic || "",
+                                videoSummary: sub.videoMoral || "",
+                                durationSec: dur,
+                                grade: sub.grade || "",
+                                examFormat: isBagrut ? "bagrut_14386" : "standard"
+                            })
+                        });
+                        const ct = res.headers.get("content-type") || "";
+                        if (!ct.includes("application/json")) {
+                            throw new Error("בדיקת AI אוטומטית זמינה רק דרך קישור השרת (AI Studio) ולא מ-GitHub Pages.");
+                        }
+                        const data = await res.json();
+                        if (!res.ok || !data.ok || !data.evaluation) {
+                            throw new Error(data.error || "שגיאה בבדיקת ההקלטה");
+                        }
+                        const ev = data.evaluation;
+                        const entry = { scores: {}, cefr: ev.cefr || "A2", strengths: ev.strengths || "", improve: ev.improve || "", languageErrors: ev.languageErrors || "", durationNote: ev.durationNote || "", feedback: ev.feedback || "", recheck: !ev.audible };
+                        if (ev.audible) {
+                            if (isBagrut) {
+                                entry.rubricMode = "14386";
+                                entry.scores = { content: ev.contentScore, fluency: ev.fluencyScore, grammar: ev.grammarScore, vocab: ev.vocabScore };
+                            } else {
+                                const to5 = (sc, mx) => Math.max(0, Math.min(5, Math.round((sc / mx) * 5)));
+                                entry.scores = {
+                                    comprehension: to5(ev.contentScore, 40),
+                                    vocabulary: to5(ev.vocabScore, 20),
+                                    accuracy: to5(ev.grammarScore, 20),
+                                    fluency: to5(ev.fluencyScore, 20),
+                                    pronunciation: to5(ev.fluencyScore, 20)
+                                };
+                                entry.example = ev.languageErrors || "";
+                            }
+                        }
+                        draft[k] = entry;
+                        if (entry.feedback) feedbacks.push(`שאלה ${k + 1}: ${entry.feedback}`);
+                    }
+
+                    if (!batchAiCancelRequested) {
+                        sub.rubric = draft;
+                        const rsum = computeRubricSummary(sub, draft);
+                        sub.rubricStatus = rsum.status;
+                        sub.rubricScore100 = rsum.status === "graded" ? rsum.score100 : null;
+                        if (isBagrut) {
+                            if (rsum.p1Complete) sub.part1Score = rsum.part1Score50;
+                            if (rsum.p2Complete) sub.part2Score = rsum.part2Score50;
+                        } else if (rsum.status === "graded") {
+                            sub.part2Score = Math.round(rsum.score100 * 0.3);
+                        } else if (count > 0 && countRecordedPrompts(recs) === 0) {
+                            sub.part2Score = 0;
+                        }
+                        sub.totalScore = Number(sub.part1Score || 0) + Number(sub.part2Score || 0);
+                        const levels = Object.values(draft).map(e => e && e.cefr).filter(Boolean);
+                        if (levels.length) sub.cefrEstimate = levels.sort((a, b) => levels.filter(x => x === b).length - levels.filter(x => x === a).length)[0];
+                        if (feedbacks.length) sub.feedback = feedbacks.join(" | ");
+                        saveSystemState();
+                        Cloud.saveSubmission(sub, false);
+                        updatedCount++;
+                        if (logEl) {
+                            logEl.insertAdjacentHTML("afterbegin", `<div class="rounded-xl bg-white border border-emerald-200 px-3 py-1.5 flex items-center justify-between gap-2"><span class="font-bold text-slate-900">✔ ${escapeHtml(sub.studentName)} (${escapeHtml(sub.className)})</span><span class="font-extrabold text-emerald-700">${oldTotal} → ${sub.totalScore} / 100</span></div>`);
+                        }
+                    }
+                } catch (err) {
+                    errorCount++;
+                    const msg = err && err.message ? err.message : "שגיאה";
+                    if (logEl) {
+                        logEl.insertAdjacentHTML("afterbegin", `<div class="rounded-xl bg-rose-50 border border-rose-200 px-3 py-1.5 text-rose-800 font-bold">✕ ${escapeHtml(sub.studentName)}: ${escapeHtml(msg)}</div>`);
+                    }
+                    if (msg.includes("GitHub Pages") || msg.includes("GEMINI_API_KEY")) break;
+                }
+            }
+
+            if (barEl) barEl.style.width = "100%";
+            if (txtEl) txtEl.textContent = batchAiCancelRequested
+                ? `הבדיקה נעצרה. עודכנו ${updatedCount} תלמידים.`
+                : `הבדיקה הושלמה! עודכנו ${updatedCount} מתוך ${targets.length} הגשות${errorCount ? ` (${errorCount} שגיאות)` : ""}.`;
+            if (runBtn) { runBtn.disabled = false; runBtn.classList.remove("opacity-60"); }
+            if (stopBtn) stopBtn.classList.add("hidden");
+            batchAiRunning = false;
+            renderDashboard();
+            if (updatedCount > 0) showToast(`עודכנו בהצלחה ${updatedCount} הגשות לפי המחוונים! ✔`, "success");
         }
 
         function copyAiRubric14386Prompt() {
@@ -9318,7 +10275,15 @@
         });
         try { if (typeof setListeningButtons === "function") setListeningButtons(); } catch (e) {}
         const pb = document.getElementById("listeningPlaysRemainingBadge"); if (pb) pb.textContent = `האזנות שנותרו: ${a.maxPlays - a.playsUsed} מתוך ${a.maxPlays}`;
-        if (p.step && p.step > 1) goToExamStep(p.step);
+        if (typeof showExamNavItem === "function") {
+            const items = buildExamNavItems(a.examObj);
+            const target = (p.step && p.step >= 3)
+                ? (items.find(it => it.step === 3) || items[0])
+                : (items[0]);
+            if (target) showExamNavItem(target.id, { skipPause: true, noScroll: true });
+        } else if (p.step && p.step > 1) {
+            goToExamStep(p.step);
+        }
         updateTimerDisplay();
         saveExamProgress();
         showToast("המשכנו מהמקום שבו עצרתם. הקלטות צריך להקליט שוב.", "success");
