@@ -401,6 +401,39 @@
         .kb-vocab-row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem .95rem;border-radius:.95rem;background:#ffffff;border:1px solid #e2e8f0;border-right:3px solid #f59e0b}
         .kb-vocab-he{font-size:.96rem;font-weight:800;color:#0f172a}
         .kb-vocab-ar{font-size:.88rem;font-weight:700;color:#92400e;text-align:left}
+
+        /* Grade Results Analytics Dashboard (Teacher & Site Admin) */
+        .kb-an-root{font-family:'Heebo',system-ui,-apple-system,sans-serif;color:#0f172a}
+        .kb-an-num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+        .kb-an-panel{background:#ffffff;border:1px solid #e2e8f0;border-radius:1.25rem;padding:1.35rem 1.5rem}
+        .kb-an-kpi-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid #e2e8f0;border-radius:1.25rem;background:#ffffff;overflow:hidden}
+        .kb-an-kpi-cell{padding:1.1rem 1.25rem;border-left:1px solid #f1f5f9;display:flex;flex-direction:column;gap:.2rem}
+        .kb-an-kpi-cell:last-child{border-left:0}
+        @media (max-width:1024px){.kb-an-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kb-an-kpi-cell{border-bottom:1px solid #f1f5f9}}
+        .kb-an-seg{display:inline-flex;align-items:center;gap:.2rem;padding:.25rem;background:#f1f5f9;border-radius:.75rem}
+        .kb-an-seg-btn{padding:.4rem .8rem;border-radius:.55rem;font-size:.75rem;font-weight:700;color:#475569;transition:background-color .15s,color .15s;white-space:nowrap}
+        .kb-an-seg-btn.is-active{background:#ffffff;color:#0f172a;box-shadow:0 1px 2px rgba(15,23,42,.08)}
+        .kb-an-chart-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:1.25rem;align-items:stretch}
+        @media (max-width:960px){.kb-an-chart-grid{grid-template-columns:1fr}}
+        .kb-an-hist-wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.65rem;align-items:end;height:185px;padding-top:1.25rem;border-bottom:1px solid #e2e8f0}
+        .kb-an-hist-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:.35rem;cursor:pointer;padding:0 .15rem .45rem;border-radius:.65rem .65rem 0 0;transition:background-color .15s}
+        .kb-an-hist-col:hover{background:#f8fafc}
+        .kb-an-hist-col.is-selected{background:#eef2ff;outline:1.5px solid #6366f1}
+        .kb-an-hist-bar{width:100%;max-width:48px;border-radius:.45rem .45rem 0 0;min-height:4px;transition:opacity .15s,transform .15s}
+        .kb-an-track{width:100%;height:.5rem;border-radius:9999px;background:#f1f5f9;overflow:hidden}
+        .kb-an-fill{height:100%;border-radius:9999px}
+        .kb-an-table{width:100%;border-collapse:collapse;text-align:right;font-size:.82rem}
+        .kb-an-table th{padding:.65rem .75rem;font-size:.73rem;font-weight:700;color:#64748b;border-bottom:1px solid #e2e8f0;background:#f8fafc;white-space:nowrap}
+        .kb-an-table td{padding:.7rem .75rem;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+        .kb-an-table tbody tr{transition:background-color .14s}
+        .kb-an-table tbody tr:hover{background:#f8fafc}
+        .kb-an-table tbody tr.is-clickable{cursor:pointer}
+        @media print{
+            body *{visibility:hidden}
+            #dashPanelAnalytics,#dashPanelAnalytics *{visibility:visible}
+            #dashPanelAnalytics{position:absolute;inset:0;width:100%;padding:0;background:#ffffff}
+            .kb-an-no-print{display:none!important}
+        }
     </style>
 <script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
 <body class="min-h-screen flex flex-col">
@@ -1175,16 +1208,19 @@
                 <button id="dashTabLive" onclick="switchDashboardTab('live')" class="px-4 py-2 rounded-xl text-xs md:text-sm font-extrabold bg-indigo-600 text-white transition">
                     🟢 מעקב חי וציונים
                 </button>
-                <button id="dashTabSubmissions" onclick="switchDashboardTab('submissions')" class="px-4 py-2 rounded-xl text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition">
+                <button id="dashTabSubmissions" onclick="switchDashboardTab('submissions')" class="px-4 py-2 rounded-xl text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition whitespace-nowrap shrink-0">
                     תוצאות והקלטות תלמידים (מורה)
                 </button>
-                <button id="dashTabExams" onclick="switchDashboardTab('exams')" class="px-4 py-2 rounded-xl text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition">
+                <button id="dashTabAnalytics" onclick="switchDashboardTab('analytics')" class="px-4 py-2 rounded-xl text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition whitespace-nowrap shrink-0">
+                    ניתוח תוצאות וציונים
+                </button>
+                <button id="dashTabExams" onclick="switchDashboardTab('exams')" class="px-4 py-2 rounded-xl text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition whitespace-nowrap shrink-0">
                     מבחנים ושיבוץ גרסאות
                 </button>
-                <button id="dashTabClasses" onclick="switchDashboardTab('classes')" class="px-4 py-2 rounded-xl text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition">
+                <button id="dashTabClasses" onclick="switchDashboardTab('classes')" class="px-4 py-2 rounded-xl text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition whitespace-nowrap shrink-0">
                     ניהול כיתות וקודים
                 </button>
-                <button id="dashTabStaffAdmin" onclick="switchDashboardTab('staff')" class="px-4 py-2 rounded-xl text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition">
+                <button id="dashTabStaffAdmin" onclick="switchDashboardTab('staff')" class="px-4 py-2 rounded-xl text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition whitespace-nowrap shrink-0">
                     דשבורד בקרה ועריכת מנהלת האתר
                 </button>
             </div>
@@ -1334,6 +1370,206 @@
                 </div>
             </div>
 
+            <!-- TAB: GRADE RESULTS ANALYTICS DASHBOARD (Teacher & Site Admin) -->
+            <div id="dashPanelAnalytics" class="hidden kb-an-root space-y-5">
+                <!-- Header + Actions -->
+                <div class="kb-an-panel space-y-4">
+                    <div class="flex flex-wrap items-start justify-between gap-4">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500" id="analyticsScopeMeta">
+                                <span>ניתוח פדגוגי</span>
+                                <span aria-hidden="true">·</span>
+                                <span id="analyticsRoleScopeLabel">כל הכיתות שלי</span>
+                                <span aria-hidden="true">·</span>
+                                <span id="analyticsSampleCount" class="kb-an-num">0 הגשות</span>
+                            </div>
+                            <h3 class="text-lg md:text-xl font-black text-slate-900" id="analyticsMainTitle">דשבורד ניתוח תוצאות וציונים</h3>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 kb-an-no-print">
+                            <button type="button" onclick="exportAnalyticsCsv()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold transition whitespace-nowrap shrink-0">
+                                ייצוא דוח CSV
+                            </button>
+                            <button type="button" onclick="printAnalyticsReport()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition whitespace-nowrap shrink-0">
+                                הדפסת דוח ניתוח
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filter Toolbar -->
+                    <div class="pt-3 border-t border-slate-100 flex flex-wrap items-end gap-3 kb-an-no-print">
+                        <div id="analyticsTeacherFilterWrap" class="hidden flex-col gap-1 min-w-[165px]">
+                            <label for="analyticsTeacherFilter" class="text-[11px] font-bold text-slate-500">מורה</label>
+                            <select id="analyticsTeacherFilter" onchange="renderGradeAnalyticsDashboard()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white text-slate-800 outline-none focus:border-indigo-500"></select>
+                        </div>
+                        <div class="flex flex-col gap-1 min-w-[130px]">
+                            <label for="analyticsGradeFilter" class="text-[11px] font-bold text-slate-500">שכבה</label>
+                            <select id="analyticsGradeFilter" onchange="renderGradeAnalyticsDashboard()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white text-slate-800 outline-none focus:border-indigo-500">
+                                <option value="ALL">כל השכבות</option>
+                                <option value="ט">כיתה ט׳</option>
+                                <option value="י">כיתה י׳</option>
+                                <option value="יא">כיתה י״א (בגרות 14386)</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-col gap-1 min-w-[160px]">
+                            <label for="analyticsClassFilter" class="text-[11px] font-bold text-slate-500">כיתה</label>
+                            <select id="analyticsClassFilter" onchange="renderGradeAnalyticsDashboard()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white text-slate-800 outline-none focus:border-indigo-500">
+                                <option value="ALL">כל הכיתות</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-col gap-1 min-w-[175px] flex-1 max-w-xs">
+                            <label for="analyticsExamFilter" class="text-[11px] font-bold text-slate-500">גרסת מבחן</label>
+                            <select id="analyticsExamFilter" onchange="renderGradeAnalyticsDashboard()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white text-slate-800 outline-none focus:border-indigo-500">
+                                <option value="ALL">כל המבחנים</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <span class="text-[11px] font-bold text-slate-500">סוג הגשה</span>
+                            <div class="kb-an-seg" role="group" aria-label="סוג הגשה">
+                                <button type="button" id="analyticsModeBtn_official" onclick="setAnalyticsModeFilter('official')" class="kb-an-seg-btn is-active">רשמיים</button>
+                                <button type="button" id="analyticsModeBtn_practice" onclick="setAnalyticsModeFilter('practice')" class="kb-an-seg-btn">תרגול</button>
+                                <button type="button" id="analyticsModeBtn_all" onclick="setAnalyticsModeFilter('all')" class="kb-an-seg-btn">הכל</button>
+                            </div>
+                        </div>
+                        <button type="button" id="analyticsResetFiltersBtn" onclick="resetAnalyticsFilters()" class="hidden px-3 py-2 rounded-xl text-xs font-bold text-indigo-700 hover:bg-indigo-50 transition whitespace-nowrap">
+                            איפוס סינון
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Empty State (shown when 0 matching submissions) -->
+                <div id="analyticsEmptyState" class="hidden kb-an-panel text-center py-12 space-y-3">
+                    <h4 class="text-base font-extrabold text-slate-900">אין עדיין תוצאות התואמות לסינון הנוכחי</h4>
+                    <p class="text-xs text-slate-500 max-w-md mx-auto">ברגע שתלמידים יגישו מבחנים (או לאחר שתשני את הסינון למעלה), יוצגו כאן גרפי ההתפלגות, ניתוח ממדי הדיבור, השוואת כיתות ותובנות פדגוגיות.</p>
+                    <button type="button" onclick="resetAnalyticsFilters()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+                        הצג את כל ההגשות
+                    </button>
+                </div>
+
+                <!-- Populated Analytics Body -->
+                <div id="analyticsPopulatedBody" class="space-y-5">
+                    <!-- 5-Metric Executive KPI Strip -->
+                    <div id="analyticsKpiStrip" class="kb-an-kpi-grid"></div>
+
+                    <!-- Primary Charts Row: Score Distribution + Rubric & CEFR Breakdown -->
+                    <div class="kb-an-chart-grid">
+                        <!-- Score Distribution Histogram -->
+                        <div class="kb-an-panel flex flex-col justify-between gap-4">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <h4 class="text-sm font-extrabold text-slate-900">התפלגות ציונים לפי טווחים</h4>
+                                    <p class="text-xs text-slate-500 mt-0.5">לחצי על עמודה כדי לסנן את התלמידים והכיתות בטווח זה</p>
+                                </div>
+                                <button type="button" id="analyticsClearBandBtn" onclick="setAnalyticsBandFilter(null)" class="hidden text-xs font-bold text-indigo-700 hover:underline whitespace-nowrap">
+                                    הצג את כל הטווחים
+                                </button>
+                            </div>
+                            <div id="analyticsHistogramWrap" class="kb-an-hist-wrap"></div>
+                            <div id="analyticsHistogramSummary" class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pt-1"></div>
+                        </div>
+
+                        <!-- Speaking Rubric Dimensions + 30s Rule + CEFR -->
+                        <div class="kb-an-panel flex flex-col justify-between gap-4">
+                            <div>
+                                <h4 class="text-sm font-extrabold text-slate-900">ניתוח ממדי הדיבור (פרק ב׳ / בגרות 14386)</h4>
+                                <p class="text-xs text-slate-500 mt-0.5" id="analyticsRubricSubnote">ממוצע שליטה לפי קריטריוני המחוון הרשמי</p>
+                            </div>
+                            <div id="analyticsRubricBars" class="space-y-3"></div>
+                            <div class="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="space-y-1.5">
+                                    <p class="text-xs font-bold text-slate-700">עמידה בכלל 30 השניות (הקלטות)</p>
+                                    <div id="analyticsDurationCompliance" class="space-y-1 text-xs text-slate-600"></div>
+                                </div>
+                                <div class="space-y-1.5">
+                                    <p class="text-xs font-bold text-slate-700">התפלגות רמות CEFR משוערות</p>
+                                    <div id="analyticsCefrDistribution" class="space-y-1 text-xs text-slate-600"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grade-Level Comparison + Class Breakdown Table -->
+                    <div class="kb-an-panel space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h4 class="text-sm font-extrabold text-slate-900">השוואת שכבות וכיתות</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">השוואת ממוצע פרק א׳, פרק ב׳, ציון סופי ושיעור השלמת בדיקה — לחצי על כיתה למיקוד</p>
+                            </div>
+                            <div id="analyticsGradeCompareStrip" class="flex flex-wrap items-center gap-4 text-xs"></div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="kb-an-table">
+                                <thead>
+                                    <tr>
+                                        <th>כיתה ושכבה</th>
+                                        <th id="analyticsClassTeacherColHead" class="hidden">מורה</th>
+                                        <th>הגשות / תלמידים</th>
+                                        <th>פרק א׳</th>
+                                        <th>פרק ב׳</th>
+                                        <th>ממוצע סופי</th>
+                                        <th>עוברים (55+)</th>
+                                        <th>נבדקו במחוון</th>
+                                        <th class="w-36">השוואה יחסית</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="analyticsClassTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Admin-Only: Teacher Comparison Matrix -->
+                    <div id="analyticsAdminTeachersPanel" class="hidden kb-an-panel space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h4 class="text-sm font-extrabold text-slate-900">ניתוח מוסדי לפי מורים (מבט-על מנהלת האתר)</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">מעקב רוחבי אחר התקדמות הכיתות, ממוצעי הציונים והשלמת בדיקת ההקלטות אצל כל מורה</p>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="kb-an-table">
+                                <thead>
+                                    <tr>
+                                        <th>שם המורה</th>
+                                        <th>כיתות</th>
+                                        <th>הגשות</th>
+                                        <th>ממוצע סופי</th>
+                                        <th>שיעור עוברים (55+)</th>
+                                        <th>מצטיינים (85+)</th>
+                                        <th>זקוקים לחיזוק (&lt;55)</th>
+                                        <th>השלמת בדיקת דיבור</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="analyticsAdminTeachersBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Pedagogical Actionable Insights: Support Needed vs Top Performers -->
+                    <div class="kb-an-chart-grid">
+                        <div class="kb-an-panel space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <div>
+                                    <h4 class="text-sm font-extrabold text-slate-900" id="analyticsSupportTitle">תלמידים הזקוקים לחיזוק או להשלמת בדיקה</h4>
+                                    <p class="text-xs text-slate-500 mt-0.5">ממוין מהציון הנמוך לגבוה, כולל סימון הקלטות הממתינות לבדיקה</p>
+                                </div>
+                                <span id="analyticsSupportCount" class="text-xs font-bold text-rose-700 kb-an-num"></span>
+                            </div>
+                            <div id="analyticsSupportList" class="divide-y divide-slate-100"></div>
+                        </div>
+
+                        <div class="kb-an-panel space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <div>
+                                    <h4 class="text-sm font-extrabold text-slate-900">מובילים ומצטיינים</h4>
+                                    <p class="text-xs text-slate-500 mt-0.5">ההגשות הגבוהות ביותר בסינון הנוכחי (85 ומעלה או 8 המובילים)</p>
+                                </div>
+                                <span id="analyticsTopCount" class="text-xs font-bold text-emerald-700 kb-an-num"></span>
+                            </div>
+                            <div id="analyticsTopList" class="divide-y divide-slate-100"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- TAB: EXAMS (teacher) -->
             <div id="dashPanelExams" class="hidden space-y-5">
                 <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 space-y-3">
@@ -1480,7 +1716,12 @@
             <!-- TAB 3: ADMIN STAFF & SECURITY MANAGEMENT -->
             <div id="dashPanelStaff" class="hidden space-y-5">
                 <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 space-y-3">
-                    <h3 class="text-base md:text-lg font-extrabold text-slate-900">תמונת מצב של המערכת</h3>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-base md:text-lg font-extrabold text-slate-900">תמונת מצב של המערכת</h3>
+                        <button type="button" onclick="switchDashboardTab('analytics')" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition whitespace-nowrap">
+                            פתיחת דשבורד ניתוח הציונים המלא ←
+                        </button>
+                    </div>
                     <div id="adminOverviewGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
                 </div>
 
@@ -5493,6 +5734,8 @@
             document.getElementById("adminBrandingBtn").classList.toggle("hidden", !isAdmin);
             document.getElementById("dashTabStaffAdmin").classList.toggle("hidden", !isAdmin);
             document.getElementById("dashTabSubmissions").classList.toggle("hidden", !isTeacher);
+            const anTab = document.getElementById("dashTabAnalytics");
+            if (anTab) anTab.classList.toggle("hidden", !(isTeacher || isAdmin));
             document.getElementById("dashTabExams").classList.toggle("hidden", !(isTeacher || isAdmin));
             document.getElementById("dashTabLive").classList.toggle("hidden", !isTeacher);
             if (!isTeacher && !document.getElementById("dashPanelLive").classList.contains("hidden")) {
@@ -5513,15 +5756,14 @@
             }
 
             const accessibleClassIds = getTeacherAccessibleClassIds();
-            const visibleSubmissions = systemState.submissions.filter(s => isTeacher && accessibleClassIds.includes(s.classId));
+            const visibleSubmissions = systemState.submissions.filter(s => (isAdmin || (isTeacher && accessibleClassIds.includes(s.classId))) && s.totalScore !== undefined);
             const visibleClasses = systemState.classes.filter(c => isAdmin || accessibleClassIds.includes(c.id));
 
-            document.getElementById("kpiTotalSubmissions").textContent = String(visibleSubmissions.length);
+            document.getElementById("kpiTotalSubmissions").textContent = String(isAdmin ? systemState.submissions.length : visibleSubmissions.length);
             const avg = visibleSubmissions.length
                 ? Math.round(visibleSubmissions.reduce((acc, s) => acc + Number(s.totalScore || 0), 0) / visibleSubmissions.length)
                 : 0;
-            document.getElementById("kpiAverageScore").textContent = isAdmin ? "—" : String(avg);
-            if (isAdmin) document.getElementById("kpiTotalSubmissions").textContent = String(systemState.submissions.length);
+            document.getElementById("kpiAverageScore").textContent = visibleSubmissions.length ? String(avg) : "—";
             document.getElementById("kpiActiveExams").textContent = String(systemState.exams.filter(e => e.visibility !== "hidden").length);
             document.getElementById("kpiTotalClasses").textContent = String(visibleClasses.length);
 
@@ -5542,6 +5784,12 @@
                 renderItemAnalysis();
             }
             if (isAdmin) { renderAdminOverview(); const ai = document.getElementById("adminAnnouncementInput"); if (ai && document.activeElement !== ai) ai.value = systemState.announcement || ""; }
+            if (isTeacher || isAdmin) {
+                const anPanel = document.getElementById("dashPanelAnalytics");
+                if (anPanel && !anPanel.classList.contains("hidden") && typeof renderGradeAnalyticsDashboard === "function") {
+                    renderGradeAnalyticsDashboard();
+                }
+            }
             renderAnnouncementBanner();
             renderCloudStatus();
             if (isAdmin) renderDashboardExams(systemState.classes.map(c => c.id));
@@ -5607,30 +5855,28 @@
                 showToast("המעקב החי שייך לתפקיד המורה", "error");
                 return;
             }
+            if (tabName === "analytics" && !isTeacherRole() && !isAdminRole()) return;
             if (tabName === "staff" && isAdminRole()) {
                 setTimeout(() => { markTeachersSeen(); notifyAdminAboutNewTeachers(); }, 8000);
             }
             currentDashTab = tabName;
             navRecord({ view: "staffDashboardView", tab: tabName, step: null });
-            ["live", "submissions", "exams", "classes", "staff"].forEach(t => {
+            ["live", "submissions", "analytics", "exams", "classes", "staff"].forEach(t => {
                 const panel = document.getElementById(`dashPanel${t.charAt(0).toUpperCase() + t.slice(1)}`);
                 if (panel) panel.classList.toggle("hidden", t !== tabName);
             });
-            document.getElementById("dashTabSubmissions").className = tabName === "submissions"
-                ? "px-4 py-2 rounded-xl text-xs md:text-sm font-extrabold bg-indigo-600 text-white transition"
-                : "px-4 py-2 rounded-xl text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition";
-            document.getElementById("dashTabLive").className = tabName === "live"
-                ? "px-4 py-2 rounded-xl text-xs md:text-sm font-extrabold bg-indigo-600 text-white transition"
-                : "px-4 py-2 rounded-xl text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition";
-            document.getElementById("dashTabExams").className = tabName === "exams"
-                ? "px-4 py-2 rounded-xl text-xs md:text-sm font-extrabold bg-indigo-600 text-white transition"
-                : "px-4 py-2 rounded-xl text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition";
-            document.getElementById("dashTabClasses").className = tabName === "classes"
-                ? "px-4 py-2 rounded-xl text-xs md:text-sm font-extrabold bg-indigo-600 text-white transition"
-                : "px-4 py-2 rounded-xl text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition";
-            document.getElementById("dashTabStaffAdmin").className = tabName === "staff"
-                ? "px-4 py-2 rounded-xl text-xs md:text-sm font-extrabold bg-indigo-600 text-white transition"
-                : "px-4 py-2 rounded-xl text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition";
+            const activeCls = "px-4 py-2 rounded-xl text-xs md:text-sm font-extrabold bg-indigo-600 text-white transition whitespace-nowrap shrink-0";
+            const idleCls = "px-4 py-2 rounded-xl text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition whitespace-nowrap shrink-0";
+            document.getElementById("dashTabSubmissions").className = tabName === "submissions" ? activeCls : idleCls;
+            const anTabBtn = document.getElementById("dashTabAnalytics");
+            if (anTabBtn) anTabBtn.className = tabName === "analytics" ? activeCls : idleCls;
+            document.getElementById("dashTabLive").className = tabName === "live" ? activeCls : idleCls;
+            document.getElementById("dashTabExams").className = tabName === "exams" ? activeCls : idleCls;
+            document.getElementById("dashTabClasses").className = tabName === "classes" ? activeCls : idleCls;
+            document.getElementById("dashTabStaffAdmin").className = tabName === "staff" ? activeCls : idleCls;
+            if (tabName === "analytics" && typeof renderGradeAnalyticsDashboard === "function") {
+                renderGradeAnalyticsDashboard();
+            }
         }
 
         function renderDashboardSubmissions(accessibleClassIds = [], isAdmin = false) {
@@ -7849,15 +8095,565 @@
             const liveNow = (systemState.liveSessions || []).filter(s => (Date.now() - (s.lastSeenAt || 0)) < 90000).length;
             const subs = (systemState.submissions || []).filter(s => !s.practice).length;
             const unassigned = systemState.classes.filter(c => !getClassTeacher(c)).length;
-            const tile = (label, val, sub, color) => `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><p class="text-[11px] font-bold text-slate-500">${label}</p><p class="text-xl font-black ${color}">${val}</p>${sub ? `<p class="text-[11px] text-slate-500">${sub}</p>` : ""}</div>`;
+            const scoredSubs = (systemState.submissions || []).filter(s => !s.practice && s.totalScore !== undefined);
+            const avgAll = scoredSubs.length ? Math.round(scoredSubs.reduce((a, s) => a + Number(s.totalScore || 0), 0) / scoredSubs.length) : "—";
+            const tile = (label, val, sub, color) => `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><p class="text-[11px] font-bold text-slate-500">${label}</p><p class="text-xl font-black kb-an-num ${color}">${val}</p>${sub ? `<p class="text-[11px] text-slate-500">${sub}</p>` : ""}</div>`;
             grid.innerHTML =
                 tile("מורים", teachers.length, `${teachers.filter(t => t.disabled).length} מושבתים`, "text-indigo-700") +
                 tile("כיתות", systemState.classes.length, unassigned ? `${unassigned} בלי מורה משויך` : "כולן משויכות", "text-amber-700") +
                 tile("תלמידים ברשימות", students, "", "text-teal-700") +
                 tile("מבחנים", official + practice, `${official} רשמיים • ${practice} תרגול • ${openNow} פתוחים עכשיו`, "text-purple-700") +
                 tile("תלמידים במבחן עכשיו", liveNow, "", "text-emerald-700") +
-                tile("הגשות רשמיות", subs, "", "text-slate-800") +
+                tile("הגשות רשמיות", subs, scoredSubs.length ? `ממוצע מוסדי: ${avgAll}` : "", "text-slate-800") +
                 tile("שרת משותף", Cloud.enabled() ? (Cloud.lastError ? "תקלה" : "מחובר") : "מקומי", Cloud.lastError || "", Cloud.enabled() && !Cloud.lastError ? "text-emerald-700" : "text-rose-700");
+        }
+
+        /* ---------- Grade Results Analytics Dashboard (Teacher & Site Admin) ---------- */
+        const analyticsState = {
+            mode: "official", // official | practice | all
+            bandIdx: null     // null or 0..4
+        };
+
+        const ANALYTICS_SCORE_BANDS = [
+            { label: "0–54", name: "מתקשה", min: 0, max: 54, color: "#dc2626", textCls: "text-rose-700" },
+            { label: "55–69", name: "עובר", min: 55, max: 69, color: "#d97706", textCls: "text-amber-700" },
+            { label: "70–84", name: "טוב", min: 70, max: 84, color: "#0284c7", textCls: "text-sky-700" },
+            { label: "85–94", name: "טוב מאוד", min: 85, max: 94, color: "#4f46e5", textCls: "text-indigo-700" },
+            { label: "95–100", name: "מצוין", min: 95, max: 100, color: "#16a34a", textCls: "text-emerald-700" }
+        ];
+
+        function normalizeGradeKeyForAnalytics(sub, cls) {
+            const raw = [sub && sub.grade, sub && sub.className, cls && cls.grade, cls && cls.name, sub && sub.examId].map(x => String(x || "")).join(" ");
+            const clean = raw.replace(/['"״׳]/g, "");
+            if (clean.includes("יא") || /Y11_/i.test(raw) || (sub && sub.examFormat === "bagrut_14386")) return "יא";
+            if (clean.includes("ט") || /T_/i.test(raw)) return "ט";
+            if (clean.includes("י") || /Y_/i.test(raw)) return "י";
+            return "אחר";
+        }
+
+        function setAnalyticsModeFilter(mode) {
+            analyticsState.mode = mode;
+            ["official", "practice", "all"].forEach(m => {
+                const b = document.getElementById(`analyticsModeBtn_${m}`);
+                if (b) b.classList.toggle("is-active", m === mode);
+            });
+            renderGradeAnalyticsDashboard();
+        }
+
+        function setAnalyticsBandFilter(bandIdx) {
+            analyticsState.bandIdx = (analyticsState.bandIdx === bandIdx) ? null : bandIdx;
+            renderGradeAnalyticsDashboard();
+        }
+
+        function resetAnalyticsFilters() {
+            analyticsState.mode = "official";
+            analyticsState.bandIdx = null;
+            ["analyticsTeacherFilter", "analyticsGradeFilter", "analyticsClassFilter", "analyticsExamFilter"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = "ALL";
+            });
+            setAnalyticsModeFilter("official");
+        }
+
+        function selectAnalyticsClassFromTable(classId) {
+            const sel = document.getElementById("analyticsClassFilter");
+            if (!sel) return;
+            sel.value = (sel.value === classId) ? "ALL" : classId;
+            renderGradeAnalyticsDashboard();
+        }
+
+        function getAnalyticsFilteredData() {
+            const isAdmin = isAdminRole();
+            const isTeacher = isTeacherRole();
+            const accessibleClassIds = isAdmin
+                ? (systemState.classes || []).map(c => c.id)
+                : getTeacherAccessibleClassIds();
+            const allClasses = (systemState.classes || []).filter(c => accessibleClassIds.includes(c.id));
+            const teachers = systemState.teachers || [];
+
+            const teacherSel = document.getElementById("analyticsTeacherFilter");
+            const gradeSel = document.getElementById("analyticsGradeFilter");
+            const classSel = document.getElementById("analyticsClassFilter");
+            const examSel = document.getElementById("analyticsExamFilter");
+
+            // Populate Teacher Filter (Admin only)
+            const tWrap = document.getElementById("analyticsTeacherFilterWrap");
+            if (tWrap) {
+                tWrap.classList.toggle("hidden", !isAdmin);
+                tWrap.classList.toggle("flex", isAdmin);
+            }
+            if (isAdmin && teacherSel) {
+                const prevT = teacherSel.value || "ALL";
+                teacherSel.innerHTML = `<option value="ALL">כל המורים (${teachers.length})</option>` +
+                    teachers.map(t => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.fullName || t.username || t.id)}</option>`).join("") +
+                    `<option value="UNASSIGNED">כיתות ללא מורה משויך</option>`;
+                if ([...teacherSel.options].some(o => o.value === prevT)) teacherSel.value = prevT;
+            }
+            const teacherFilter = (isAdmin && teacherSel) ? teacherSel.value : "ALL";
+            const gradeFilter = gradeSel ? gradeSel.value : "ALL";
+
+            // Classes filtered by teacher & grade
+            const scopedClasses = allClasses.filter(c => {
+                if (teacherFilter !== "ALL") {
+                    const tid = c.teacherUid || c.teacherId || "";
+                    if (teacherFilter === "UNASSIGNED" && tid) return false;
+                    if (teacherFilter !== "UNASSIGNED" && tid !== teacherFilter) return false;
+                }
+                if (gradeFilter !== "ALL" && normalizeGradeKeyForAnalytics(null, c) !== gradeFilter) return false;
+                return true;
+            });
+
+            if (classSel) {
+                const prevC = classSel.value || "ALL";
+                classSel.innerHTML = `<option value="ALL">כל הכיתות (${scopedClasses.length})</option>` +
+                    scopedClasses.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} (${escapeHtml(c.grade || "")})</option>`).join("");
+                if ([...classSel.options].some(o => o.value === prevC)) classSel.value = prevC;
+            }
+            const classFilter = classSel ? classSel.value : "ALL";
+
+            const scopedClassIds = new Set(scopedClasses.map(c => c.id));
+            const baseSubs = (systemState.submissions || []).filter(s => {
+                if (!s || s.totalScore === undefined) return false;
+                if (!scopedClassIds.has(s.classId)) return false;
+                if (classFilter !== "ALL" && s.classId !== classFilter) return false;
+                if (analyticsState.mode === "official" && s.practice) return false;
+                if (analyticsState.mode === "practice" && !s.practice) return false;
+                return true;
+            });
+
+            if (examSel) {
+                const prevE = examSel.value || "ALL";
+                const examIds = [...new Set(baseSubs.map(s => s.examId).filter(Boolean))];
+                examSel.innerHTML = `<option value="ALL">כל המבחנים (${examIds.length})</option>` +
+                    examIds.map(id => {
+                        const ex = (systemState.exams || []).find(e => e.id === id);
+                        const lbl = ex ? ex.label : (baseSubs.find(s => s.examId === id)?.examLabel || id);
+                        return `<option value="${escapeHtml(id)}">${escapeHtml(lbl)}</option>`;
+                    }).join("");
+                if ([...examSel.options].some(o => o.value === prevE)) examSel.value = prevE;
+            }
+            const examFilter = examSel ? examSel.value : "ALL";
+
+            const preBandSubs = baseSubs.filter(s => examFilter === "ALL" || s.examId === examFilter);
+            const band = analyticsState.bandIdx !== null ? ANALYTICS_SCORE_BANDS[analyticsState.bandIdx] : null;
+            const subs = band
+                ? preBandSubs.filter(s => {
+                    const sc = Number(s.totalScore || 0);
+                    return sc >= band.min && sc <= band.max;
+                })
+                : preBandSubs;
+
+            return { isAdmin, isTeacher, allClasses, scopedClasses, teachers, preBandSubs, subs, teacherFilter, gradeFilter, classFilter, examFilter, band };
+        }
+
+        function renderGradeAnalyticsDashboard() {
+            if (!isTeacherRole() && !isAdminRole()) return;
+            const data = getAnalyticsFilteredData();
+            const { isAdmin, isTeacher, scopedClasses, teachers, preBandSubs, subs, teacherFilter, gradeFilter, classFilter, examFilter, band } = data;
+
+            // Header metadata (quiet unboxed text)
+            const roleLbl = document.getElementById("analyticsRoleScopeLabel");
+            const titleEl = document.getElementById("analyticsMainTitle");
+            const cntEl = document.getElementById("analyticsSampleCount");
+            if (roleLbl) roleLbl.textContent = isAdmin ? "תצוגת מנהלת האתר (כלל-בית-ספרית)" : "תצוגת מורה (הכיתות שלי)";
+            if (titleEl) titleEl.textContent = isAdmin ? "דשבורד ניתוח תוצאות וציונים — מבט-על מנהלת" : "דשבורד ניתוח תוצאות וציונים";
+            if (cntEl) cntEl.textContent = `${subs.length} הגשות${band ? ` בטווח ${band.label}` : ""}`;
+
+            const hasActiveFilter = teacherFilter !== "ALL" || gradeFilter !== "ALL" || classFilter !== "ALL" || examFilter !== "ALL" || analyticsState.mode !== "official" || band !== null;
+            const resetBtn = document.getElementById("analyticsResetFiltersBtn");
+            if (resetBtn) resetBtn.classList.toggle("hidden", !hasActiveFilter);
+            const clearBandBtn = document.getElementById("analyticsClearBandBtn");
+            if (clearBandBtn) clearBandBtn.classList.toggle("hidden", band === null);
+
+            const emptyEl = document.getElementById("analyticsEmptyState");
+            const bodyEl = document.getElementById("analyticsPopulatedBody");
+            if (!preBandSubs.length) {
+                if (emptyEl) emptyEl.classList.remove("hidden");
+                if (bodyEl) bodyEl.classList.add("hidden");
+                return;
+            }
+            if (emptyEl) emptyEl.classList.add("hidden");
+            if (bodyEl) bodyEl.classList.remove("hidden");
+
+            const scores = subs.map(s => Number(s.totalScore || 0)).sort((a, b) => a - b);
+            const totalN = subs.length || 1;
+            const avgTotal = subs.length ? Math.round(scores.reduce((a, b) => a + b, 0) / subs.length) : 0;
+            const median = scores.length
+                ? (scores.length % 2 ? scores[Math.floor(scores.length / 2)] : Math.round((scores[scores.length / 2 - 1] + scores[scores.length / 2]) / 2))
+                : 0;
+            const passCount = subs.filter(s => Number(s.totalScore || 0) >= 55).length;
+            const passPct = subs.length ? Math.round((passCount / subs.length) * 100) : 0;
+            const excCount = subs.filter(s => Number(s.totalScore || 0) >= 85).length;
+            const excPct = subs.length ? Math.round((excCount / subs.length) * 100) : 0;
+            const riskCount = subs.filter(s => Number(s.totalScore || 0) < 55).length;
+            const riskPct = subs.length ? Math.round((riskCount / subs.length) * 100) : 0;
+            const gradedCount = subs.filter(s => s.rubricStatus === "graded").length;
+            const recheckCount = subs.filter(s => s.rubricStatus === "recheck").length;
+            const avgP1 = subs.length ? Math.round(subs.reduce((a, s) => a + Number(s.part1Score || 0), 0) / subs.length) : 0;
+            const avgP2 = subs.length ? Math.round(subs.reduce((a, s) => a + Number(s.part2Score || 0), 0) / subs.length) : 0;
+
+            // 1. KPI Strip
+            const kpiStrip = document.getElementById("analyticsKpiStrip");
+            if (kpiStrip) {
+                const avgColor = avgTotal >= 80 ? "text-emerald-700" : avgTotal >= 65 ? "text-indigo-700" : avgTotal >= 55 ? "text-amber-700" : "text-rose-700";
+                kpiStrip.innerHTML = `
+                    <div class="kb-an-kpi-cell">
+                        <span class="text-xs font-bold text-slate-500">ממוצע ציונים</span>
+                        <span class="text-2xl font-black kb-an-num ${avgColor}">${avgTotal}<span class="text-sm font-bold text-slate-400"> / 100</span></span>
+                        <span class="text-[11px] text-slate-500 kb-an-num">חציון ${median} · פרק א׳ ${avgP1} · פרק ב׳ ${avgP2}</span>
+                    </div>
+                    <div class="kb-an-kpi-cell">
+                        <span class="text-xs font-bold text-slate-500">שיעור עוברים (55+)</span>
+                        <span class="text-2xl font-black kb-an-num text-emerald-700">${passPct}%</span>
+                        <span class="text-[11px] text-slate-500 kb-an-num">${passCount} מתוך ${subs.length} הגשות</span>
+                    </div>
+                    <div class="kb-an-kpi-cell">
+                        <span class="text-xs font-bold text-slate-500">מצטיינים (85+)</span>
+                        <span class="text-2xl font-black kb-an-num text-indigo-700">${excPct}%</span>
+                        <span class="text-[11px] text-slate-500 kb-an-num">${excCount} תלמידים בהצטיינות</span>
+                    </div>
+                    <div class="kb-an-kpi-cell">
+                        <span class="text-xs font-bold text-slate-500">זקוקים לחיזוק (&lt;55)</span>
+                        <span class="text-2xl font-black kb-an-num ${riskCount > 0 ? "text-rose-700" : "text-slate-700"}">${riskCount}</span>
+                        <span class="text-[11px] text-slate-500 kb-an-num">${riskPct}% מהנבחנים</span>
+                    </div>
+                    <div class="kb-an-kpi-cell">
+                        <span class="text-xs font-bold text-slate-500">בדיקת הקלטות במחוון</span>
+                        <span class="text-2xl font-black kb-an-num text-slate-900">${Math.round((gradedCount / totalN) * 100)}%</span>
+                        <span class="text-[11px] text-slate-500 kb-an-num">${gradedCount} נבדקו${recheckCount ? ` · ${recheckCount} בדיקה חוזרת` : ""}</span>
+                    </div>`;
+            }
+
+            // 2. Score Distribution Histogram (always built from preBandSubs so user can toggle bands smoothly)
+            const histWrap = document.getElementById("analyticsHistogramWrap");
+            const histSum = document.getElementById("analyticsHistogramSummary");
+            if (histWrap) {
+                const counts = ANALYTICS_SCORE_BANDS.map(b =>
+                    preBandSubs.filter(s => { const sc = Number(s.totalScore || 0); return sc >= b.min && sc <= b.max; }).length
+                );
+                const maxCnt = Math.max(...counts, 1);
+                histWrap.innerHTML = ANALYTICS_SCORE_BANDS.map((b, idx) => {
+                    const cnt = counts[idx];
+                    const pct = preBandSubs.length ? Math.round((cnt / preBandSubs.length) * 100) : 0;
+                    const barH = cnt ? Math.max(10, Math.round((cnt / maxCnt) * 118)) : 4;
+                    const selected = analyticsState.bandIdx === idx;
+                    return `
+                        <button type="button" onclick="setAnalyticsBandFilter(${idx})" class="kb-an-hist-col ${selected ? "is-selected" : ""}" title="סנן לפי טווח ${b.label} (${b.name})">
+                            <span class="text-xs font-black kb-an-num text-slate-800">${cnt}</span>
+                            <span class="text-[10px] font-bold kb-an-num text-slate-400">${pct}%</span>
+                            <div class="kb-an-hist-bar" style="height:${barH}px;background:${b.color};opacity:${selected || analyticsState.bandIdx === null ? 1 : 0.35}"></div>
+                            <span class="text-[11px] font-extrabold text-slate-800 kb-an-num pt-1">${b.label}</span>
+                            <span class="text-[10px] font-semibold text-slate-500">${b.name}</span>
+                        </button>`;
+                }).join("");
+                if (histSum) {
+                    const minS = scores.length ? scores[0] : 0;
+                    const maxS = scores.length ? scores[scores.length - 1] : 0;
+                    histSum.innerHTML = `
+                        <span class="kb-an-num">טווח ציונים: ${minS} – ${maxS}</span>
+                        <span>${band ? `מסונן לטווח ${band.label} (${band.name})` : "מוצגים כל הטווחים"}</span>`;
+                }
+            }
+
+            // 3. Speaking Rubric Dimensions + 30s Rule + CEFR
+            const rubricBarsEl = document.getElementById("analyticsRubricBars");
+            const rubricSubnote = document.getElementById("analyticsRubricSubnote");
+            const durEl = document.getElementById("analyticsDurationCompliance");
+            const cefrEl = document.getElementById("analyticsCefrDistribution");
+
+            const dims = {
+                content: { label: "תוכן, הבנה ופיתוח רעיוני", sumPct: 0, n: 0 },
+                vocab: { label: "אוצר מילים וביטויים", sumPct: 0, n: 0 },
+                grammar: { label: "דיוק ומבנה לשוני", sumPct: 0, n: 0 },
+                fluency: { label: "שטף דיבור והגייה", sumPct: 0, n: 0 }
+            };
+            let durOk = 0, durShort = 0, durMissing = 0;
+            const cefrCounts = { A1: 0, A2: 0, B1: 0, B2: 0, C1: 0, C2: 0 };
+
+            subs.forEach(s => {
+                if (s.cefrEstimate && cefrCounts[s.cefrEstimate] !== undefined) cefrCounts[s.cefrEstimate]++;
+                const rub = s.rubric || {};
+                Object.values(rub).forEach(entry => {
+                    if (!entry || entry.recheck || !entry.scores) return;
+                    const sc = entry.scores;
+                    if (sc.content !== undefined) {
+                        dims.content.sumPct += (Number(sc.content) / 40) * 100; dims.content.n++;
+                        if (sc.vocab !== undefined) { dims.vocab.sumPct += (Number(sc.vocab) / 20) * 100; dims.vocab.n++; }
+                        if (sc.grammar !== undefined) { dims.grammar.sumPct += (Number(sc.grammar) / 20) * 100; dims.grammar.n++; }
+                        if (sc.fluency !== undefined) { dims.fluency.sumPct += (Number(sc.fluency) / 20) * 100; dims.fluency.n++; }
+                    } else if (sc.comprehension !== undefined) {
+                        dims.content.sumPct += (Number(sc.comprehension) / 5) * 100; dims.content.n++;
+                        if (sc.vocabulary !== undefined) { dims.vocab.sumPct += (Number(sc.vocabulary) / 5) * 100; dims.vocab.n++; }
+                        if (sc.accuracy !== undefined) { dims.grammar.sumPct += (Number(sc.accuracy) / 5) * 100; dims.grammar.n++; }
+                        if (sc.fluency !== undefined) { dims.fluency.sumPct += (Number(sc.fluency) / 5) * 100; dims.fluency.n++; }
+                    }
+                });
+                const rd = s.recordingDurations || {};
+                const promptCount = Math.max((s.prompts || []).length, Object.keys(rd).length);
+                for (let k = 0; k < promptCount; k++) {
+                    const info = rd[k];
+                    if (!info || !info.count) durMissing++;
+                    else if (info.totalSec !== null && info.totalSec !== undefined && Number(info.totalSec) > 0 && Number(info.totalSec) < 30) durShort++;
+                    else durOk++;
+                }
+            });
+
+            if (rubricBarsEl) {
+                const hasRubricData = Object.values(dims).some(d => d.n > 0);
+                if (rubricSubnote) rubricSubnote.textContent = hasRubricData
+                    ? `ממוצע אחוזי שליטה בממדי המחוון (מבוסס על ${dims.content.n} תשובות שנבדקו)`
+                    : "טרם בוצעו בדיקות מחוון בהגשות אלו — הפעילי בדיקת AI או בדיקה ידנית";
+                if (!hasRubricData) {
+                    rubricBarsEl.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">אין עדיין ציוני מחוון מפורטים להצגה בסינון זה.</p>`;
+                } else {
+                    rubricBarsEl.innerHTML = Object.values(dims).map(d => {
+                        const pct = d.n ? Math.round(d.sumPct / d.n) : 0;
+                        const barColor = pct >= 75 ? "#16a34a" : pct >= 55 ? "#4f46e5" : "#d97706";
+                        return `
+                            <div class="space-y-1">
+                                <div class="flex items-center justify-between gap-2 text-xs">
+                                    <span class="font-bold text-slate-800">${d.label}</span>
+                                    <span class="font-black kb-an-num text-slate-900">${pct}%</span>
+                                </div>
+                                <div class="kb-an-track"><div class="kb-an-fill" style="width:${pct}%;background:${barColor}"></div></div>
+                            </div>`;
+                    }).join("");
+                }
+            }
+
+            if (durEl) {
+                const durTotal = durOk + durShort + durMissing;
+                if (!durTotal) {
+                    durEl.innerHTML = `<span class="text-slate-400">אין נתוני משך הקלטות.</span>`;
+                } else {
+                    const pOk = Math.round((durOk / durTotal) * 100);
+                    const pSh = Math.round((durShort / durTotal) * 100);
+                    const pMs = Math.max(0, 100 - pOk - pSh);
+                    durEl.innerHTML = `
+                        <div class="flex h-2 w-full rounded-full overflow-hidden bg-slate-100">
+                            <div style="width:${pOk}%;background:#16a34a" title="30+ שניות"></div>
+                            <div style="width:${pSh}%;background:#d97706" title="פחות מ-30 שניות"></div>
+                            <div style="width:${pMs}%;background:#dc2626" title="לא הוקלט"></div>
+                        </div>
+                        <div class="flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] kb-an-num">
+                            <span class="text-emerald-700 font-bold">תקין (30+ שנ׳): ${pOk}% (${durOk})</span>
+                            <span class="text-amber-700 font-bold">קצר (&lt;30): ${pSh}% (${durShort})</span>
+                            <span class="text-rose-700 font-bold">חסר: ${pMs}% (${durMissing})</span>
+                        </div>`;
+                }
+            }
+
+            if (cefrEl) {
+                const cefrEntries = Object.entries(cefrCounts).filter(([, c]) => c > 0);
+                if (!cefrEntries.length) {
+                    cefrEl.innerHTML = `<span class="text-slate-400">רמות CEFR יופיעו לאחר בדיקת ההקלטות.</span>`;
+                } else {
+                    const cefrTotal = cefrEntries.reduce((a, [, c]) => a + c, 0);
+                    cefrEl.innerHTML = `<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] kb-an-num">` +
+                        cefrEntries.map(([lv, c]) => `<span class="font-bold text-slate-800">${lv}: <span class="text-indigo-700">${c}</span> <span class="text-slate-400">(${Math.round(c / cefrTotal * 100)}%)</span></span>`).join(`<span class="text-slate-300">·</span>`) +
+                        `</div>`;
+                }
+            }
+
+            // 4. Grade-Level Summary Strip & Class Comparison Table
+            const gradeStrip = document.getElementById("analyticsGradeCompareStrip");
+            if (gradeStrip) {
+                const gradeGroups = ["ט", "י", "יא"].map(gk => {
+                    const gSubs = subs.filter(s => normalizeGradeKeyForAnalytics(s, scopedClasses.find(c => c.id === s.classId)) === gk);
+                    if (!gSubs.length) return null;
+                    const gAvg = Math.round(gSubs.reduce((a, s) => a + Number(s.totalScore || 0), 0) / gSubs.length);
+                    const gLabel = gk === "ט" ? "שכבה ט׳" : gk === "י" ? "שכבה י׳" : "שכבה י״א";
+                    return `<span class="font-bold text-slate-700 kb-an-num">${gLabel}: <strong class="text-indigo-700">${gAvg}</strong> <span class="text-slate-400">(${gSubs.length})</span></span>`;
+                }).filter(Boolean);
+                gradeStrip.innerHTML = gradeGroups.join(`<span class="text-slate-300" aria-hidden="true">·</span>`);
+            }
+
+            const teacherColHead = document.getElementById("analyticsClassTeacherColHead");
+            if (teacherColHead) teacherColHead.classList.toggle("hidden", !isAdmin);
+
+            const classBody = document.getElementById("analyticsClassTableBody");
+            if (classBody) {
+                const classRows = scopedClasses.map(c => {
+                    const cSubs = subs.filter(s => s.classId === c.id);
+                    const rosterLen = (c.roster || []).length;
+                    const avgC = cSubs.length ? Math.round(cSubs.reduce((a, s) => a + Number(s.totalScore || 0), 0) / cSubs.length) : null;
+                    const avgP1C = cSubs.length ? Math.round(cSubs.reduce((a, s) => a + Number(s.part1Score || 0), 0) / cSubs.length) : null;
+                    const avgP2C = cSubs.length ? Math.round(cSubs.reduce((a, s) => a + Number(s.part2Score || 0), 0) / cSubs.length) : null;
+                    const passC = cSubs.length ? Math.round((cSubs.filter(s => Number(s.totalScore || 0) >= 55).length / cSubs.length) * 100) : null;
+                    const gradedC = cSubs.filter(s => s.rubricStatus === "graded").length;
+                    const tObj = teachers.find(t => t.id === (c.teacherUid || c.teacherId));
+                    return { c, cSubs, rosterLen, avgC, avgP1C, avgP2C, passC, gradedC, teacherName: tObj ? (tObj.fullName || tObj.username) : "לא משויך" };
+                }).filter(r => r.cSubs.length > 0 || classFilter === r.c.id).sort((a, b) => (b.avgC ?? -1) - (a.avgC ?? -1));
+
+                classBody.innerHTML = classRows.length ? classRows.map(r => {
+                    const avgCls = r.avgC === null ? "text-slate-400" : r.avgC >= 80 ? "text-emerald-700" : r.avgC >= 65 ? "text-indigo-700" : r.avgC >= 55 ? "text-amber-700" : "text-rose-700";
+                    const barColor = r.avgC === null ? "#cbd5e1" : r.avgC >= 80 ? "#16a34a" : r.avgC >= 65 ? "#4f46e5" : r.avgC >= 55 ? "#d97706" : "#dc2626";
+                    const selectedRow = classFilter === r.c.id ? "bg-indigo-50/70" : "";
+                    return `
+                        <tr onclick="selectAnalyticsClassFromTable('${escapeJs(r.c.id)}')" class="is-clickable ${selectedRow}" title="לחצי למיקוד בכיתה ${escapeHtml(r.c.name)}">
+                            <td class="font-extrabold text-slate-900">כיתה ${escapeHtml(r.c.name)} <span class="text-xs font-medium text-slate-500">· ${escapeHtml(r.c.grade || "")}</span></td>
+                            ${isAdmin ? `<td class="text-xs text-slate-700 font-semibold">${escapeHtml(r.teacherName)}</td>` : ""}
+                            <td class="kb-an-num font-bold text-slate-700">${r.cSubs.length}${r.rosterLen ? ` / ${r.rosterLen}` : ""}</td>
+                            <td class="kb-an-num font-bold text-slate-700">${r.avgP1C !== null ? r.avgP1C : "—"}</td>
+                            <td class="kb-an-num font-bold text-slate-700">${r.avgP2C !== null ? r.avgP2C : "—"}</td>
+                            <td class="kb-an-num font-black ${avgCls}">${r.avgC !== null ? r.avgC : "—"}</td>
+                            <td class="kb-an-num font-bold text-slate-700">${r.passC !== null ? r.passC + "%" : "—"}</td>
+                            <td class="kb-an-num text-xs font-bold text-slate-600">${r.gradedC}/${r.cSubs.length}</td>
+                            <td>
+                                <div class="kb-an-track"><div class="kb-an-fill" style="width:${r.avgC || 0}%;background:${barColor}"></div></div>
+                            </td>
+                        </tr>`;
+                }).join("") : `<tr><td colspan="${isAdmin ? 9 : 8}" class="py-6 text-center text-xs text-slate-400">אין נתוני כיתות להצגה בסינון זה.</td></tr>`;
+            }
+
+            // 5. Admin-Only Teacher Comparison Table
+            const adminTPanel = document.getElementById("analyticsAdminTeachersPanel");
+            const adminTBody = document.getElementById("analyticsAdminTeachersBody");
+            if (adminTPanel) adminTPanel.classList.toggle("hidden", !isAdmin);
+            if (isAdmin && adminTBody) {
+                const groups = teachers.map(t => {
+                    const tClasses = scopedClasses.filter(c => (c.teacherUid || c.teacherId) === t.id);
+                    const tClassIds = new Set(tClasses.map(c => c.id));
+                    const tSubs = subs.filter(s => tClassIds.has(s.classId));
+                    const tAvg = tSubs.length ? Math.round(tSubs.reduce((a, s) => a + Number(s.totalScore || 0), 0) / tSubs.length) : null;
+                    const tPass = tSubs.length ? Math.round((tSubs.filter(s => Number(s.totalScore || 0) >= 55).length / tSubs.length) * 100) : null;
+                    const tExc = tSubs.filter(s => Number(s.totalScore || 0) >= 85).length;
+                    const tRisk = tSubs.filter(s => Number(s.totalScore || 0) < 55).length;
+                    const tGraded = tSubs.filter(s => s.rubricStatus === "graded").length;
+                    return { name: t.fullName || t.username || t.id, classCount: tClasses.length, subCount: tSubs.length, tAvg, tPass, tExc, tRisk, tGraded };
+                }).filter(g => g.classCount > 0 || g.subCount > 0).sort((a, b) => (b.tAvg ?? -1) - (a.tAvg ?? -1));
+
+                const unassignedClasses = scopedClasses.filter(c => !(c.teacherUid || c.teacherId));
+                if (unassignedClasses.length) {
+                    const uIds = new Set(unassignedClasses.map(c => c.id));
+                    const uSubs = subs.filter(s => uIds.has(s.classId));
+                    if (uSubs.length) {
+                        groups.push({
+                            name: "כיתות ללא מורה משויך",
+                            classCount: unassignedClasses.length,
+                            subCount: uSubs.length,
+                            tAvg: Math.round(uSubs.reduce((a, s) => a + Number(s.totalScore || 0), 0) / uSubs.length),
+                            tPass: Math.round((uSubs.filter(s => Number(s.totalScore || 0) >= 55).length / uSubs.length) * 100),
+                            tExc: uSubs.filter(s => Number(s.totalScore || 0) >= 85).length,
+                            tRisk: uSubs.filter(s => Number(s.totalScore || 0) < 55).length,
+                            tGraded: uSubs.filter(s => s.rubricStatus === "graded").length
+                        });
+                    }
+                }
+
+                adminTBody.innerHTML = groups.length ? groups.map(g => {
+                    const avgCls = g.tAvg === null ? "text-slate-400" : g.tAvg >= 80 ? "text-emerald-700" : g.tAvg >= 65 ? "text-indigo-700" : g.tAvg >= 55 ? "text-amber-700" : "text-rose-700";
+                    return `
+                        <tr>
+                            <td class="font-extrabold text-slate-900">${escapeHtml(g.name)}</td>
+                            <td class="kb-an-num font-bold text-slate-700">${g.classCount}</td>
+                            <td class="kb-an-num font-bold text-slate-700">${g.subCount}</td>
+                            <td class="kb-an-num font-black ${avgCls}">${g.tAvg !== null ? g.tAvg : "—"}</td>
+                            <td class="kb-an-num font-bold text-slate-700">${g.tPass !== null ? g.tPass + "%" : "—"}</td>
+                            <td class="kb-an-num font-bold text-indigo-700">${g.tExc}</td>
+                            <td class="kb-an-num font-bold ${g.tRisk > 0 ? "text-rose-700" : "text-slate-500"}">${g.tRisk}</td>
+                            <td class="kb-an-num font-bold text-slate-700">${g.subCount ? Math.round((g.tGraded / g.subCount) * 100) + "%" : "—"} <span class="text-[11px] font-medium text-slate-400">(${g.tGraded}/${g.subCount})</span></td>
+                        </tr>`;
+                }).join("") : `<tr><td colspan="8" class="py-5 text-center text-xs text-slate-400">אין נתוני מורים להצגה.</td></tr>`;
+            }
+
+            // 6. Actionable Student Lists: Support Needed & Top Performers
+            const supportListEl = document.getElementById("analyticsSupportList");
+            const supportCountEl = document.getElementById("analyticsSupportCount");
+            const topListEl = document.getElementById("analyticsTopList");
+            const topCountEl = document.getElementById("analyticsTopCount");
+
+            const needSupport = subs
+                .filter(s => Number(s.totalScore || 0) < 60 || s.rubricStatus === "recheck" || !s.rubricStatus || s.rubricStatus === "pending")
+                .sort((a, b) => Number(a.totalScore || 0) - Number(b.totalScore || 0));
+            const topPerformers = [...subs]
+                .sort((a, b) => Number(b.totalScore || 0) - Number(a.totalScore || 0))
+                .slice(0, 8);
+
+            if (supportCountEl) supportCountEl.textContent = `${needSupport.length} הגשות`;
+            if (supportListEl) {
+                const shown = needSupport.slice(0, 10);
+                supportListEl.innerHTML = shown.length ? shown.map(s => {
+                    const sc = Number(s.totalScore || 0);
+                    const scCls = sc < 55 ? "text-rose-700" : "text-amber-700";
+                    const stText = s.rubricStatus === "recheck" ? "בדיקה חוזרת" : s.rubricStatus === "graded" ? "נבדק" : "ממתין לבדיקה";
+                    const actionBtn = isTeacher
+                        ? `<button type="button" onclick="openSubmissionDetailModal('${escapeJs(s.id)}')" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-indigo-50 hover:text-indigo-700 text-[11px] font-bold text-slate-700 transition whitespace-nowrap">פתיחה</button>`
+                        : "";
+                    return `
+                        <div class="py-2.5 flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(s.studentName || "תלמיד/ה")}</p>
+                                <p class="text-[11px] text-slate-500 truncate">כיתה ${escapeHtml(s.className || "")} · ${stText}${s.cefrEstimate ? ` · ${escapeHtml(s.cefrEstimate)}` : ""}</p>
+                            </div>
+                            <div class="flex items-center gap-2.5 shrink-0">
+                                <span class="text-sm font-black kb-an-num ${scCls}">${sc}</span>
+                                ${actionBtn}
+                            </div>
+                        </div>`;
+                }).join("") : `<p class="py-6 text-center text-xs text-emerald-700 font-bold">כל התלמידים בסינון זה עברו בהצלחה ונבדקו!</p>`;
+            }
+
+            if (topCountEl) topCountEl.textContent = `${excCount} מצטיינים (85+)`;
+            if (topListEl) {
+                topListEl.innerHTML = topPerformers.length ? topPerformers.map(s => {
+                    const sc = Number(s.totalScore || 0);
+                    const actionBtn = isTeacher
+                        ? `<button type="button" onclick="openSubmissionDetailModal('${escapeJs(s.id)}')" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-indigo-50 hover:text-indigo-700 text-[11px] font-bold text-slate-700 transition whitespace-nowrap">צפייה</button>`
+                        : "";
+                    return `
+                        <div class="py-2.5 flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(s.studentName || "תלמיד/ה")}</p>
+                                <p class="text-[11px] text-slate-500 truncate">כיתה ${escapeHtml(s.className || "")} · פרק א׳ ${Number(s.part1Score || 0)} · פרק ב׳ ${Number(s.part2Score || 0)}${s.cefrEstimate ? ` · ${escapeHtml(s.cefrEstimate)}` : ""}</p>
+                            </div>
+                            <div class="flex items-center gap-2.5 shrink-0">
+                                <span class="text-sm font-black kb-an-num text-emerald-700">${sc}</span>
+                                ${actionBtn}
+                            </div>
+                        </div>`;
+                }).join("") : `<p class="py-6 text-center text-xs text-slate-400">אין עדיין תוצאות להצגה.</p>`;
+            }
+        }
+
+        function exportAnalyticsCsv() {
+            const { subs, scopedClasses, teachers, isAdmin } = getAnalyticsFilteredData();
+            if (!subs.length) {
+                showToast("אין נתונים לייצוא בסינון הנוכחי.", "info");
+                return;
+            }
+            const headers = isAdmin
+                ? ["כיתה", "שכבה", "מורה", "תלמיד/ה", "מבחן", "סוג", "פרק א׳", "פרק ב׳", "ציון סופי", "סטטוס מחוון", "CEFR", "תאריך הגשה"]
+                : ["כיתה", "שכבה", "תלמיד/ה", "מבחן", "סוג", "פרק א׳", "פרק ב׳", "ציון סופי", "סטטוס מחוון", "CEFR", "תאריך הגשה"];
+            const stMap = { graded: "נבדק", recheck: "בדיקה חוזרת", pending: "ממתין לבדיקה" };
+            const rows = subs.map(s => {
+                const cls = scopedClasses.find(c => c.id === s.classId);
+                const tObj = cls ? teachers.find(t => t.id === (cls.teacherUid || cls.teacherId)) : null;
+                const base = [
+                    s.className || "", s.grade || "",
+                    ...(isAdmin ? [tObj ? (tObj.fullName || tObj.username) : "לא משויך"] : []),
+                    s.studentName || "", s.examLabel || "", s.practice ? "תרגול" : "רשמי",
+                    Number(s.part1Score || 0), Number(s.part2Score || 0), Number(s.totalScore || 0),
+                    stMap[s.rubricStatus || "pending"] || "ממתין לבדיקה",
+                    s.cefrEstimate || "", s.submittedAt || ""
+                ];
+                return base;
+            });
+            const csv = "\uFEFF" + [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = isAdmin ? "kol_baivrit_admin_analytics.csv" : "kol_baivrit_teacher_analytics.csv";
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("דוח הניתוח יוצא בהצלחה לקובץ CSV ✔", "success");
+        }
+
+        function printAnalyticsReport() {
+            const anPanel = document.getElementById("dashPanelAnalytics");
+            if (anPanel && anPanel.classList.contains("hidden")) switchDashboardTab("analytics");
+            window.print();
         }
 
         function toggleTeacherActive(teacherId) {
@@ -8751,6 +9547,39 @@
                     const draft = JSON.parse(JSON.stringify(sub.rubric || {}));
                     const feedbacks = [];
 
+                    const applyEvalToDraft = (k, ev) => {
+                        const entry = {
+                            scores: {},
+                            cefr: ev.cefr || "A2",
+                            strengths: ev.strengths || "",
+                            improve: ev.improve || "",
+                            languageErrors: ev.languageErrors || "",
+                            durationNote: ev.durationNote || "",
+                            feedback: ev.feedback || "",
+                            recheck: !ev.audible
+                        };
+                        if (ev.audible) {
+                            if (isBagrut) {
+                                entry.rubricMode = "14386";
+                                entry.scores = { content: ev.contentScore, fluency: ev.fluencyScore, grammar: ev.grammarScore, vocab: ev.vocabScore };
+                            } else {
+                                const to5 = (sc, mx) => Math.max(0, Math.min(5, Math.round((sc / mx) * 5)));
+                                entry.scores = {
+                                    comprehension: to5(ev.contentScore, 40),
+                                    vocabulary: to5(ev.vocabScore, 20),
+                                    accuracy: to5(ev.grammarScore, 20),
+                                    fluency: to5(ev.fluencyScore, 20),
+                                    pronunciation: to5(ev.fluencyScore, 20)
+                                };
+                                entry.example = ev.languageErrors || "";
+                            }
+                        }
+                        draft[k] = entry;
+                        if (entry.feedback) feedbacks.push(`שאלה ${k + 1}: ${entry.feedback}`);
+                    };
+
+                    const recordedPayloads = [];
+                    let totalAudioChars = 0;
                     for (let k = 0; k < count; k++) {
                         if (batchAiCancelRequested) break;
                         const items = normalizePromptRecordings(recs[k]);
@@ -8783,64 +9612,86 @@
                                 sub.recordingDurations[k] = { count: items.length, totalSec: dur, durations: durs };
                             }
                         }
+                        const urls = items.map(it => it.dataUrl);
+                        urls.forEach(u => { totalAudioChars += String(u || "").length; });
+                        recordedPayloads.push({ promptIndex: k, audioDataUrls: urls, promptText: prompts[k] || "", durationSec: dur });
+                    }
 
-                        let res = null, data = null;
+                    // Try single combined request per student (cuts API calls 3x-4x) when payload fits comfortably under 18MB
+                    let batchedHandled = false;
+                    if (!batchAiCancelRequested && recordedPayloads.length > 1 && totalAudioChars < 18 * 1024 * 1024) {
+                        let bRes = null, bData = null;
                         for (let attempt = 0; attempt < 2; attempt++) {
                             if (attempt > 0) await new Promise(r => setTimeout(r, 3000));
-                            res = await fetch("/api/evaluate-recording", {
+                            bRes = await fetch("/api/evaluate-submission", {
                                 method: "POST",
                                 headers: { "Content-Type": "application/json" },
                                 body: JSON.stringify({
-                                    audioDataUrls: items.map(it => it.dataUrl),
-                                    promptText: prompts[k] || "",
+                                    items: recordedPayloads,
                                     topicTitle: sub.chosenPersonalTopic || "",
                                     videoSummary: sub.videoMoral || "",
-                                    durationSec: dur,
                                     grade: sub.grade || "",
                                     examFormat: isBagrut ? "bagrut_14386" : "standard"
                                 })
                             });
-                            const ct = res.headers.get("content-type") || "";
+                            const ct = bRes.headers.get("content-type") || "";
                             if (!ct.includes("application/json")) {
                                 throw new Error("בדיקת AI אוטומטית זמינה רק דרך קישור השרת (AI Studio) ולא מ-GitHub Pages.");
                             }
-                            data = await res.json();
-                            if (res.ok && data.ok && data.evaluation) break;
-                            if (res.status !== 503 && res.status !== 429) break;
+                            bData = await bRes.json();
+                            if (bRes.ok && bData.ok && bData.evaluations) break;
+                            if (bRes.status !== 503 && bRes.status !== 429) break;
                         }
-                        if (!res || !res.ok || !data || !data.ok || !data.evaluation) {
-                            throw new Error((data && data.error) || "שגיאה בבדיקת ההקלטה");
-                        }
-                        await new Promise(r => setTimeout(r, 500));
-                        const ev = data.evaluation;
-                        const entry = {
-                            scores: {},
-                            cefr: ev.cefr || "A2",
-                            strengths: ev.strengths || "",
-                            improve: ev.improve || "",
-                            languageErrors: ev.languageErrors || "",
-                            durationNote: ev.durationNote || "",
-                            feedback: ev.feedback || "",
-                            recheck: !ev.audible
-                        };
-                        if (ev.audible) {
-                            if (isBagrut) {
-                                entry.rubricMode = "14386";
-                                entry.scores = { content: ev.contentScore, fluency: ev.fluencyScore, grammar: ev.grammarScore, vocab: ev.vocabScore };
-                            } else {
-                                const to5 = (sc, mx) => Math.max(0, Math.min(5, Math.round((sc / mx) * 5)));
-                                entry.scores = {
-                                    comprehension: to5(ev.contentScore, 40),
-                                    vocabulary: to5(ev.vocabScore, 20),
-                                    accuracy: to5(ev.grammarScore, 20),
-                                    fluency: to5(ev.fluencyScore, 20),
-                                    pronunciation: to5(ev.fluencyScore, 20)
-                                };
-                                entry.example = ev.languageErrors || "";
+                        if (bRes && bRes.ok && bData && bData.ok && bData.evaluations) {
+                            const evMap = bData.evaluations;
+                            const allPresent = recordedPayloads.every(p => evMap[p.promptIndex] || evMap[String(p.promptIndex)]);
+                            if (allPresent) {
+                                recordedPayloads.forEach(p => {
+                                    const ev = evMap[p.promptIndex] || evMap[String(p.promptIndex)];
+                                    applyEvalToDraft(p.promptIndex, ev);
+                                });
+                                batchedHandled = true;
+                                await new Promise(r => setTimeout(r, 400));
                             }
+                        } else if (bRes && (bRes.status === 429 || bRes.status === 403 || bRes.status === 503)) {
+                            throw new Error((bData && bData.error) || "שגיאה בבדיקת ההקלטות");
                         }
-                        draft[k] = entry;
-                        if (entry.feedback) feedbacks.push(`שאלה ${k + 1}: ${entry.feedback}`);
+                    }
+
+                    // Fallback to per-question evaluation (or when there is only 1 recorded prompt)
+                    if (!batchAiCancelRequested && !batchedHandled) {
+                        for (const p of recordedPayloads) {
+                            if (batchAiCancelRequested) break;
+                            let res = null, data = null;
+                            for (let attempt = 0; attempt < 2; attempt++) {
+                                if (attempt > 0) await new Promise(r => setTimeout(r, 3000));
+                                res = await fetch("/api/evaluate-recording", {
+                                    method: "POST",
+                                    headers: { "Content-Type": "application/json" },
+                                    body: JSON.stringify({
+                                        audioDataUrls: p.audioDataUrls,
+                                        promptText: p.promptText,
+                                        topicTitle: sub.chosenPersonalTopic || "",
+                                        videoSummary: sub.videoMoral || "",
+                                        durationSec: p.durationSec,
+                                        grade: sub.grade || "",
+                                        examFormat: isBagrut ? "bagrut_14386" : "standard"
+                                    })
+                                });
+                                const ct = res.headers.get("content-type") || "";
+                                if (!ct.includes("application/json")) {
+                                    throw new Error("בדיקת AI אוטומטית זמינה רק דרך קישור השרת (AI Studio) ולא מ-GitHub Pages.");
+                                }
+                                data = await res.json();
+                                if (res.ok && data.ok && data.evaluation) break;
+                                if (res.status !== 503 && res.status !== 429) break;
+                            }
+                            if (!res || !res.ok || !data || !data.ok || !data.evaluation) {
+                                throw new Error((data && data.error) || "שגיאה בבדיקת ההקלטה");
+                            }
+                            applyEvalToDraft(p.promptIndex, data.evaluation);
+                            await new Promise(r => setTimeout(r, 400));
+                        }
                     }
 
                     if (!batchAiCancelRequested) {
@@ -9819,10 +10670,11 @@
                     subs.forEach(bySub => Object.values(bySub || {}).forEach(sub => list.push(Object.assign({}, sub, localRecs[sub.id] ? { recordings: localRecs[sub.id] } : {}, { prompts: asArr(sub.prompts) }))));
                     systemState.submissions = list.sort((a, b) => String(b.id).localeCompare(String(a.id), "en"));
                 } else {
-                    // admin view: only counts, never names or grades
-                    const subsCount = await Promise.all(classes.map(c => this.req("GET", `submissions/${c.id}`, undefined, { shallow: "true" }).catch(() => null)));
-                    systemState.submissions = [];
-                    classes.forEach((c, i) => Object.keys(subsCount[i] || {}).forEach(id => systemState.submissions.push({ id, classId: c.id })));
+                    // admin view: load submission scores & rubric metadata (without audio blobs) for school-wide analytics dashboard
+                    const subs = await Promise.all(classes.map(c => this.get(`submissions/${c.id}`).catch(() => null)));
+                    const list = [];
+                    subs.forEach(bySub => Object.values(bySub || {}).forEach(sub => list.push(Object.assign({}, sub, { prompts: asArr(sub.prompts) }))));
+                    systemState.submissions = list.sort((a, b) => String(b.id).localeCompare(String(a.id), "en"));
                 }
             } else {
                 const idx = await this.get(`teacherClasses/${uid}`).catch(() => null);
