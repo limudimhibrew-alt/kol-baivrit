@@ -220,6 +220,46 @@
         .w-8{width:2rem}.h-8{height:2rem}.text-left{text-align:left}.border-indigo-600{border-color:#4f46e5}
         @media (min-width:640px){.sm\:col-span-2{grid-column:span 2/span 2}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
         @media (min-width:1024px){.lg\:col-span-2{grid-column:span 2/span 2}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+        /* ===== Grade י"א Bagrut 14386: Airy, Decluttered Layout & Prominent Questions ===== */
+        .kb-bagrut-shell{display:flex;flex-direction:column;gap:1.75rem}
+        .kb-bagrut-surface{background:#ffffff;border:1px solid #e2e8f0;border-radius:1.5rem;padding:1.5rem;box-shadow:0 2px 12px -4px rgba(15,23,42,.05)}
+        @media (min-width:768px){.kb-bagrut-surface{padding:2rem}}
+        .kb-bagrut-kicker{font-size:.75rem;font-weight:800;letter-spacing:.03em;color:#4f46e5;margin-bottom:.35rem;display:block}
+        .kb-bagrut-kicker-teal{color:#0f766e}
+        .kb-bagrut-title{font-size:1.25rem;line-height:1.35;font-weight:900;color:#0f172a}
+        @media (min-width:768px){.kb-bagrut-title{font-size:1.5rem}}
+        .kb-bagrut-meta-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;padding-top:.85rem;margin-top:.85rem;border-top:1px solid #f1f5f9;font-size:.8125rem;color:#475569;font-weight:600}
+        .kb-bagrut-vocab-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem .9rem;border-radius:.75rem;background:#f8fafc;border:1px solid #cbd5e1;color:#1e293b;font-size:.8125rem;font-weight:800;transition:background .15s,border-color .15s}
+        .kb-bagrut-vocab-btn:hover{background:#f1f5f9;border-color:#94a3b8}
+        .kb-bagrut-topic-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1.15rem;margin-top:1.35rem}
+        @media (min-width:768px){.kb-bagrut-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        .kb-bagrut-topic-card{text-align:right;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:1.25rem;padding:1.25rem 1.35rem;display:flex;flex-direction:column;gap:.65rem;transition:border-color .18s,background .18s,box-shadow .18s;cursor:pointer}
+        .kb-bagrut-topic-card:hover{background:#ffffff;border-color:#a5b4fc;box-shadow:0 6px 18px -6px rgba(79,70,229,.12)}
+        .kb-bagrut-topic-card.is-selected{background:#ffffff;border-color:#4f46e5;box-shadow:0 0 0 3px rgba(79,70,229,.14),0 8px 22px -8px rgba(79,70,229,.18)}
+        .kb-bagrut-topic-intro{font-size:.875rem;line-height:1.7;color:#475569;font-weight:500}
+        .kb-bagrut-intro-panel{background:#f8fafc;border:1px solid #e2e8f0;border-radius:1.25rem;padding:1.25rem 1.4rem;display:flex;flex-direction:column;gap:.55rem}
+        .kb-bagrut-intro-label{font-size:.75rem;font-weight:800;color:#475569;letter-spacing:.02em}
+        .kb-bagrut-intro-text{font-size:.95rem;line-height:1.75;color:#1e293b;font-weight:500}
+        .kb-bagrut-section-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem;padding-top:.5rem;padding-bottom:.25rem}
+        .kb-bagrut-section-head h4{font-size:1.1rem;font-weight:900;color:#0f172a}
+        .kb-bagrut-section-head span{font-size:.8125rem;font-weight:700;color:#64748b}
+        .kb-bagrut-q-list{display:flex;flex-direction:column;gap:1.5rem}
+        .kb-bagrut-q-card{background:#ffffff;border:1px solid #cbd5e1;border-top:4px solid #4f46e5;border-radius:1.5rem;padding:1.5rem;box-shadow:0 8px 24px -10px rgba(15,23,42,.08);display:flex;flex-direction:column;gap:1.25rem}
+        .kb-bagrut-q-card.is-teal{border-top-color:#0d9488}
+        @media (min-width:768px){.kb-bagrut-q-card{padding:1.85rem 2rem}}
+        .kb-bagrut-q-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+        .kb-bagrut-q-num-wrap{display:flex;align-items:center;gap:.75rem}
+        .kb-bagrut-q-num{width:2.35rem;height:2.35rem;border-radius:.75rem;background:#eef2ff;color:#3730a3;font-size:1rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none}
+        .kb-bagrut-q-card.is-teal .kb-bagrut-q-num{background:#f0fdfa;color:#115e59}
+        .kb-bagrut-q-meta{font-size:.8125rem;font-weight:700;color:#64748b}
+        .kb-bagrut-q-prompt-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:1.1rem;padding:1.15rem 1.35rem}
+        .kb-bagrut-q-text{font-size:1.125rem;line-height:1.72;font-weight:800;color:#0f172a;letter-spacing:-0.01em}
+        @media (min-width:768px){.kb-bagrut-q-text{font-size:1.25rem;line-height:1.72}}
+        .kb-bagrut-rec-bar{padding-top:1rem;border-top:1px solid #f1f5f9;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.85rem}
+        .kb-bagrut-upload-link{display:inline-block;font-size:.75rem;font-weight:700;color:#64748b;text-decoration:underline;cursor:pointer;transition:color .15s}
+        .kb-bagrut-upload-link:hover{color:#0f172a}
+        .kb-bagrut-mic-quiet{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem 1rem;border-radius:.9rem;background:#f8fafc;border:1px solid #e2e8f0}
     </style>
 <script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
 <body class="min-h-screen flex flex-col">
@@ -498,39 +538,31 @@
                 </div>
 
                 <!-- BAGRUT 14386 PART 1: PERSONAL TOPIC (50 PTS • CHOICE OF 2 TOPICS • 2 SPOKEN QUESTIONS) -->
-                <div id="bagrutPart1Wrapper" class="hidden space-y-6">
-                    <div class="bg-white rounded-3xl shadow-sm border-2 border-indigo-100 p-6 space-y-4">
-                        <div class="flex flex-wrap items-center justify-between gap-3">
+                <div id="bagrutPart1Wrapper" class="hidden kb-bagrut-shell">
+                    <div class="kb-bagrut-surface">
+                        <div class="flex flex-wrap items-start justify-between gap-3">
                             <div>
-                                <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-100 text-indigo-800 mb-1">פרק ראשון • נושא אישי • 50 נקודות (2 שאלות)</span>
-                                <h3 class="text-lg md:text-xl font-extrabold text-slate-900">בחירה בין שני נושאים אישיים — שאלון 14386</h3>
-                                <p class="text-xs md:text-sm text-slate-600 mt-1">בחרו <strong>נושא אחד בלבד</strong> מתוך שני הנושאים שלפניכם והקליטו תשובה קולית לשתי השאלות בנושא שבחרתם.</p>
+                                <span class="kb-bagrut-kicker">פרק א׳ · נושא אישי · 50 נקודות · 2 שאלות</span>
+                                <h3 class="kb-bagrut-title">בחירה בין שני נושאים אישיים</h3>
                             </div>
-                            <button type="button" onclick="openPreExamVocabModal(true)" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 text-xs font-extrabold transition">
-                                📖 צפייה באוצר המילים לגרסה זו
+                            <button type="button" onclick="openPreExamVocabModal(true)" class="kb-bagrut-vocab-btn">
+                                📖 אוצר מילים לגרסה
                             </button>
                         </div>
 
-                        <div class="rounded-2xl border-2 border-amber-300 bg-amber-50 px-4 py-3 text-xs md:text-sm font-bold text-amber-950 flex items-start gap-2.5">
-                            <span class="text-lg leading-none shrink-0" aria-hidden="true">⏱</span>
-                            <div>
-                                <p class="font-extrabold">שימו לב: אורך ההקלטה המינימלי לכל שאלה הוא 30 שניות.</p>
-                                <p class="text-xs font-bold text-amber-900 mt-0.5">הקלטה קצרה מ-30 שניות מזכה במחצית הציון בלבד, ושאלה ללא הקלטה מקבלת ציון 0. ניתן להוסיף הקלטה נוספת מתחת או להקליט שוב.</p>
-                            </div>
+                        <div class="kb-bagrut-meta-row">
+                            <span>בחרו <strong>נושא אחד בלבד</strong> מבין השניים וקראו את ההקדמה לפני ההקלטה.</span>
+                            <span>⏱ מינימום 30 שניות להקלטה · מתחת ל-30 שנ׳: מחצית הציון</span>
                         </div>
 
-                        <div id="bagrutTopicSelectorGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1"></div>
+                        <div id="bagrutTopicSelectorGrid" class="kb-bagrut-topic-grid"></div>
                     </div>
 
-                    <div id="bagrutPart1VocabStrip" class="hidden rounded-2xl border-2 border-amber-200 bg-gradient-to-br from-amber-50 to-orange-50/60 p-3 md:p-4 space-y-2.5">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <h4 class="text-sm md:text-base font-black text-amber-950">📝 אוצר מילים מומלץ לפרק א׳ <span class="text-xs font-bold text-amber-800" dir="rtl" lang="ar">• كلمات مساعدة للقسم الأول</span></h4>
-                            <span class="text-[11px] font-bold text-amber-800">היעזרו במילים ובמילות הקישור בהקלטה</span>
-                        </div>
-                        <div id="bagrutPart1VocabChips" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2"></div>
+                    <div id="bagrutPart1VocabStrip" class="hidden">
+                        <div id="bagrutPart1VocabChips"></div>
                     </div>
 
-                    <div id="bagrutPart1QuestionsContainer" class="space-y-4"></div>
+                    <div id="bagrutPart1QuestionsContainer" class="kb-bagrut-shell"></div>
                 </div>
 
                 <div class="flex justify-end">
@@ -568,17 +600,23 @@
 
             <!-- STEP 3: PART B - VIDEO & SPOKEN RECORDING ONLY -->
             <div id="examStep3" class="hidden space-y-6">
-                <div class="bg-white rounded-3xl shadow-sm border-2 border-teal-100 p-6 space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
+                <div id="part2MainCard" class="bg-white rounded-3xl shadow-sm border-2 border-teal-100 p-6 space-y-5">
+                    <div class="flex flex-wrap items-start justify-between gap-3">
                         <div>
                             <span id="part2HeaderBadge" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-teal-100 text-teal-900 mb-1">פרק ב' • 30 נקודות</span>
                             <h3 class="text-lg md:text-xl font-extrabold text-slate-900" id="part2VideoTitle">צפייה בסרטון והבעה בעל פה</h3>
-                            <p class="text-xs md:text-sm text-slate-600">צפו בסרטון המוטמע כאן בדף ולאחר מכן הקליטו את תשובותיכם הקוליות לכל שאלה</p>
+                            <p id="part2SubtitleLine" class="text-xs md:text-sm text-slate-600 mt-1">צפו בסרטון המוטמע כאן בדף ולאחר מכן הקליטו את תשובותיכם הקוליות לכל שאלה</p>
                         </div>
+                        <button type="button" id="part2BagrutVocabBtn" onclick="openPreExamVocabModal(true)" class="hidden kb-bagrut-vocab-btn">
+                            📖 אוצר מילים לגרסה
+                        </button>
                     </div>
 
+                    <!-- Bagrut Video Introduction / Context -->
+                    <div id="part2IntroContainer" class="hidden kb-bagrut-intro-panel"></div>
+
                     <!-- Embedded YouTube Player -->
-                    <div class="relative w-full max-w-3xl mx-auto rounded-2xl overflow-hidden shadow-md border-2 border-slate-200 bg-slate-950 aspect-video">
+                    <div class="relative w-full max-w-3xl mx-auto rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-slate-950 aspect-video">
                         <iframe id="part2YoutubeIframe" class="w-full h-full" src="" title="סרטון המשימה" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
                         <div id="part2FallbackCard" class="hidden absolute inset-0 bg-gradient-to-br from-slate-900 via-indigo-950 to-teal-950 text-white p-5 flex flex-col justify-between">
                             <div class="flex items-center justify-between gap-2">
@@ -593,8 +631,8 @@
                         </div>
                     </div>
                     <div class="flex flex-wrap items-center justify-between gap-2 max-w-3xl mx-auto">
-                        <a id="part2OpenYoutubeLink" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold text-rose-700 hover:text-rose-900 underline">פתיחת הסרטון ב-YouTube בלשונית חדשה</a>
-                        <button type="button" id="part2ToggleFallbackBtn" onclick="togglePart2VideoFallback(true)" class="text-xs font-bold text-indigo-700 hover:text-indigo-900 underline">
+                        <a id="part2OpenYoutubeLink" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-600 hover:text-slate-900 underline">פתיחת הסרטון ב-YouTube בלשונית חדשה</a>
+                        <button type="button" id="part2ToggleFallbackBtn" onclick="togglePart2VideoFallback(true)" class="text-xs font-bold text-slate-600 hover:text-slate-900 underline">
                             הסרטון נחסם ברשת בית הספר? לחצו להצגת תקציר הסרטון בתוך הדף
                         </button>
                     </div>
@@ -602,24 +640,30 @@
                     <div id="envProblemBanner" class="hidden bg-amber-50 border-2 border-amber-300 text-amber-950 rounded-2xl p-3.5 text-xs md:text-sm font-bold leading-relaxed"></div>
 
                     <!-- Microphone Check Bar -->
-                    <div class="bg-gradient-to-l from-rose-50 via-amber-50 to-teal-50 border border-rose-200/80 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                    <div id="part2MicBar" class="bg-gradient-to-l from-rose-50 via-amber-50 to-teal-50 border border-rose-200/80 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
                         <div class="flex items-center gap-2.5">
-                            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
                             <span class="text-xs md:text-sm font-bold text-slate-800" id="micTestStatusText">לפני ההקלטה מומלץ לבדוק שהמיקרופון פועל תקין</span>
                         </div>
-                        <button id="micTesterBtn" onclick="toggleMicTester()" class="px-4 py-2 rounded-xl bg-white border border-rose-300 text-rose-700 hover:bg-rose-50 font-extrabold text-xs transition shadow-2xs">
+                        <button id="micTesterBtn" onclick="toggleMicTester()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-800 hover:bg-slate-50 font-extrabold text-xs transition shadow-2xs">
                             בדיקת מיקרופון מהירה
                         </button>
                     </div>
                 </div>
 
-                <!-- Vocabulary helper shown right above the recording tasks -->
+                <!-- Vocabulary helper shown right above the recording tasks (Standard grades ט'/י' only) -->
                 <div id="part2VocabStrip" class="hidden rounded-2xl border-2 border-amber-200 bg-gradient-to-br from-amber-50 to-orange-50/60 p-3 md:p-4 space-y-2.5">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <h4 class="text-sm md:text-base font-black text-amber-950">📝 מילות עזר להקלטה <span class="text-xs font-bold text-amber-800" dir="rtl" lang="ar">• كلمات مساعدة للتسجيل</span></h4>
                         <span class="text-[11px] font-bold text-amber-800">נסו להשתמש בכמה מהמילים בתשובה שלכם</span>
                     </div>
                     <div id="part2VocabChips" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2"></div>
+                </div>
+
+                <!-- Clean Section Heading for Bagrut Part 2 Questions -->
+                <div id="part2QuestionsHeader" class="hidden kb-bagrut-section-head">
+                    <h4>שאלות הבחינה — פרק ב׳</h4>
+                    <span>2 שאלות הקלטה · 25 נקודות לכל שאלה · מינימום 30 שנ׳</span>
                 </div>
 
                 <!-- Part B Spoken Recording Questions (Audio Recording Only - No Text Typing or Transcript) -->
@@ -1810,12 +1854,12 @@
                     { he: "להרגיש שייך", ar: "الشعور بالانتماء" },
                     { he: "חשוב לי לומר", ar: "يهمني أن أقول" }
                 ],
-                part2Title: "צפייה בסרטון אנימציה: ציפורים על חוט (For the Birds) – קבלה וחברות",
-                youtubeId: "nYTrIcn4rjg",
-                part2Moral: "סרטון אנימציה: חבורת ציפורים על חוט מסרבת לקבל ציפור גדולה ושונה שמנסה להתחבר אליהן, ולומדת שדחייה ופגיעה באחר פוגעות בסוף בכולם.",
+                part2Title: "צפייה בסרטון אנימציה: איאן (Ian) – קבלה, הכלה וחברות",
+                youtubeId: "6dLEO8mwYWQ",
+                part2Moral: "סרטון אנימציה: איאן, ילד בכיסא גלגלים, רוצה לשחק עם הילדים בגן המשחקים אך נתקל בדחייה ובלעג — עד שילדה אמיצה שוברת את המחיצה וכולם מקבלים אותו לשחק יחד.",
                 part2Prompts: [
-                    "ספרו מה קרה בסרטון: מה עשו הציפורים הקטנות לציפור הגדולה, ומה קרה להן בסוף?",
-                    "מה אתם עושים כשמגיע תלמיד חדש לכיתה? ספרו ונמקו."
+                    "ספרו מה קרה לאיאן בסרטון: מה הוא רצה לעשות, איך התנהגו אליו הילדים בהתחלה, ומה קרה בסוף?",
+                    "מה אתם עושים כשמגיע תלמיד חדש או שונה לכיתה? ספרו ונמקו."
                 ]
             },
             {
@@ -2074,6 +2118,7 @@
             {
                 "id": "Y11_A",
                 "examFormat": "bagrut_14386",
+                "bagrutContentVersion": "2026-12-14386-v2",
                 "label": "כיתה י\"א • בגרות 14386 – גרסה א' (משפחה / חבר טוב + מתקפת החטיפים)",
                 "grade": "י\"א",
                 "cefr": "B1",
@@ -2088,6 +2133,8 @@
                         "title": "המשפחה שלכם",
                         "subtitle": "תארו את מהות הקשר וחוויות משותפות שלכם עם בני המשפחה שלכם.",
                         "subtitleAr": "صفوا طبيعة العلاقة والتجارب المشتركة مع أفراد عائلتكم.",
+                        "intro": "המשפחה היא המעגל הקרוב והמשמעותי ביותר בחייו של כל אדם — היא מעצבת את הערכים שלנו, מלווה אותנו ברגעי שמחה ובאתגרים ויוצרת זיכרונות שנשארים איתנו שנים רבות. בפרק זה תציגו את הקשר המיוחד עם בני משפחתכם ותשתפו בחוויה משותפת שמשקפת אותו.",
+                        "introAr": "العائلة هي الدائرة الأقرب والأهم في حياة الإنسان؛ فهي تصوغ قيَمنا، وترافقنا في لحظات الفرح والتحدّي، وتصنع ذكريات تبقى معنا لسنوات طويلة. في هذا القسم ستتحدثون عن علاقتكم بعائلتكم وعن تجربة مشتركة تعبّر عنها.",
                         "prompts": [
                             "ספרו על בני המשפחה שלכם ועל מהות הקשר ביניכם. מה אתם הכי אוהבים במשפחה שלכם, וכיצד אתם תומכים זה בזה? נמקו ותנו דוגמה.",
                             "תארו חוויה משותפת אחת שזכורה לכם במיוחד עם בני המשפחה (טיול, חג, ארוחה או רגע משמעותי). מה קרה שם, ומה הרגשתם?"
@@ -2103,6 +2150,8 @@
                         "title": "החבר הטוב ביותר שלכם",
                         "subtitle": "תארו את מהות הקשר וחוויות משותפות שלכם עם החבר הטוב ביותר שלכם.",
                         "subtitleAr": "صفوا طبيعة العلاقة والتجارب المشتركة مع أفضل صديق/ة لكم.",
+                        "intro": "חברות אמת מבוססת על אמון, הקשבה והדדיות, ומעניקה לנו תחושת שייכות וביטחון בחיי היומיום. בפרק זה תציגו את החבר או החברה הקרובים אליכם ביותר, תסבירו מה מייחד את הקשר ביניכם ותתארו מקרה אחד שממחיש את ערך החברות.",
+                        "introAr": "تقوم الصداقة الحقيقية على الثقة والإصغاء والتبادل، وتمنحنا شعورًا بالانتماء والأمان في حياتنا اليومية. في هذا القسم ستعرّفون بأقرب صديق أو صديقة لكم وتصفون موقفًا يبرز قيمة هذه الصداقة.",
                         "prompts": [
                             "ספרו על החבר הטוב או החברה הטובה ביותר שלכם: איך הכרתם, אילו תכונות חשובות יש בו או בה, ומדוע הקשר ביניכם מיוחד?",
                             "תארו חוויה משותפת או מקרה שבו החבר או החברה עזרו לכם (או אתם עזרתם להם). מה למדתם מהמקרה הזה על חברות אמת?"
@@ -2130,6 +2179,8 @@
                     { "he": "לדעתי", "ar": "برأيي" }
                 ],
                 "part2Title": "פרק שני – סרטון אנימציה: מתקפת החטיפים (Snack Attack)",
+                "part2Intro": "הסרטון מתרחש בתחנת רכבת עמוסה ומפגיש בין אישה מבוגרת לבין נער צעיר היושב לצידה על אותו ספסל. במהלך ההמתנה לרכבת מתפתחת ביניהם סיטואציה מתוחה ומפתיעה סביב חבילת עוגיות. צפו היטב בהבעות הפנים, בתגובות של שתי הדמויות ובנקודת המפנה שבסיום.",
+                "part2IntroAr": "تدور أحداث الفيديو في محطة قطار مزدحمة حيث تجلس سيدة مسنّة بجانب فتى على المقعد نفسه. أثناء انتظار القطار، ينشأ بينهما موقف متوتر ومفاجئ حول علبة بسكويت. راقبوا جيدًا تعابير الوجه وردود الفعل ونقطة التحوّل في النهاية.",
                 "youtubeId": "38y_1EWIE9I",
                 "part2Moral": "אישה מבוגרת בתחנת רכבת חושדת שנער אוכל מהעוגיות שלה ומתרגזת עליו, אך בסוף מגלה שהעוגיות שלה נשארו בתיק והנער חלק איתה את שלו בנדיבות — אין לשפוט מראש לפני שיודעים את האמת.",
                 "part2Prompts": [
@@ -2145,6 +2196,7 @@
             {
                 "id": "Y11_B",
                 "examFormat": "bagrut_14386",
+                "bagrutContentVersion": "2026-12-14386-v2",
                 "label": "כיתה י\"א • בגרות 14386 – גרסה ב' (מנהגים בחברה / שינוי בחיים + הגשר)",
                 "grade": "י\"א",
                 "cefr": "B1",
@@ -2159,6 +2211,8 @@
                         "title": "מנהגים רצויים ומנהגים לא רצויים בחברה שלכם",
                         "subtitle": "ספרו על מנהגים בחברה שלכם שתורמים לחייכם האישיים או על מנהגים שמפריעים לחייכם האישיים.",
                         "subtitleAr": "تحدثوا عن عادات في مجتمعكم تساهم في حياتكم الشخصية أو عادات تزعج حياتكم الشخصية.",
+                        "intro": "בכל חברה מתקיימים מנהגים ומסורות העוברים מדור לדור — חלקם מחזקים את הלכידות החברתית ואת הכבוד ההדדי, ואחרים מעוררים ביקורת או דורשים התאמה לרוח הזמן. בפרק זה תציגו נקודת מבט מאוזנת על מנהג אחד שאתם מעריכים ומנהג אחד שלדעתכם ראוי לשנות.",
+                        "introAr": "في كل مجتمع عادات وتقاليد تتوارثها الأجيال؛ بعضها يعزّز الترابط الاجتماعي والاحترام المتبادل، وبعضها الآخر يثير النقد أو يحتاج إلى تطوير. في هذا القسم ستعرضون وجهة نظر متوازنة حول عادة إيجابية وعادة ترون ضرورة تغييرها.",
                         "prompts": [
                             "ספרו על מנהג אחד רצוי בחברה שלכם שלדעתכם תורם לחיים שלכם או לחיי הקהילה. מהו המנהג, ומדוע חשוב לשמור עליו?",
                             "ספרו על מנהג או תופעה אחת בחברה שמפריעה לכם או שלדעתכם כדאי לשנות. מדוע היא מפריעה, ואיך אפשר לשפר את המצב?"
@@ -2174,6 +2228,8 @@
                         "title": "שינוי שביצעתם או שתרצו לבצע בחייכם",
                         "subtitle": "ספרו על שינוי כלשהו שביצעתם בחייכם או שתרצו לבצע, שקשור למנהג או להרגל שלכם (בתחום האישי, החברתי או הלימודי).",
                         "subtitleAr": "تحدثوا عن تغيير قمتُم به أو ترغبون بالقيام به في حياتكم، يتعلق بعادة لكم (في المجال الشخصي أو الاجتماعي أو الدراسي).",
+                        "intro": "היכולת להבחין בהרגל שאינו משרת אותנו ולהחליט לשנות אותו היא סימן לבגרות ולאחריות אישית — בין אם בלימודים, בחיי החברה או באורח החיים היומיומי. בפרק זה תספרו על שינוי משמעותי שבחרתם בו, על האתגרים שבדרך ועל השפעתו עליכם.",
+                        "introAr": "القدرة على ملاحظة عادة لا تفيدنا واتخاذ قرار بتغييرها هي علامة على النضج والمسؤولية الشخصية، سواء في الدراسة أو الحياة الاجتماعية أو اليومية. في هذا القسم ستتحدثون عن تغيير مهم اخترتموه، والصعوبات التي تواجهكم فيه، وأثره على حياتكم.",
                         "prompts": [
                             "ספרו על שינוי אחד שביצעתם בעבר או שתרצו לבצע בעתיד בתחום האישי, החברתי או הלימודי. מדוע החלטתם על השינוי הזה?",
                             "אילו קשיים היו או יש בדרך לשינוי, ואילו תוצאות טובות הוא הביא או יביא לחייכם? פרטו והביאו דוגמה."
@@ -2201,6 +2257,8 @@
                     { "he": "בעקבות זאת", "ar": "نتيجةً لذلك" }
                 ],
                 "part2Title": "פרק שני – סרטון אנימציה: הגשר (The Bridge)",
+                "part2Intro": "בסרטון אנימציה קצר זה מנסות כמה חיות לחצות גשר צר מאוד מעל תהום עמוקה משני כיוונים מנוגדים. המפגש באמצע הגשר מעמיד במבחן את הדרך שבה כל אחת מהדמויות מתמודדת עם קונפליקט. שימו לב להבדל שבין הגישה של החיות הגדולות לבין הגישה של החיות הקטנות.",
+                "part2IntroAr": "في هذا الفيلم القصير تحاول عدة حيوانات عبور جسر ضيق جدًا فوق وادٍ عميق من اتجاهين متعاكسين. يختبر اللقاء في منتصف الجسر طريقة تعامل كل شخصية مع الخلاف. انتبهوا إلى الفرق بين سلوك الحيوانات الكبيرة وسلوك الحيوانات الصغيرة.",
                 "youtubeId": "AmXWbU6KIbc",
                 "part2Moral": "אייל ודוב עקשנים מסרבים לפנות זה לזה דרך על גשר צר ומפסידים שניהם, בעוד שתי חיות קטנות משתפות פעולה ועוברות בשלום — שיתוף פעולה ופשרה מנצחים את העקשנות.",
                 "part2Prompts": [
@@ -2216,6 +2274,7 @@
             {
                 "id": "Y11_C",
                 "examFormat": "bagrut_14386",
+                "bagrutContentVersion": "2026-12-14386-v2",
                 "label": "כיתה י\"א • בגרות 14386 – גרסה ג' (פעילות אהובה / דמות משפיעה + פיפ)",
                 "grade": "י\"א",
                 "cefr": "B1",
@@ -2230,6 +2289,8 @@
                         "title": "פעילות שאהובה עליכם",
                         "subtitle": "ספרו על פעילות שאתם אוהבים לעשות (לבד, עם בני המשפחה, עם חברים או עם חברים לכיתה).",
                         "subtitleAr": "تحدثوا عن نشاط تحبون القيام به (وحدكم، مع العائلة، مع الأصدقاء أو مع زملاء الصف).",
+                        "intro": "לכל אחד ואחת מאיתנו יש פעילות או תחביב שממלאים אותנו באנרגיה, יוצרים עניין ותורמים לאיזון בין שגרת הלימודים לבין הזמן הפנוי. בפרק זה תספרו על הפעילות האהובה עליכם, תתארו כיצד היא משתלבת בחייכם ותסבירו מה היא מעניקה לכם.",
+                        "introAr": "لكل واحد منا نشاط أو هواية تمنحه الطاقة وتخلق توازنًا بين روتين الدراسة ووقت الفراغ. في هذا القسم ستتحدثون عن نشاطكم المفضل، وكيف تمارسونه، وما الذي يضيفه إلى حياتكم.",
                         "prompts": [
                             "ספרו על פעילות או תחביב שאתם אוהבים במיוחד לעשות בזמנכם הפנוי. מתי ועם מי אתם עושים את הפעילות הזו, ומדוע היא אהובה עליכם?",
                             "במה הפעילות הזו תורמת לכם (למצב הרוח, לבריאות, לקשרים חברתיים או להצלחה)? תארו רגע מהנה אחד מהפעילות הזו."
@@ -2245,6 +2306,8 @@
                         "title": "דמות שהשפיעה על חייכם",
                         "subtitle": "ספרו על דמות שהשפיעה על חייכם (בן או בת משפחה, מורה, מדריך/ה, דמות מתחומי הספורט או הבידור).",
                         "subtitleAr": "تحدثوا عن شخصية أثّرت في حياتكم (فرد من العائلة، معلّم/ة، مرشد/ة، شخصية من عالم الرياضة أو الفن).",
+                        "intro": "במהלך חיינו אנו פוגשים דמויות משמעותיות — במשפחה, בבית הספר או בעולם הרחב — שמעניקות לנו השראה, מכוונות אותנו ועוזרות לנו להאמין בעצמנו. בפרק זה תציגו דמות אחת שהותירה בכם חותם אמיתי ותסבירו כיצד היא השפיעה על דרככם.",
+                        "introAr": "نلتقي في حياتنا بشخصيات مؤثّرة — في العائلة أو المدرسة أو الحياة العامة — تمنحنا الإلهام وتوجّهنا وتساعدنا على الإيمان بأنفسنا. في هذا القسم ستعرّفون بشخصية تركت أثرًا حقيقيًا فيكم وتشرحون كيف أثّرت على مسيرتكم.",
                         "prompts": [
                             "ספרו על דמות משמעותית שהשפיעה על חייכם: מי הדמות, מה התכונות הבולטות שלה, ומדוע אתם מעריכים אותה?",
                             "תארו מקרה אחד או עצה שקיבלתם מהדמות הזו ששינו את הדרך שבה אתם חושבים או פועלים. מה למדתם ממנה?"
@@ -2272,6 +2335,8 @@
                     { "he": "לדוגמה", "ar": "على سبيل المثال" }
                 ],
                 "part2Title": "פרק שני – סרטון אנימציה: פיפ (Pip)",
+                "part2Intro": "הסרטון עוקב אחר כלבלב קטן בשם פיפ, המצטרף לבית ספר להכשרת כלבי נחייה למען אנשים עיוורים. כבר מן הרגע הראשון ניכר כי המשימה אינה פשוטה עבורו וכי עליו להתמודד עם מכשולים רבים. צפו בדרך שהוא עובר ובאופן שבו הוא פועל ברגע האמת.",
+                "part2IntroAr": "يتابع الفيديو جروًا صغيرًا يُدعى بيب ينضم إلى مدرسة لتدريب كلاب الإرشاد لمساعدة المكفوفين. منذ اللحظة الأولى يتضح أن المهمة ليست سهلة وأنه يواجه عقبات كثيرة. راقبوا رحلته وكيف يتصرف في لحظة الاختبار الحقيقية.",
                 "youtubeId": "07d2dXHYb94",
                 "part2Moral": "כלבלב קטן חולם להיות כלב נחייה; למרות קשיים וכישלונות באימונים הוא לא מוותר, ומציל אישה עיוורת מסכנה בזכות אומץ ונחישות.",
                 "part2Prompts": [
@@ -2287,6 +2352,7 @@
             {
                 "id": "Y11_D",
                 "examFormat": "bagrut_14386",
+                "bagrutContentVersion": "2026-12-14386-v2",
                 "label": "כיתה י\"א • בגרות 14386 – גרסה ד' (מתנה / המשפחה שלכם + המתנה)",
                 "grade": "י\"א",
                 "cefr": "B1",
@@ -2301,6 +2367,8 @@
                         "title": "מתנה שקיבלתם או שהייתם רוצים לקבל",
                         "subtitle": "ספרו על מתנה שקיבלתם או שהייתם רוצים לקבל (מבני משפחה קרובים או רחוקים, מחברים או מחברים לכיתה).",
                         "subtitleAr": "تحدثوا عن هدية حصلتم عليها أو ترغبون بالحصول عليها (من العائلة أو الأصدقاء أو زملاء الصف).",
+                        "intro": "מתנה אינה נמדדת רק בערכה הכספי, אלא במחשבה, ברגש ובקשר שהיא מבטאת בין הנותן למקבל. בפרק זה תספרו על מתנה אחת מיוחדת — שקיבלתם או שהייתם רוצים לקבל — ותסבירו מדוע היא בעלת משמעות אישית עבורכם.",
+                        "introAr": "لا تُقاس الهدية بقيمتها المادية فحسب، بل بالفكرة والشعور والعلاقة التي تعبّر عنها بين المانح والمتلقّي. في هذا القسم ستتحدثون عن هدية مميزة حصلتم عليها أو ترغبون بها، وتشرحون قيمتها المعنوية بالنسبة لكم.",
                         "prompts": [
                             "ספרו על מתנה מיוחדת שקיבלתם בעבר או שהייתם רוצים לקבל: מהי המתנה, ממי קיבלתם (או תרצו לקבל) אותה, ובאיזו הזדמנות?",
                             "מדוע המתנה הזו משמעותית עבורכם? לדעתכם, מה חשוב יותר במתנה – המחיר שלה או המחשבה והרגש שמאחוריה? נמקו."
@@ -2316,6 +2384,8 @@
                         "title": "המשפחה שלכם",
                         "subtitle": "תארו את מהות הקשר וחוויות משותפות שלכם עם בני המשפחה שלכם.",
                         "subtitleAr": "صفوا طبيعة العلاقة والتجارب المشتركة مع أفراد عائلتكم.",
+                        "intro": "האווירה המשפחתית, הקשר האישי עם אחד מבני המשפחה והמסורות המשותפות יוצרים תחושת בית ושייכות. בפרק זה תתארו קשר קרוב בתוך המשפחה ותספרו על מסורת או אירוע משפחתי שמחזקים את הביחד שלכם.",
+                        "introAr": "الأجواء العائلية والعلاقة القريبة بأحد أفراد الأسرة والتقاليد المشتركة تمنحنا شعورًا بالبيت والانتماء. في هذا القسم ستصفون علاقة قريبة داخل عائلتكم وتقليدًا أو مناسبة عائلية تقرّب بينكم.",
                         "prompts": [
                             "תארו את האווירה במשפחה שלכם ואת הקשר שלכם עם אחד מבני המשפחה (הורה, אח/ות או סבא/סבתא). מה מיוחד בקשר ביניכם?",
                             "ספרו על מסורת משפחתית או אירוע משפחתי שאתם מחכים לו בכל שנה. מה אתם עושים יחד, ומדוע זה חשוב לכם?"
@@ -2343,6 +2413,8 @@
                     { "he": "למרות זאת", "ar": "رغم ذلك" }
                 ],
                 "part2Title": "פרק שני – סרטון אנימציה: המתנה (The Present)",
+                "part2Intro": "בסרטון פוגש הצופה נער שמבלה את זמנו במשחקי מחשב בחדר חשוך, עד שאימו מפתיעה אותו בקופסת מתנה ומעודדת אותו לצאת החוצה. התגובה הראשונית של הנער למתנה חושפת את רגשותיו, אך מפגש מתמשך עם המתנה משנה את התמונה. שימו לב לשינוי שעובר הנער לאורך הסרטון.",
+                "part2IntroAr": "يقدّم الفيديو فتى يقضي وقته في ألعاب الفيديو داخل غرفة مظلمة، إلى أن تفاجئه أمه بصندوق هدية وتشجّعه على الخروج. يكشف رد فعله الأول عن مشاعره، لكن التفاعل مع الهدية يغيّر الصورة. انتبهوا إلى التحوّل الذي يمر به الفتى حتى نهاية الفيلم.",
                 "youtubeId": "WjqiU5FgsYc",
                 "part2Moral": "נער שמשחק כל היום בבית מקבל מאימו גור כלבים עם שלוש רגליים ודוחה אותו בהתחלה, אך כשמתגלה שגם לנער עצמו יש רגל קטועה הוא מתחבר אל הגור ויוצא לשחק איתו בחוץ.",
                 "part2Prompts": [
@@ -2358,7 +2430,8 @@
             {
                 "id": "Y11_E",
                 "examFormat": "bagrut_14386",
-                "label": "כיתה י\"א • בגרות 14386 – גרסה ה' (חבר טוב / שינוי בחיים + הציפורים)",
+                "bagrutContentVersion": "2026-12-14386-v2",
+                "label": "כיתה י\"א • בגרות 14386 – גרסה ה' (חבר טוב / שינוי בחיים + איאן)",
                 "grade": "י\"א",
                 "cefr": "B1",
                 "visibility": "visible",
@@ -2372,6 +2445,8 @@
                         "title": "החבר הטוב ביותר שלכם",
                         "subtitle": "תארו את מהות הקשר וחוויות משותפות שלכם עם החבר הטוב ביותר שלכם.",
                         "subtitleAr": "صفوا طبيعة العلاقة والتجارب المشتركة مع أفضل صديق/ة لكم.",
+                        "intro": "חברות עמוקה נמדדת לא רק ברגעי ההנאה, אלא גם ביכולת להקשיב, לכבד דעות שונות ולהתגבר יחד על אי-הבנות. בפרק זה תציגו את החבר או החברה הקרובים אליכם ותשתפו בערכים ובזיכרון אחד שהפכו את הקשר ביניכם לחזק.",
+                        "introAr": "لا تُقاس الصداقة العميقة بلحظات المرح فقط، بل أيضًا بالقدرة على الإصغاء واحترام الاختلاف وتجاوز الخلافات معًا. في هذا القسم ستعرّفون بصديقكم الأقرب وتشاركون القيم وذكرى مميزة قوّت علاقتكما.",
                         "prompts": [
                             "תארו את החבר הטוב או החברה הטובה ביותר שלכם: מה אתם אוהבים לעשות יחד, ואילו ערכים חשובים לכם בחברות?",
                             "ספרו על רגע שבו היו ביניכם חילוקי דעות או קושי וכיצד התגברתם עליו — או על זיכרון מצחיק ומרגש במיוחד שיש לכם יחד."
@@ -2387,6 +2462,8 @@
                         "title": "שינוי שביצעתם או שתרצו לבצע בחייכם",
                         "subtitle": "ספרו על שינוי כלשהו שביצעתם בחייכם או שתרצו לבצע, שקשור למנהג או להרגל שלכם (בתחום האישי, החברתי או הלימודי).",
                         "subtitleAr": "تحدثوا عن تغيير قمتم به أو ترغبون بالقيام به في حياتكم، يتعلق بعادة لكم (في المجال الشخصي أو الاجتماعي أو الدراسي).",
+                        "intro": "בגיל ההתבגרות אנו לומדים להכיר את ההרגלים שלנו — מניהול זמן ושימוש במסכים ועד לספורט ולמידה — ולבחור אילו מהם מקדמים אותנו. בפרק זה תציגו הרגל אחד שתרצו לשנות ותפרטו צעדים מעשיים שיעזרו לכם להתמיד בשינוי.",
+                        "introAr": "في سن المراهقة نتعرّف إلى عاداتنا اليومية — من تنظيم الوقت واستخدام الشاشات حتى الرياضة والدراسة — ونختار ما يطوّرنا. في هذا القسم ستختارون عادة ترغبون بتغييرها وتذكرون خطوات عملية تساعدكم على النجاح.",
                         "prompts": [
                             "ספרו על הרגל אחד שהייתם רוצים לשנות בחיי היומיום או בלימודים (למשל ניהול זמן, מסכים, ספורט או לימוד שפה). מדוע חשוב לכם לשנות אותו?",
                             "אילו צעדים מעשיים תוכלו לעשות כדי להצליח בשינוי הזה, ומי יכול לעזור לכם בדרך? פרטו והסבירו."
@@ -2398,31 +2475,33 @@
                     }
                 ],
                 "vocabBank": [
-                    { "he": "לחץ חברתי", "ar": "ضغط اجتماعي" },
-                    { "he": "ללעוג", "ar": "يسخر من" },
-                    { "he": "קבלת האחר", "ar": "تقبّل الآخر" },
-                    { "he": "סובלנות", "ar": "تسامح" },
+                    { "he": "קבלת השונה", "ar": "تقبّل المختلف" },
                     { "he": "שייכות", "ar": "انتماء" },
-                    { "he": "תוצאה", "ar": "نتيجة" },
-                    { "he": "התנהגות", "ar": "سلوك / تصرّف" },
+                    { "he": "אמפתיה", "ar": "تعاطف" },
+                    { "he": "הכלה", "ar": "احتواء / دمج" },
+                    { "he": "לחץ חברתי", "ar": "ضغط اجتماعي" },
+                    { "he": "גן משחקים", "ar": "حديقة ألعاب" },
+                    { "he": "ללעוג", "ar": "يسخر من" },
+                    { "he": "להושיט יד", "ar": "مدّ يد العون" },
                     { "he": "ניהול זמן", "ar": "تنظيم الوقت" },
                     { "he": "צעד מעשי", "ar": "خطوة عملية" },
-                    { "he": "מטרה", "ar": "هدف" },
                     { "he": "חברות", "ar": "صداقة" },
                     { "he": "מצד אחד", "ar": "من جهة" },
                     { "he": "לכן", "ar": "لذلك" },
                     { "he": "לדעתי", "ar": "برأيي" }
                 ],
-                "part2Title": "פרק שני – סרטון אנימציה: הציפורים (For the Birds)",
-                "youtubeId": "nYTrIcn4rjg",
-                "part2Moral": "להקת ציפורים קטנות לועגת לציפור גדולה ושונה ומנסה להפיל אותה מחוט החשמל, ובסוף הציפורים הקטנות עצמן עפות ומאבדות את נוצותיהן — לגלוג ודחיית השונה חוזרים כבומרנג.",
+                "part2Title": "פרק שני – סרטון אנימציה: איאן (Ian)",
+                "part2Intro": "הסרטון מבוסס על סיפור אמיתי ועוקב אחר ילד בשם איאן, הנעזר בכיסא גלגלים ורוצה בכל ליבו לשחק עם הילדים האחרים בגן המשחקים. בדרכו אל הגן הוא נתקל במחסום שקוף של מבטים, ריחוק ולעג, אך אינו מאבד תקווה. צפו כיצד משתנה היחס של הילדים סביבו ומהו הרגע ששובר את המחיצה ביניהם.",
+                "part2IntroAr": "يستند الفيديو إلى قصة حقيقية ويتابع طفلًا يُدعى إيان يستخدم كرسيًا متحركًا ويتمنى اللعب مع بقية الأطفال في الحديقة. في طريقه يواجه حاجزًا من النظرات والابتعاد والسخرية، لكنه لا يفقد الأمل. راقبوا كيف يتغيّر موقف الأطفال حوله وما اللحظة التي تكسر الحاجز بينهم.",
+                "youtubeId": "6dLEO8mwYWQ",
+                "part2Moral": "איאן, ילד עם מוגבלות בכיסא גלגלים, חולם לשחק עם שאר הילדים בגן המשחקים אך נתקל בלעג ובדחייה; נחישותו ואומץ ליבה של ילדה אחת שוברים את הגדר ומביאים את כל הילדים לשלב אותו — קבלת השונה, הכלה ואמפתיה שוברות כל מחיצה.",
                 "part2Prompts": [
-                    "ספרו במילים שלכם מה קרה בסרטון: כיצד התנהגו הציפורים הקטנות אל הציפור הגדולה והשונה, ומה קרה להן בסוף בגלל ההתנהגות שלהן?",
-                    "מהו המסר של הסרטון על קבלת האחר ועל לחץ חברתי? איך לדעתכם צריך לנהוג כשרואים מישהו שמלגלגים עליו בכיתה?"
+                    "ספרו במילים שלכם מה קרה לאיאן בסרטון: מה הוא רצה לעשות, כיצד התנהגו אליו הילדים בהתחלה, ומה קרה בסוף ששינה את המצב?",
+                    "מהו המסר המרכזי של הסרטון על קבלת השונה, שייכות ואמפתיה? כיצד לדעתכם צריך לפעול בכיתה או בבית הספר כדי שכל תלמיד ותלמידה ירגישו שייכים?"
                 ],
                 "part2PromptsAr": [
-                    "احكوا بكلماتكم ماذا حدث في الفيديو: كيف تصرفت العصافير الصغيرة مع الطائر الكبير والمختلف، وماذا حدث لها في النهاية بسبب تصرفها؟",
-                    "ما هي رسالة الفيديو عن تقبّل الآخر والضغط الاجتماعي؟ كيف ينبغي برأيكم التصرف عندما نرى شخصًا يسخر منه الآخرون في الصف؟"
+                    "احكوا بكلماتكم ماذا حدث لإيان في الفيديو: ماذا أراد أن يفعل، كيف تصرّف الأطفال معه في البداية، وماذا حدث في النهاية وغيّر الوضع؟",
+                    "ما هي الرسالة المركزية للفيديو حول تقبّل المختلف والانتماء والتعاطف؟ كيف ينبغي برأيكم التصرف في الصف أو المدرسة ليشعر كل طالب وطالبة بالانتماء؟"
                 ],
                 "part2PromptsVersion": "2026-12-v2"
             }
@@ -2557,7 +2636,15 @@
                     ex.part2Prompts = JSON.parse(JSON.stringify(def.part2Prompts));
                     ex.part2PromptsVersion = PART2_PROMPTS_VERSION;
                 }
-                ["youtubeId", "part2Title", "part2Moral", "part2Prompts", "part2PromptsAr", "vocabBank", "audioUrl", "examFormat", "personalTopics"].forEach(k => {
+                if (ex.youtubeId === "nYTrIcn4rjg" && def.youtubeId && def.youtubeId !== "nYTrIcn4rjg") {
+                    ex.youtubeId = def.youtubeId;
+                    ex.part2Title = def.part2Title;
+                    ex.part2Moral = def.part2Moral;
+                    ex.part2Prompts = JSON.parse(JSON.stringify(def.part2Prompts));
+                    if (def.part2Intro) ex.part2Intro = def.part2Intro;
+                    if (def.part2IntroAr) ex.part2IntroAr = def.part2IntroAr;
+                }
+                ["youtubeId", "part2Title", "part2Intro", "part2IntroAr", "part2Moral", "part2Prompts", "part2PromptsAr", "vocabBank", "audioUrl", "examFormat", "personalTopics"].forEach(k => {
                     if ((ex[k] === undefined || ex[k] === null || ex[k] === "") && def[k] !== undefined) {
                         ex[k] = JSON.parse(JSON.stringify(def[k]));
                     }
@@ -2580,12 +2667,34 @@
                     added++;
                 } else {
                     if (!existing.examFormat) existing.examFormat = "bagrut_14386";
+                    // Auto-upgrade blocked copyright video (For the Birds -> verified Fundación Ian)
+                    if (id === "Y11_E" && (existing.youtubeId === "nYTrIcn4rjg" || !existing.youtubeId)) {
+                        existing.youtubeId = def.youtubeId;
+                        existing.label = def.label;
+                        existing.part2Title = def.part2Title;
+                        existing.part2Intro = def.part2Intro;
+                        existing.part2IntroAr = def.part2IntroAr;
+                        existing.part2Moral = def.part2Moral;
+                        existing.part2Prompts = JSON.parse(JSON.stringify(def.part2Prompts));
+                        existing.part2PromptsAr = JSON.parse(JSON.stringify(def.part2PromptsAr));
+                        existing.vocabBank = JSON.parse(JSON.stringify(def.vocabBank));
+                    }
+                    if (!existing.part2Intro && def.part2Intro) existing.part2Intro = def.part2Intro;
+                    if (!existing.part2IntroAr && def.part2IntroAr) existing.part2IntroAr = def.part2IntroAr;
                     if (!Array.isArray(existing.personalTopics) || !existing.personalTopics.length) {
                         existing.personalTopics = JSON.parse(JSON.stringify(def.personalTopics));
+                    } else if (Array.isArray(def.personalTopics)) {
+                        existing.personalTopics.forEach((t, ti) => {
+                            const dt = def.personalTopics.find(x => x.id === t.id) || def.personalTopics[ti];
+                            if (!dt) return;
+                            if (!t.intro && dt.intro) t.intro = dt.intro;
+                            if (!t.introAr && dt.introAr) t.introAr = dt.introAr;
+                        });
                     }
                     if (!Array.isArray(existing.part2PromptsAr) || !existing.part2PromptsAr.length) {
                         existing.part2PromptsAr = JSON.parse(JSON.stringify(def.part2PromptsAr || []));
                     }
+                    existing.bagrutContentVersion = def.bagrutContentVersion;
                 }
             });
             return added;
@@ -3059,8 +3168,59 @@
         /* =====================================================================
            5. RENDER EXAM STEPS, CLEAR HEBREW SPEECH & LOCKED VIDEO
         ===================================================================== */
-        function renderSpokenRecordingCardHtml(promptText, promptArRaw, recIdx, badgeLabel, accent = "teal") {
+        function renderSpokenRecordingCardHtml(promptText, promptArRaw, recIdx, badgeLabel, accent = "teal", bagrutMeta = null) {
             const arText = getArabicTranslation(promptText, promptArRaw);
+            if (bagrutMeta && bagrutMeta.isBagrut) {
+                const isTeal = accent === "teal";
+                const qNumStr = String(bagrutMeta.qNumber || 1).padStart(2, "0");
+                const qTotal = bagrutMeta.qTotal || 2;
+                const pts = bagrutMeta.points || 25;
+                return `
+                    <div class="kb-bagrut-q-card ${isTeal ? "is-teal" : ""}">
+                        <div class="kb-bagrut-q-top">
+                            <div class="kb-bagrut-q-num-wrap">
+                                <span class="kb-bagrut-q-num" aria-hidden="true">${qNumStr}</span>
+                                <div>
+                                    <div class="text-sm font-black text-slate-900">שאלה ${bagrutMeta.qNumber || 1} מתוך ${qTotal}</div>
+                                    <div class="kb-bagrut-q-meta">${pts} נקודות · מינימום 30 שניות</div>
+                                </div>
+                            </div>
+                            <div class="shrink-0">
+                                ${arText ? arabicToggleButtonHtml('recAr_' + recIdx) : ''}
+                            </div>
+                        </div>
+
+                        <div class="kb-bagrut-q-prompt-box">
+                            <h4 class="kb-bagrut-q-text">${escapeHtml(promptText)}</h4>
+                            ${arText ? arabicBoxHtml('recAr_' + recIdx, arText, 'rar_' + recIdx) : ''}
+                        </div>
+
+                        <div class="kb-bagrut-rec-bar">
+                            <div class="flex items-center gap-3">
+                                <button type="button" id="recStartBtn_${recIdx}" onclick="startPromptAudioRecording(${recIdx})" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs md:text-sm flex items-center gap-2 shadow-sm transition">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+                                    <span id="recStartBtnText_${recIdx}">התחל הקלטה קולית</span>
+                                </button>
+                                <button type="button" id="recStopBtn_${recIdx}" onclick="stopPromptAudioRecording(${recIdx})" class="hidden px-5 py-2.5 rounded-xl bg-slate-900 text-white font-extrabold text-xs md:text-sm pulse-rec transition">
+                                    עצור הקלטה ושמור
+                                </button>
+                            </div>
+                            <span id="recStatusLabel_${recIdx}" class="text-xs font-bold text-slate-500">טרם הוקלטה תשובה</span>
+                        </div>
+
+                        <div id="recDurationSummary_${recIdx}" class="hidden text-xs font-bold rounded-xl px-3.5 py-2 border"></div>
+
+                        <div id="recPlaybackList_${recIdx}" class="hidden space-y-2.5"></div>
+
+                        <div>
+                            <label class="kb-bagrut-upload-link">
+                                <span>המיקרופון לא עובד? העלו קובץ הקלטה מהמכשיר</span>
+                                <input type="file" accept="audio/*" capture onchange="handlePromptAudioFile(event, ${recIdx})" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+                `;
+            }
             const borderCls = accent === "indigo" ? "border-indigo-100" : "border-teal-100";
             const badgeCls = accent === "indigo" ? "bg-indigo-50 text-indigo-800" : "bg-teal-50 text-teal-800";
             const uploadCls = accent === "indigo" ? "text-indigo-700 hover:text-indigo-900" : "text-teal-700 hover:text-teal-900";
@@ -3110,15 +3270,15 @@
             const chosen = activeExamSession.chosenTopicIdx;
             grid.innerHTML = topics.map((t, idx) => {
                 const isSelected = chosen === idx;
+                const introTxt = t.intro || t.subtitle || "";
                 return `
-                    <button type="button" onclick="selectBagrutPersonalTopic(${idx})" class="text-right p-4 md:p-5 rounded-2xl border-2 transition shadow-2xs space-y-2 ${isSelected ? "border-indigo-600 bg-indigo-50/80 ring-2 ring-indigo-300" : "border-slate-200 bg-slate-50/60 hover:border-indigo-300 hover:bg-white"}">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-black ${isSelected ? "bg-indigo-600 text-white" : "bg-indigo-100 text-indigo-800"}">אפשרות ${idx + 1}</span>
-                            <span class="text-xs font-extrabold ${isSelected ? "text-indigo-700" : "text-slate-400"}">${isSelected ? "✔ נושא נבחר" : "לחצו לבחירה"}</span>
+                    <button type="button" onclick="selectBagrutPersonalTopic(${idx})" class="kb-bagrut-topic-card ${isSelected ? "is-selected" : ""}">
+                        <div class="flex items-center justify-between gap-2 w-full">
+                            <span class="text-xs font-extrabold ${isSelected ? "text-indigo-700" : "text-slate-500"}">אפשרות ${idx + 1}</span>
+                            <span class="text-xs font-extrabold ${isSelected ? "text-indigo-700" : "text-slate-400"}">${isSelected ? "✔ הנושא שנבחר" : "לחצו לבחירה"}</span>
                         </div>
                         <h4 class="text-base md:text-lg font-black text-slate-900">${escapeHtml(t.title)}</h4>
-                        <p class="text-xs md:text-sm font-medium text-slate-700 leading-relaxed">${escapeHtml(t.subtitle || "")}</p>
-                        ${t.subtitleAr ? `<p class="text-xs font-bold text-indigo-800 pt-1 border-t border-indigo-100" dir="rtl" lang="ar">${escapeHtml(t.subtitleAr)}</p>` : ""}
+                        <p class="kb-bagrut-topic-intro">${escapeHtml(introTxt)}</p>
                     </button>
                 `;
             }).join("");
@@ -3132,24 +3292,42 @@
             const idx = activeExamSession.chosenTopicIdx;
             if (idx === null || idx === undefined || !topics[idx]) {
                 container.innerHTML = `
-                    <div class="rounded-2xl border-2 border-dashed border-indigo-300 bg-indigo-50/40 p-6 text-center space-y-1.5">
-                        <p class="text-sm md:text-base font-black text-indigo-900">👆 בחרו תחילה אחד משני הנושאים שלמעלה כדי לפתוח את שתי שאלות ההקלטה של פרק א׳</p>
-                        <p class="text-xs font-bold text-indigo-700" dir="rtl" lang="ar">اختاروا أولًا أحد الموضوعين أعلاه لفتح سؤالي التسجيل في القسم الأول</p>
+                    <div class="kb-bagrut-surface text-center space-y-1.5">
+                        <p class="text-sm md:text-base font-extrabold text-slate-800">בחרו אחד משני הנושאים שלמעלה כדי לפתוח את ההקדמה ואת שאלות הבחינה לפרק א׳</p>
+                        <p class="text-xs font-semibold text-slate-500" dir="rtl" lang="ar">اختاروا أحد الموضوعين أعلاه لعرض المقدمة وسؤالي الامتحان في القسم الأول</p>
                     </div>`;
                 return;
             }
             const topic = topics[idx];
             const prompts = topic.prompts || [];
             const promptsAr = topic.promptsAr || [];
+            const topicIntro = topic.intro || topic.subtitle || "";
+            const topicIntroAr = topic.introAr || topic.subtitleAr || "";
             container.innerHTML = `
-                <div class="rounded-2xl bg-indigo-600 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2 shadow-xs">
-                    <div>
-                        <span class="text-[11px] font-bold opacity-90 block">הנושא שבחרת לפרק א׳ (50 נקודות):</span>
-                        <h4 class="text-sm md:text-base font-black">${escapeHtml(topic.title)}</h4>
+                <div class="kb-bagrut-intro-panel">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="kb-bagrut-intro-label">הקדמה לנושא שנבחר · ${escapeHtml(topic.title)}</span>
+                        ${topicIntroAr ? arabicToggleButtonHtml('bagrutTopicIntroAr_' + idx) : ''}
                     </div>
-                    <span class="px-3 py-1 rounded-xl bg-white/15 text-xs font-extrabold">2 שאלות הקלטה • 25 נק׳ לכל שאלה</span>
+                    <p class="kb-bagrut-intro-text">${escapeHtml(topicIntro)}</p>
+                    ${topicIntroAr ? arabicBoxHtml('bagrutTopicIntroAr_' + idx, topicIntroAr, 'btia_' + idx) : ''}
                 </div>
-                ${prompts.map((pText, qIdx) => renderSpokenRecordingCardHtml(pText, promptsAr[qIdx], qIdx, `פרק א׳ • שאלת דיבור ${qIdx + 1} מתוך ${prompts.length} (25 נק׳)`, "indigo")).join("")}
+
+                <div class="kb-bagrut-section-head">
+                    <h4>שאלות הבחינה — פרק א׳</h4>
+                    <span>${prompts.length} שאלות הקלטה · 25 נקודות לכל שאלה</span>
+                </div>
+
+                <div class="kb-bagrut-q-list">
+                    ${prompts.map((pText, qIdx) => renderSpokenRecordingCardHtml(
+                        pText,
+                        promptsAr[qIdx],
+                        qIdx,
+                        `פרק א׳ · שאלה ${qIdx + 1} מתוך ${prompts.length}`,
+                        "indigo",
+                        { isBagrut: true, qNumber: qIdx + 1, qTotal: prompts.length, points: 25 }
+                    )).join("")}
+                </div>
             `;
             prompts.forEach((_, qIdx) => {
                 renderPromptRecordingsList(qIdx);
@@ -3193,7 +3371,41 @@
             const p1ContinueTxt = document.getElementById("part1ContinueBtnText");
             if (p1ContinueTxt) p1ContinueTxt.textContent = isBagrut ? "המשך לאוצר המילים ולפרק ב' (סרטון אנימציה)" : "המשך לבנק מילות העזר ולפרק ב'";
             const p2Badge = document.getElementById("part2HeaderBadge");
-            if (p2Badge) p2Badge.textContent = isBagrut ? "פרק ב' • 50 נקודות (2 שאלות הקלטה • מינימום 30 שנ׳)" : "פרק ב' • 30 נקודות (הבעה בעל פה)";
+            if (p2Badge) {
+                if (isBagrut) {
+                    p2Badge.className = "kb-bagrut-kicker kb-bagrut-kicker-teal";
+                    p2Badge.textContent = "פרק ב׳ · סרטון אנימציה · 50 נקודות · 2 שאלות";
+                } else {
+                    p2Badge.className = "inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-teal-100 text-teal-900 mb-1";
+                    p2Badge.textContent = "פרק ב' • 30 נקודות (הבעה בעל פה)";
+                }
+            }
+            const p2MainCard = document.getElementById("part2MainCard");
+            if (p2MainCard) {
+                p2MainCard.className = isBagrut
+                    ? "kb-bagrut-surface space-y-5"
+                    : "bg-white rounded-3xl shadow-sm border-2 border-teal-100 p-6 space-y-4";
+            }
+            const p2TitleEl = document.getElementById("part2VideoTitle");
+            if (p2TitleEl) {
+                p2TitleEl.className = isBagrut ? "kb-bagrut-title" : "text-lg md:text-xl font-extrabold text-slate-900";
+            }
+            const p2SubLine = document.getElementById("part2SubtitleLine");
+            if (p2SubLine) {
+                p2SubLine.textContent = isBagrut
+                    ? "קראו את ההקדמה, צפו בסרטון והקליטו תשובה קולית לכל שאלה למטה (מינימום 30 שניות להקלטה)."
+                    : "צפו בסרטון המוטמע כאן בדף ולאחר מכן הקליטו את תשובותיכם הקוליות לכל שאלה";
+            }
+            const p2VocabBtn = document.getElementById("part2BagrutVocabBtn");
+            if (p2VocabBtn) p2VocabBtn.classList.toggle("hidden", !isBagrut);
+            const p2MicBar = document.getElementById("part2MicBar");
+            if (p2MicBar) {
+                p2MicBar.className = isBagrut
+                    ? "kb-bagrut-mic-quiet"
+                    : "bg-gradient-to-l from-rose-50 via-amber-50 to-teal-50 border border-rose-200/80 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3";
+            }
+            const p2QHead = document.getElementById("part2QuestionsHeader");
+            if (p2QHead) p2QHead.classList.toggle("hidden", !isBagrut);
 
             const listeningNoticeBanner = document.getElementById("listeningTwiceNoticeBanner");
             if (listeningNoticeBanner) {
@@ -3201,17 +3413,9 @@
             }
 
             if (isBagrut) {
+                // Keep vocab strip hidden on Bagrut to avoid crowding — vocab is available via button & Step 2
                 const strip1 = document.getElementById("bagrutPart1VocabStrip");
-                const chips1 = document.getElementById("bagrutPart1VocabChips");
-                const vb = ex.vocabBank || [];
-                if (strip1 && chips1) {
-                    strip1.classList.toggle("hidden", !vb.length);
-                    chips1.innerHTML = vb.map(item => `
-                        <div class="rounded-xl bg-white border border-amber-200 px-3 py-2 text-center shadow-2xs">
-                            <div class="text-sm font-extrabold text-slate-900 leading-snug">${escapeHtml(item.he)}</div>
-                            <div class="text-xs font-bold text-amber-900 leading-snug" dir="rtl" lang="ar">${escapeHtml(item.ar || "")}</div>
-                        </div>`).join("");
-                }
+                if (strip1) strip1.classList.add("hidden");
                 renderBagrutPart1TopicCards();
                 renderBagrutPart1Questions();
             } else {
@@ -3293,18 +3497,20 @@
                 }).join("");
             }
 
-            // Render Vocab Bank
+            // Render Vocab Bank (keep strip hidden on Bagrut 14386 to avoid crowding — button + Step 2 available)
             {
                 const strip = document.getElementById("part2VocabStrip");
                 const chips = document.getElementById("part2VocabChips");
                 const vb = ex.vocabBank || [];
                 if (strip && chips) {
-                    strip.classList.toggle("hidden", !vb.length);
-                    chips.innerHTML = vb.map(item => `
-                        <div class="rounded-xl bg-white border border-amber-200 px-3 py-2 text-center shadow-2xs">
-                            <div class="text-sm md:text-base font-extrabold text-slate-900 leading-snug">${escapeHtml(item.he)}</div>
-                            <div class="text-xs font-bold text-amber-900 leading-snug" dir="rtl" lang="ar">${escapeHtml(item.ar || "")}</div>
-                        </div>`).join("");
+                    strip.classList.toggle("hidden", isBagrut || !vb.length);
+                    if (!isBagrut) {
+                        chips.innerHTML = vb.map(item => `
+                            <div class="rounded-xl bg-white border border-amber-200 px-3 py-2 text-center shadow-2xs">
+                                <div class="text-sm md:text-base font-extrabold text-slate-900 leading-snug">${escapeHtml(item.he)}</div>
+                                <div class="text-xs font-bold text-amber-900 leading-snug" dir="rtl" lang="ar">${escapeHtml(item.ar || "")}</div>
+                            </div>`).join("");
+                    }
                 }
             }
             const vGrid = document.getElementById("vocabCardsGrid");
@@ -3315,8 +3521,25 @@
                 </div>
             `).join("");
 
-            // Render Part 2 Video & Speaking Prompts
+            // Render Part 2 Video Introduction, Player & Speaking Prompts
             document.getElementById("part2VideoTitle").textContent = ex.part2Title || "צפייה בסרטון והבעה בעל פה";
+            const introBox = document.getElementById("part2IntroContainer");
+            if (introBox) {
+                if (ex.part2Intro) {
+                    introBox.classList.remove("hidden");
+                    introBox.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="kb-bagrut-intro-label">הקדמה ותקציר לצפייה בסרטון</span>
+                            ${ex.part2IntroAr ? arabicToggleButtonHtml('part2IntroArBox') : ''}
+                        </div>
+                        <p class="kb-bagrut-intro-text">${escapeHtml(ex.part2Intro)}</p>
+                        ${ex.part2IntroAr ? arabicBoxHtml('part2IntroArBox', ex.part2IntroAr, 'p2ia') : ''}
+                    `;
+                } else {
+                    introBox.classList.add("hidden");
+                    introBox.innerHTML = "";
+                }
+            }
             const ytIframe = document.getElementById("part2YoutubeIframe");
             const fallbackCard = document.getElementById("part2FallbackCard");
             const fallbackTitle = document.getElementById("part2FallbackTitle");
@@ -3346,13 +3569,24 @@
 
             const recOffset = isBagrut ? 2 : 0;
             const p2Container = document.getElementById("part2QuestionsContainer");
-            p2Container.innerHTML = (ex.part2Prompts || []).map((promptText, idx) => {
-                const recIdx = recOffset + idx;
-                const badgeLbl = isBagrut
-                    ? `פרק ב׳ • שאלת דיבור ${idx + 1} מתוך ${(ex.part2Prompts || []).length} (25 נק׳)`
-                    : `משימת דיבור ${idx + 1}`;
-                return renderSpokenRecordingCardHtml(promptText, (ex.part2PromptsAr || [])[idx], recIdx, badgeLbl, "teal");
-            }).join("");
+            if (p2Container) {
+                p2Container.className = isBagrut ? "kb-bagrut-q-list" : "space-y-4";
+                const promptsList = ex.part2Prompts || [];
+                p2Container.innerHTML = promptsList.map((promptText, idx) => {
+                    const recIdx = recOffset + idx;
+                    const badgeLbl = isBagrut
+                        ? `פרק ב׳ · שאלה ${idx + 1} מתוך ${promptsList.length}`
+                        : `משימת דיבור ${idx + 1}`;
+                    return renderSpokenRecordingCardHtml(
+                        promptText,
+                        (ex.part2PromptsAr || [])[idx],
+                        recIdx,
+                        badgeLbl,
+                        "teal",
+                        isBagrut ? { isBagrut: true, qNumber: idx + 1, qTotal: promptsList.length, points: 25 } : null
+                    );
+                }).join("");
+            }
         }
 
         function goToExamStep(stepNum) {
