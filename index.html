@@ -1264,7 +1264,26 @@
                         </div>
                         <div class="text-[11px] font-bold text-slate-500 pb-2" id="liveFilterSummary"></div>
                     </div>
-                    <div id="liveBoardKpis" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+                    <div id="liveBoardKpis" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
+                    <!-- Automatic AI Recording Grading Strip -->
+                    <div id="liveAutoAiBar" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span id="liveAutoAiDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+                            <div class="min-w-0">
+                                <p class="text-xs font-extrabold text-slate-900">🤖 בדיקת הקלטות אוטומטית ב-AI (ללא צורך ללחוץ על כל תלמיד)</p>
+                                <p id="liveAutoAiStatusText" class="text-[11px] font-bold text-slate-600 truncate">המערכת בודקת אוטומטית הקלטות ממתינות ומעדכנת את הציון בענן.</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-[11px] font-extrabold text-slate-700 cursor-pointer select-none">
+                                <input type="checkbox" id="liveAutoAiToggle" checked onchange="toggleAutoAiGrading(this.checked)" class="accent-indigo-600 w-3.5 h-3.5">
+                                <span>בדיקה אוטומטית פעילה</span>
+                            </label>
+                            <button type="button" id="liveAutoAiRunNowBtn" onclick="runBatchAiPendingNow()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold transition">
+                                ▶ בדוק ממתינים עכשיו
+                            </button>
+                        </div>
+                    </div>
                     <div class="rounded-2xl border border-indigo-100 bg-indigo-50/60 p-3 space-y-2">
                         <p class="text-xs font-extrabold text-indigo-950">כלים לכיתה שנבחרה (לתלמידים שנמצאים עכשיו במבחן)</p>
                         <div class="flex flex-wrap items-center gap-2">
@@ -1282,8 +1301,10 @@
                                     <th class="py-2.5 px-3 font-extrabold">מצב</th>
                                     <th class="py-2.5 px-3 font-extrabold">התקדמות</th>
                                     <th class="py-2.5 px-3 font-extrabold">זמן נותר</th>
-                                    <th class="py-2.5 px-3 font-extrabold">יציאות מהחלון</th>
-                                    <th class="py-2.5 px-3 font-extrabold">ציון</th>
+                                    <th class="py-2.5 px-3 font-extrabold">יציאות</th>
+                                    <th class="py-2.5 px-3 font-extrabold text-indigo-700">פרק א׳</th>
+                                    <th class="py-2.5 px-3 font-extrabold text-teal-700">פרק ב׳ (הקלטות)</th>
+                                    <th class="py-2.5 px-3 font-extrabold">ציון סופי</th>
                                     <th class="py-2.5 px-3 font-extrabold">פעולות</th>
                                 </tr>
                             </thead>
@@ -1317,22 +1338,27 @@
                     </div>
                 </div>
 
-                <!-- Batch AI Re-Grading Bar (Grade ט' / Today / Filtered) -->
+                <!-- Batch & Automatic AI Grading Bar -->
                 <div id="batchAiGradingPanel" class="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-4 space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                            <h4 class="text-sm font-black text-slate-900">🤖 בדיקה חוזרת אוטומטית ב-AI לפי המחוונים</h4>
-                            <p class="text-xs text-slate-600 mt-0.5">בודק את כל ההקלטות לפי המחוון הרשמי (כולל כלל 30 שניות, משוב, CEFR ואימות ציונים) ומעדכן ישירות בענן.</p>
+                            <h4 class="text-sm font-black text-slate-900">🤖 בדיקת הקלטות אוטומטית ב-AI לפי המחוונים</h4>
+                            <p id="batchAutoAiSubtitle" class="text-xs text-slate-600 mt-0.5">המערכת בודקת אוטומטית הקלטות חדשות וממתינות ברקע (כולל כלל 30 שניות, משוב ו-CEFR) — ללא צורך ללחוץ על כל תלמיד.</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
+                            <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-indigo-200 text-xs font-extrabold text-slate-800 cursor-pointer select-none">
+                                <input type="checkbox" id="batchAutoAiToggle" checked onchange="toggleAutoAiGrading(this.checked)" class="accent-indigo-600 w-3.5 h-3.5">
+                                <span>בדיקה אוטומטית ברקע</span>
+                            </label>
                             <select id="batchAiScopeSelect" class="px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold text-slate-800">
+                                <option value="PENDING">כל ההגשות הממתינות לבדיקה (שטרם נבדקו)</option>
                                 <option value="TODAY_T">הגשות היום — כיתה ט׳</option>
                                 <option value="ALL_TODAY">כל ההגשות מהיום (כל הכיתות)</option>
                                 <option value="GRADE_T">כל ההגשות של כיתה ט׳</option>
                                 <option value="FILTERED">כל ההגשות המוצגות בסינון הנוכחי</option>
                             </select>
                             <button type="button" id="batchAiRunBtn" onclick="runBatchAiRegrade()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs transition">
-                                ▶ הרץ בדיקה חוזרת ב-AI
+                                ▶ הרץ בדיקה לכולם
                             </button>
                             <button type="button" id="batchAiStopBtn" onclick="stopBatchAiRegrade()" class="hidden px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold transition">
                                 ⏹ עצור
@@ -1351,6 +1377,9 @@
                     </div>
                 </div>
 
+                <!-- Quick Part 1 & Part 2 Summary Strip -->
+                <div id="submissionsPartSummary" class="flex flex-wrap items-center gap-3 text-xs font-bold text-slate-700 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5"></div>
+
                 <div class="overflow-x-auto">
                     <table class="w-full text-right text-xs md:text-sm border-collapse">
                         <thead>
@@ -1358,8 +1387,8 @@
                                 <th class="py-3 px-3 font-extrabold">שם התלמיד/ה</th>
                                 <th class="py-3 px-3 font-extrabold">כיתה ושכבה</th>
                                 <th class="py-3 px-3 font-extrabold">גרסת מבחן</th>
-                                <th class="py-3 px-3 font-extrabold">פרק א' (70)</th>
-                                <th class="py-3 px-3 font-extrabold">פרק ב' (30)</th>
+                                <th class="py-3 px-3 font-extrabold text-indigo-700">פרק א׳ (ציון + %)</th>
+                                <th class="py-3 px-3 font-extrabold text-teal-700">פרק ב׳ (הקלטות)</th>
                                 <th class="py-3 px-3 font-extrabold">ציון סופי</th>
                                 <th class="py-3 px-3 font-extrabold">יציאות</th>
                                 <th class="py-3 px-3 font-extrabold">פעולות</th>
@@ -1565,6 +1594,42 @@
                                 <span id="analyticsTopCount" class="text-xs font-bold text-emerald-700 kb-an-num"></span>
                             </div>
                             <div id="analyticsTopList" class="divide-y divide-slate-100"></div>
+                        </div>
+                    </div>
+
+                    <!-- Student-by-Student Grades Breakdown: Part 1, Part 2 & Final Score -->
+                    <div id="analyticsStudentsGradesPanel" class="kb-an-panel space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h4 class="text-sm font-extrabold text-slate-900">פירוט ציוני תלמידים — פרק א׳, פרק ב׳ וציון סופי</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">צפייה ישירה בציוני פרק ראשון (הבנת הנשמע / נושא אישי), פרק שני והציון הסופי לכל תלמיד</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 no-print">
+                                <input type="search" id="analyticsStudentSearchInput" oninput="renderGradeAnalyticsDashboard()" placeholder="חיפוש תלמיד/ה..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold bg-white">
+                                <select id="analyticsStudentSortSelect" onchange="renderGradeAnalyticsDashboard()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white">
+                                    <option value="part1_desc">מיון: פרק א׳ (גבוה ← נמוך)</option>
+                                    <option value="part1_asc">מיון: פרק א׳ (נמוך ← גבוה)</option>
+                                    <option value="total_desc">מיון: ציון סופי (גבוה ← נמוך)</option>
+                                    <option value="total_asc">מיון: ציון סופי (נמוך ← גבוה)</option>
+                                    <option value="name_asc">מיון: שם תלמיד (א-ת)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="kb-an-table">
+                                <thead>
+                                    <tr>
+                                        <th>תלמיד/ה</th>
+                                        <th>כיתה</th>
+                                        <th>מבחן</th>
+                                        <th class="text-indigo-700">פרק א׳</th>
+                                        <th class="text-teal-700">פרק ב׳</th>
+                                        <th>ציון סופי</th>
+                                        <th>סטטוס הקלטות</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="analyticsStudentsGradesBody"></tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
@@ -1986,6 +2051,8 @@
 
             <!-- Recordings Playback + rubric -->
             <div class="space-y-2">
+                <!-- Part 1 Answers & Score Breakdown -->
+                <div id="detailModalPart1Summary" class="hidden rounded-2xl border border-indigo-200 bg-indigo-50/50 p-3.5 space-y-2 mb-3"></div>
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <h4 id="rubricSectionHeading" class="text-xs font-extrabold text-slate-800">הקלטות התלמיד ובדיקה לפי המחוון:</h4>
                     <div class="flex flex-wrap items-center gap-2">
@@ -5484,8 +5551,12 @@
                     submittedAt: new Date().toLocaleString("he-IL")
                 });
                 saveSystemState();
-                if (typeof deliverSubmission === "function") deliverSubmission(systemState.submissions[0]);
-                else Cloud.saveSubmission(systemState.submissions[0]);
+                const createdSub = systemState.submissions[0];
+                if (typeof deliverSubmission === "function") deliverSubmission(createdSub);
+                else Cloud.saveSubmission(createdSub);
+                if (typeof autoGradeSubmissionAfterSubmit === "function") {
+                    setTimeout(() => { autoGradeSubmissionAfterSubmit(createdSub); }, 1200);
+                }
             }
 
             const p1Lbl = document.getElementById("submittedPart1Label");
@@ -5782,6 +5853,8 @@
                 renderDashboardExams(accessibleClassIds);
                 renderLiveBoard();
                 renderItemAnalysis();
+                if (typeof updateAutoAiStatusUi === "function") updateAutoAiStatusUi();
+                if (typeof maybeTriggerAutoAiQueue === "function") maybeTriggerAutoAiQueue();
             }
             if (isAdmin) { renderAdminOverview(); const ai = document.getElementById("adminAnnouncementInput"); if (ai && document.activeElement !== ai) ai.value = systemState.announcement || ""; }
             if (isTeacher || isAdmin) {
@@ -5895,27 +5968,65 @@
 
             if (!tbody) return;
 
+            const summaryEl = document.getElementById("submissionsPartSummary");
+            if (summaryEl) {
+                if (!filtered.length) {
+                    summaryEl.innerHTML = `<span class="text-slate-400">אין הגשות להצגה בסינון הנוכחי.</span>`;
+                } else {
+                    const avgP1 = Math.round(filtered.reduce((a, s) => a + Number(s.part1Score || 0), 0) / filtered.length);
+                    const avgP2 = Math.round(filtered.reduce((a, s) => a + Number(s.part2Score || 0), 0) / filtered.length);
+                    const avgTot = Math.round(filtered.reduce((a, s) => a + Number(s.totalScore || 0), 0) / filtered.length);
+                    const pendingCnt = filtered.filter(s => !s.rubricStatus || s.rubricStatus === "pending").length;
+                    summaryEl.innerHTML = `
+                        <span>סה״כ הגשות: <strong class="text-slate-900">${filtered.length}</strong></span>
+                        <span class="text-slate-300">|</span>
+                        <span class="text-indigo-700">ממוצע פרק א׳: <strong>${avgP1}</strong></span>
+                        <span class="text-slate-300">|</span>
+                        <span class="text-teal-700">ממוצע פרק ב׳: <strong>${avgP2}</strong></span>
+                        <span class="text-slate-300">|</span>
+                        <span class="text-slate-900">ממוצע סופי: <strong>${avgTot}</strong></span>
+                        <span class="text-slate-300">|</span>
+                        <span class="${pendingCnt > 0 ? 'text-amber-700' : 'text-emerald-700'}">${pendingCnt > 0 ? `ממתינים לבדיקת הקלטות: ${pendingCnt}` : '✔ כל ההקלטות נבדקו'}</span>`;
+                }
+            }
+
             if (!filtered.length) {
                 tbody.innerHTML = `<tr><td colspan="8" class="py-6 px-3 text-center text-xs text-slate-400">אין הגשות להצגה עבור הסינון שנבחר.</td></tr>`;
                 return;
             }
 
-            tbody.innerHTML = filtered.map(s => `
+            tbody.innerHTML = filtered.map(s => {
+                const isBagrut = typeof isBagrut14386Sub === "function" && isBagrut14386Sub(s);
+                const maxP1 = isBagrut ? 50 : 70;
+                const maxP2 = isBagrut ? 50 : 30;
+                const p1 = Number(s.part1Score || 0);
+                const p2 = Number(s.part2Score || 0);
+                const p1Pct = Math.round((p1 / maxP1) * 100);
+                const isAutoNow = (typeof autoAiCurrentSubId !== "undefined" && autoAiCurrentSubId === s.id);
+                const statusBadgeHtml = isAutoNow
+                    ? `<span class="inline-block mt-0.5 px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[10px] font-extrabold animate-pulse">🤖 בודק אוטומטית...</span>`
+                    : rubricStatusBadge(s);
+                return `
                 <tr class="hover:bg-slate-50/80 transition">
                     <td class="py-3 px-3 font-extrabold text-slate-900">${escapeHtml(s.studentName)}</td>
                     <td class="py-3 px-3 text-xs text-slate-700">כיתה ${escapeHtml(s.className)} (${escapeHtml(s.grade)})</td>
                     <td class="py-3 px-3 text-xs text-slate-600">${s.practice ? '<span class="px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-900 font-bold">🎯 תרגול</span> ' : ""}${escapeHtml(s.examLabel)}</td>
-                    <td class="py-3 px-3 font-bold text-indigo-700">${Number(s.part1Score || 0)}</td>
-                    <td class="py-3 px-3 font-bold text-teal-700">${Number(s.part2Score || 0)}</td>
-                    <td class="py-3 px-3 font-black text-slate-900">${Number(s.totalScore || 0)} / 100<br>${rubricStatusBadge(s)}</td>
+                    <td class="py-3 px-3">
+                        <span class="font-black text-indigo-700">${p1}</span><span class="text-[11px] text-slate-400">/${maxP1}</span>
+                        <span class="mr-1 text-[11px] font-bold ${p1Pct >= 55 ? 'text-indigo-600' : 'text-rose-600'}">(${p1Pct}%)</span>
+                    </td>
+                    <td class="py-3 px-3">
+                        <span class="font-black text-teal-700">${p2}</span><span class="text-[11px] text-slate-400">/${maxP2}</span>
+                    </td>
+                    <td class="py-3 px-3 font-black text-slate-900">${Number(s.totalScore || 0)} / 100<br>${statusBadgeHtml}</td>
                     <td class="py-3 px-3 text-xs ${Number(s.tabExits || 0) > 0 ? 'text-rose-600 font-bold' : 'text-slate-500'}">${Number(s.tabExits || 0)}</td>
                     <td class="py-3 px-3">
                         <button onclick="openSubmissionDetailModal('${s.id}')" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-bold text-xs transition">
                             צפייה / עריכת ציון
                         </button>
                     </td>
-                </tr>
-            `).join("");
+                </tr>`;
+            }).join("");
         }
 
         function renderDashboardClasses(accessibleClassIds = [], isAdmin = true) {
@@ -7836,9 +7947,15 @@
             const notStarted = rows.filter(r => !r.live && !r.sub).length;
             const scored = rows.filter(r => r.sub).map(r => Number(r.sub.totalScore || 0));
             const avg = scored.length ? Math.round(scored.reduce((a, b) => a + b, 0) / scored.length) : 0;
+            const p1Scores = rows.filter(r => r.sub).map(r => Number(r.sub.part1Score || 0));
+            const avgP1 = p1Scores.length ? Math.round(p1Scores.reduce((a, b) => a + b, 0) / p1Scores.length) : 0;
             const kpi = (label, val, color) => `<div class="rounded-2xl border border-slate-200 p-3 bg-slate-50"><p class="text-[11px] font-bold text-slate-500">${label}</p><p class="text-xl font-black ${color}">${val}</p></div>`;
             document.getElementById("liveBoardKpis").innerHTML =
-                kpi("במבחן עכשיו", inExam, "text-emerald-800") + kpi("הגישו", done, "text-indigo-700") + kpi("טרם התחילו", notStarted, "text-slate-700") + kpi("ממוצע ציונים", scored.length ? avg : "—", "text-purple-700");
+                kpi("במבחן עכשיו", inExam, "text-emerald-800")
+                + kpi("הגישו", done, "text-indigo-700")
+                + kpi("טרם התחילו", notStarted, "text-slate-700")
+                + kpi("ממוצע פרק א׳", p1Scores.length ? avgP1 : "—", "text-indigo-700")
+                + kpi("ממוצע סופי", scored.length ? avg : "—", "text-purple-700");
 
             // Status filter (ALL / LIVE / DONE / NOT_STARTED)
             const statusFilter = String((document.getElementById("liveStatusFilter") || {}).value || "ALL");
@@ -7881,13 +7998,13 @@
                     : (statusFilter !== "ALL"
                         ? "אין תלמידים בסטטוס שנבחר בסינון הנוכחי."
                         : "אין עדיין תלמידים להצגה. הוסיפו רשימת תלמידים לכיתה, או המתינו שתלמידים יתחילו את המבחן.");
-                body.innerHTML = `<tr><td colspan="7" class="py-6 px-3 text-center text-xs text-slate-500">${msg}</td></tr>`;
+                body.innerHTML = `<tr><td colspan="9" class="py-6 px-3 text-center text-xs text-slate-500">${msg}</td></tr>`;
                 return;
             }
             const safeId = str => String(str).replace(/[^A-Za-z0-9_֐-׿؀-ۿ]/g, "_");
             body.innerHTML = filtered.map(({ c, name, live, sub }) => {
                 const key = safeId(c.id + "_" + name);
-                let status, progress = "—", time = "—", exits = "—", score = "—", actions = "";
+                let status, progress = "—", time = "—", exits = "—", part1Cell = "—", part2Cell = "—", score = "—", actions = "";
                 if (live) {
                     const stale = (Date.now() - (live.lastSeenAt || 0)) > 25000;
                     status = stale
@@ -7903,10 +8020,22 @@
                         <button type="button" id="endBtn_${key}" onclick="teacherEndStudentExam('${escapeJs(c.id)}', '${escapeJs(name)}', 'endBtn_${key}')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-[11px] font-bold">⏹ סיום מבחן</button>
                         <button type="button" id="resetBtn_${key}" onclick="teacherResetStudentExam('${escapeJs(c.id)}', '${escapeJs(name)}', 'resetBtn_${key}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold">↺ איפוס</button>`;
                 } else if (sub) {
+                    const isBagrut = typeof isBagrut14386Sub === "function" && isBagrut14386Sub(sub);
+                    const maxP1 = isBagrut ? 50 : 70;
+                    const maxP2 = isBagrut ? 50 : 30;
+                    const p1 = Number(sub.part1Score || 0);
+                    const p2 = Number(sub.part2Score || 0);
+                    const p1Pct = Math.round((p1 / maxP1) * 100);
+                    const isAutoNow = (typeof autoAiCurrentSubId !== "undefined" && autoAiCurrentSubId === sub.id);
+                    const statusBadge = isAutoNow
+                        ? `<span class="inline-block mt-0.5 px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[10px] font-extrabold animate-pulse">🤖 בודק אוטומטית...</span>`
+                        : rubricStatusBadge(sub);
                     status = `<span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-bold">✔ הגיש/ה</span>`;
                     progress = `<span class="text-[11px] text-slate-500">${escapeHtml(sub.examLabel || "")}<br>${escapeHtml(sub.submittedAt || "")}</span>`;
                     exits = `<span class="${Number(sub.tabExits || 0) > 0 ? "text-rose-600 font-bold" : "text-slate-500"}">${Number(sub.tabExits || 0)}</span>`;
-                    score = `<span class="font-black text-slate-900">${Number(sub.totalScore || 0)}</span><span class="text-[11px] text-slate-500"> (${Number(sub.part1Score || 0)}+${Number(sub.part2Score || 0)})</span><br>${rubricStatusBadge(sub)}`;
+                    part1Cell = `<span class="font-black text-indigo-700">${p1}</span><span class="text-[11px] text-slate-400">/${maxP1}</span><br><span class="text-[10px] font-bold ${p1Pct >= 55 ? 'text-indigo-600' : 'text-rose-600'}">${p1Pct}%</span>`;
+                    part2Cell = `<span class="font-black text-teal-700">${p2}</span><span class="text-[11px] text-slate-400">/${maxP2}</span><br>${statusBadge}`;
+                    score = `<span class="font-black text-slate-900 text-sm">${Number(sub.totalScore || 0)}</span><span class="text-[11px] text-slate-400">/100</span>`;
                     actions = `
                         <button type="button" onclick="openSubmissionDetailModal('${escapeJs(sub.id)}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold">צפייה / ציון</button>
                         <button type="button" id="resetBtn_${key}" onclick="teacherResetStudentExam('${escapeJs(c.id)}', '${escapeJs(name)}', 'resetBtn_${key}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold">↺ איפוס</button>`;
@@ -7919,6 +8048,8 @@
                     <td class="py-2.5 px-3">${progress}</td>
                     <td class="py-2.5 px-3">${time}</td>
                     <td class="py-2.5 px-3">${exits}</td>
+                    <td class="py-2.5 px-3">${part1Cell}</td>
+                    <td class="py-2.5 px-3">${part2Cell}</td>
                     <td class="py-2.5 px-3">${score}</td>
                     <td class="py-2.5 px-3"><div class="flex flex-wrap gap-1.5">${actions}</div></td>
                 </tr>`;
@@ -8614,6 +8745,46 @@
                         </div>`;
                 }).join("") : `<p class="py-6 text-center text-xs text-slate-400">אין עדיין תוצאות להצגה.</p>`;
             }
+
+            // 7. Full Student Grades Breakdown Table (Part 1, Part 2 & Final)
+            const studentsBody = document.getElementById("analyticsStudentsGradesBody");
+            if (studentsBody) {
+                const q = String((document.getElementById("analyticsStudentSearchInput") || {}).value || "").trim().toLowerCase();
+                const sortBy = String((document.getElementById("analyticsStudentSortSelect") || {}).value || "part1_desc");
+                let list = subs.filter(s => !q || String(s.studentName || "").toLowerCase().includes(q) || String(s.className || "").toLowerCase().includes(q));
+                list = [...list].sort((a, b) => {
+                    if (sortBy === "part1_desc") return Number(b.part1Score || 0) - Number(a.part1Score || 0);
+                    if (sortBy === "part1_asc") return Number(a.part1Score || 0) - Number(b.part1Score || 0);
+                    if (sortBy === "total_desc") return Number(b.totalScore || 0) - Number(a.totalScore || 0);
+                    if (sortBy === "total_asc") return Number(a.totalScore || 0) - Number(b.totalScore || 0);
+                    return String(a.studentName || "").localeCompare(String(b.studentName || ""), "he");
+                });
+                studentsBody.innerHTML = list.length ? list.map(s => {
+                    const isBagrut = typeof isBagrut14386Sub === "function" && isBagrut14386Sub(s);
+                    const maxP1 = isBagrut ? 50 : 70;
+                    const maxP2 = isBagrut ? 50 : 30;
+                    const p1 = Number(s.part1Score || 0);
+                    const p2 = Number(s.part2Score || 0);
+                    const tot = Number(s.totalScore || 0);
+                    const p1Pct = Math.round((p1 / maxP1) * 100);
+                    const stMap = { graded: "✔ נבדק", recheck: "⚠ בדיקה חוזרת", pending: "⏳ ממתין לבדיקה" };
+                    const stLbl = stMap[s.rubricStatus || "pending"] || "⏳ ממתין לבדיקה";
+                    const stCls = s.rubricStatus === "graded" ? "text-emerald-700" : s.rubricStatus === "recheck" ? "text-amber-700" : "text-slate-500";
+                    const nameCell = isTeacher
+                        ? `<button type="button" onclick="openSubmissionDetailModal('${escapeJs(s.id)}')" class="font-extrabold text-indigo-700 hover:underline text-right">${escapeHtml(s.studentName || "תלמיד/ה")}</button>`
+                        : `<span class="font-extrabold text-slate-900">${escapeHtml(s.studentName || "תלמיד/ה")}</span>`;
+                    return `
+                        <tr>
+                            <td>${nameCell}</td>
+                            <td class="text-xs text-slate-600">כיתה ${escapeHtml(s.className || "")}</td>
+                            <td class="text-xs text-slate-600">${escapeHtml(s.examLabel || "")}</td>
+                            <td class="kb-an-num font-black text-indigo-700">${p1}/${maxP1} <span class="text-[11px] font-bold ${p1Pct >= 55 ? 'text-indigo-500' : 'text-rose-600'}">(${p1Pct}%)</span></td>
+                            <td class="kb-an-num font-bold text-teal-700">${p2}/${maxP2}</td>
+                            <td class="kb-an-num font-black ${tot >= 85 ? 'text-emerald-700' : tot < 55 ? 'text-rose-700' : 'text-slate-900'}">${tot}/100</td>
+                            <td class="text-xs font-bold ${stCls}">${stLbl}</td>
+                        </tr>`;
+                }).join("") : `<tr><td colspan="7" class="py-5 text-center text-xs text-slate-400">לא נמצאו תלמידים התואמים לחיפוש.</td></tr>`;
+            }
         }
 
         function exportAnalyticsCsv() {
@@ -8849,6 +9020,41 @@
             }
 
             recalcModalTotalScore();
+
+            // Render Part 1 detailed breakdown (score + per-question results)
+            const p1SummaryBox = document.getElementById("detailModalPart1Summary");
+            if (p1SummaryBox) {
+                const p1ScoreVal = Number(sub.part1Score || 0);
+                const p1PctVal = Math.round((p1ScoreVal / maxP1) * 100);
+                const itemRes = sub.itemResults || {};
+                const examObj = (systemState.exams || []).find(e => e.id === sub.examId);
+                const p1Questions = (examObj && Array.isArray(examObj.part1Questions)) ? examObj.part1Questions : [];
+                const resKeys = Object.keys(itemRes);
+                if (!isBagrut && (p1Questions.length || resKeys.length)) {
+                    const totalQ = p1Questions.length || resKeys.length;
+                    const correctQ = p1Questions.length
+                        ? p1Questions.filter(q => itemRes[q.id] === 1).length
+                        : resKeys.filter(k => itemRes[k] === 1).length;
+                    const chips = (p1Questions.length ? p1Questions.map((q, idx) => ({ num: idx + 1, ok: itemRes[q.id] === 1, title: q.question || q.prompt || `שאלה ${idx + 1}` }))
+                        : resKeys.map((k, idx) => ({ num: idx + 1, ok: itemRes[k] === 1, title: `שאלה ${idx + 1}` })))
+                        .map(c => `<span title="${escapeHtml(c.title)}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-bold border ${c.ok ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-rose-50 border-rose-200 text-rose-700'}">שאלה ${c.num} ${c.ok ? '✔' : '✕'}</span>`)
+                        .join("");
+                    p1SummaryBox.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-black text-indigo-950">📋 פירוט פרק א׳ (הבנת הנשמע): <span class="text-indigo-700">${p1ScoreVal} / ${maxP1} (${p1PctVal}%)</span></span>
+                            <span class="text-[11px] font-extrabold text-slate-700">${correctQ} תשובות נכונות מתוך ${totalQ} שאלות</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">${chips}</div>`;
+                    p1SummaryBox.classList.remove("hidden");
+                } else {
+                    p1SummaryBox.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-black text-indigo-950">📋 ציון פרק א׳: <span class="text-indigo-700">${p1ScoreVal} / ${maxP1} (${p1PctVal}%)</span></span>
+                            <span class="text-[11px] font-bold text-slate-600">${isBagrut ? 'בגרות 14386 — נושא אישי (נבדק לפי המחוון למטה)' : 'פרק א׳ הושלם'}</span>
+                        </div>`;
+                    p1SummaryBox.classList.remove("hidden");
+                }
+            }
 
             const recList = document.getElementById("detailModalRecordingsList");
             const prompts = sub.prompts || [];
@@ -9301,7 +9507,7 @@
                         rubricProbedDurations[`${sub.id}|${k}`] = { byIdx: {}, totalSec: dur };
                     }
                 }
-                const res = await fetch("/api/evaluate-recording", {
+                const res = await fetch(`${getAiApiBase()}/api/evaluate-recording`, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
@@ -9466,19 +9672,370 @@
             showToast("עוצר את הבדיקה החוזרת לאחר התלמיד הנוכחי...", "info");
         }
 
+        const AI_REMOTE_API_ORIGIN = "https://ais-pre-a4y5j5ua4plpe6sbuuvlob-1029495933845.europe-west2.run.app";
+        function getAiApiBase() {
+            try {
+                const host = String(window.location.hostname || "").toLowerCase();
+                if (!host || host === "localhost" || host === "127.0.0.1" || host.endsWith(".run.app")) return "";
+            } catch (e) {}
+            return AI_REMOTE_API_ORIGIN;
+        }
+
+        let autoAiGradingEnabled = true;
+        try {
+            const savedAutoAi = localStorage.getItem("kb_auto_ai_grading_v1");
+            if (savedAutoAi === "0") autoAiGradingEnabled = false;
+        } catch (e) {}
+        let autoAiQueueRunning = false;
+        let autoAiCurrentSubId = null;
+        let autoAiLastStatusMessage = "";
+        const autoAiAttemptedIds = new Set();
+
+        function toggleAutoAiGrading(enabled) {
+            autoAiGradingEnabled = !!enabled;
+            try { localStorage.setItem("kb_auto_ai_grading_v1", autoAiGradingEnabled ? "1" : "0"); } catch (e) {}
+            updateAutoAiStatusUi();
+            if (autoAiGradingEnabled) {
+                autoAiAttemptedIds.clear();
+                maybeTriggerAutoAiQueue();
+                showToast("בדיקת ההקלטות האוטומטית ב-AI הופעלה ✔", "success");
+            } else {
+                showToast("בדיקת ההקלטות האוטומטית הושהתה.", "info");
+            }
+        }
+
+        function getPendingAutoAiSubmissions() {
+            if (!isTeacherRole()) return [];
+            const accessible = getTeacherAccessibleClassIds();
+            return (systemState.submissions || []).filter(s => {
+                if (!accessible.includes(s.classId)) return false;
+                if (s.rubricStatus === "graded" || s.rubricStatus === "recheck") return false;
+                const hasPrompts = Array.isArray(s.prompts) && s.prompts.length > 0;
+                const hasRecs = s.recordings && Object.keys(s.recordings).length > 0;
+                return hasPrompts || hasRecs || Number(s.part2Score || 0) >= 0;
+            });
+        }
+
+        function updateAutoAiStatusUi(customMsg = "") {
+            if (customMsg) autoAiLastStatusMessage = customMsg;
+            const liveToggle = document.getElementById("liveAutoAiToggle");
+            const batchToggle = document.getElementById("batchAutoAiToggle");
+            if (liveToggle) liveToggle.checked = autoAiGradingEnabled;
+            if (batchToggle) batchToggle.checked = autoAiGradingEnabled;
+
+            const statusEl = document.getElementById("liveAutoAiStatusText");
+            const dotEl = document.getElementById("liveAutoAiDot");
+            const runNowBtn = document.getElementById("liveAutoAiRunNowBtn");
+            const pendingAll = getPendingAutoAiSubmissions();
+            if (runNowBtn) {
+                runNowBtn.disabled = batchAiRunning || autoAiQueueRunning;
+                runNowBtn.classList.toggle("opacity-60", batchAiRunning || autoAiQueueRunning);
+                runNowBtn.textContent = pendingAll.length > 0 ? `▶ בדוק ${pendingAll.length} ממתינים עכשיו` : "✔ הכל נבדק";
+            }
+            if (statusEl) {
+                if (autoAiQueueRunning && autoAiLastStatusMessage) {
+                    statusEl.textContent = autoAiLastStatusMessage;
+                } else if (!autoAiGradingEnabled) {
+                    statusEl.textContent = pendingAll.length
+                        ? `הבדיקה האוטומטית כבויה • יש ${pendingAll.length} הגשות שממתינות לבדיקת הקלטות.`
+                        : "הבדיקה האוטומטית כבויה • כל ההגשות כבר נבדקו.";
+                } else if (autoAiLastStatusMessage && pendingAll.length > 0) {
+                    statusEl.textContent = autoAiLastStatusMessage;
+                } else if (pendingAll.length > 0) {
+                    statusEl.textContent = `זמינות ${pendingAll.length} הגשות הממתינות לבדיקת הקלטות אוטומטית...`;
+                } else {
+                    statusEl.textContent = "כל ההקלטות נבדקו ועודכנו אוטומטית בענן ✔";
+                }
+            }
+            if (dotEl) {
+                dotEl.className = "w-2.5 h-2.5 rounded-full shrink-0 " + (
+                    autoAiQueueRunning ? "bg-indigo-600 animate-ping"
+                    : !autoAiGradingEnabled ? "bg-slate-400"
+                    : pendingAll.length > 0 ? "bg-amber-500 animate-pulse"
+                    : "bg-emerald-500"
+                );
+            }
+        }
+
+        async function evaluateSingleSubmissionCore(sub, checkCancelFn = null) {
+            const isCanceled = () => (typeof checkCancelFn === "function" ? !!checkCancelFn() : false);
+            if ((!sub.recordings || !Object.keys(sub.recordings).length) && typeof Cloud !== "undefined" && Cloud.enabled()) {
+                try {
+                    const audioMap = await Cloud.getSubmissionAudio(sub);
+                    if (audioMap && typeof audioMap === "object") sub.recordings = audioMap;
+                    sub._audioChecked = true;
+                } catch (e) {}
+            }
+
+            const isBagrut = isBagrut14386Sub(sub);
+            const recs = sub.recordings || {};
+            const prompts = sub.prompts || [];
+            const count = Math.max(prompts.length, ...Object.keys(recs).map(k => Number(k) + 1), 0);
+            const draft = JSON.parse(JSON.stringify(sub.rubric || {}));
+            const feedbacks = [];
+            const apiBase = getAiApiBase();
+
+            const applyEvalToDraft = (k, ev) => {
+                const entry = {
+                    scores: {},
+                    cefr: ev.cefr || "A2",
+                    strengths: ev.strengths || "",
+                    improve: ev.improve || "",
+                    languageErrors: ev.languageErrors || "",
+                    durationNote: ev.durationNote || "",
+                    feedback: ev.feedback || "",
+                    recheck: !ev.audible
+                };
+                if (ev.audible) {
+                    if (isBagrut) {
+                        entry.rubricMode = "14386";
+                        entry.scores = { content: ev.contentScore, fluency: ev.fluencyScore, grammar: ev.grammarScore, vocab: ev.vocabScore };
+                    } else {
+                        const to5 = (sc, mx) => Math.max(0, Math.min(5, Math.round((sc / mx) * 5)));
+                        entry.scores = {
+                            comprehension: to5(ev.contentScore, 40),
+                            vocabulary: to5(ev.vocabScore, 20),
+                            accuracy: to5(ev.grammarScore, 20),
+                            fluency: to5(ev.fluencyScore, 20),
+                            pronunciation: to5(ev.fluencyScore, 20)
+                        };
+                        entry.example = ev.languageErrors || "";
+                    }
+                }
+                draft[k] = entry;
+                if (entry.feedback) feedbacks.push(`שאלה ${k + 1}: ${entry.feedback}`);
+            };
+
+            const recordedPayloads = [];
+            let totalAudioChars = 0;
+            for (let k = 0; k < count; k++) {
+                if (isCanceled()) return null;
+                const items = normalizePromptRecordings(recs[k]);
+                if (!items.length) {
+                    draft[k] = Object.assign({}, draft[k] || {}, { scores: {}, recheck: false, feedback: "לא הוקלטה תשובה לשאלה זו (ציון 0).", durationNote: "ללא הקלטה" });
+                    continue;
+                }
+                let dur = getSubmissionPromptDurationSec(sub, k);
+                if (dur === null) {
+                    let sumD = 0;
+                    const durs = [];
+                    for (const it of items) {
+                        if (typeof it.durationSec === "number" && it.durationSec > 0) {
+                            sumD += it.durationSec;
+                            durs.push(it.durationSec);
+                        } else {
+                            const p = await probeAudioDataUrlDuration(it.dataUrl);
+                            if (p && p > 0) {
+                                it.durationSec = Math.round(p * 10) / 10;
+                                sumD += it.durationSec;
+                                durs.push(it.durationSec);
+                            }
+                        }
+                    }
+                    if (sumD > 0) {
+                        dur = Math.round(sumD);
+                        rubricProbedDurations[`${sub.id}|${k}`] = { byIdx: {}, totalSec: dur };
+                        if (!sub.recordingDurations || typeof sub.recordingDurations !== "object") sub.recordingDurations = {};
+                        sub.recordingDurations[k] = { count: items.length, totalSec: dur, durations: durs };
+                    }
+                }
+                const urls = items.map(it => it.dataUrl);
+                urls.forEach(u => { totalAudioChars += String(u || "").length; });
+                recordedPayloads.push({ promptIndex: k, audioDataUrls: urls, promptText: prompts[k] || "", durationSec: dur });
+            }
+
+            let batchedHandled = false;
+            if (!isCanceled() && recordedPayloads.length > 1 && totalAudioChars < 18 * 1024 * 1024) {
+                let bRes = null, bData = null;
+                for (let attempt = 0; attempt < 2; attempt++) {
+                    if (attempt > 0) await new Promise(r => setTimeout(r, 3000));
+                    bRes = await fetch(`${apiBase}/api/evaluate-submission`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            items: recordedPayloads,
+                            topicTitle: sub.chosenPersonalTopic || "",
+                            videoSummary: sub.videoMoral || "",
+                            grade: sub.grade || "",
+                            examFormat: isBagrut ? "bagrut_14386" : "standard"
+                        })
+                    });
+                    const ct = bRes.headers.get("content-type") || "";
+                    if (!ct.includes("application/json")) {
+                        throw new Error("בדיקת AI אוטומטית זמינה רק כאשר שרת האפליקציה פורסם ב-AI Studio (לחצי Publish).");
+                    }
+                    bData = await bRes.json();
+                    if (bRes.ok && bData.ok && bData.evaluations) break;
+                    if (bRes.status !== 503 && bRes.status !== 429) break;
+                }
+                if (bRes && bRes.ok && bData && bData.ok && bData.evaluations) {
+                    const evMap = bData.evaluations;
+                    const allPresent = recordedPayloads.every(p => evMap[p.promptIndex] || evMap[String(p.promptIndex)]);
+                    if (allPresent) {
+                        recordedPayloads.forEach(p => {
+                            const ev = evMap[p.promptIndex] || evMap[String(p.promptIndex)];
+                            applyEvalToDraft(p.promptIndex, ev);
+                        });
+                        batchedHandled = true;
+                        await new Promise(r => setTimeout(r, 350));
+                    }
+                } else if (bRes && (bRes.status === 429 || bRes.status === 403 || bRes.status === 503)) {
+                    throw new Error((bData && bData.error) || "שגיאה בבדיקת ההקלטות");
+                }
+            }
+
+            if (!isCanceled() && !batchedHandled) {
+                for (const p of recordedPayloads) {
+                    if (isCanceled()) return null;
+                    let res = null, data = null;
+                    for (let attempt = 0; attempt < 2; attempt++) {
+                        if (attempt > 0) await new Promise(r => setTimeout(r, 3000));
+                        res = await fetch(`${apiBase}/api/evaluate-recording`, {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                                audioDataUrls: p.audioDataUrls,
+                                promptText: p.promptText,
+                                topicTitle: sub.chosenPersonalTopic || "",
+                                videoSummary: sub.videoMoral || "",
+                                durationSec: p.durationSec,
+                                grade: sub.grade || "",
+                                examFormat: isBagrut ? "bagrut_14386" : "standard"
+                            })
+                        });
+                        const ct = res.headers.get("content-type") || "";
+                        if (!ct.includes("application/json")) {
+                            throw new Error("בדיקת AI אוטומטית זמינה רק כאשר שרת האפליקציה פורסם ב-AI Studio (לחצי Publish).");
+                        }
+                        data = await res.json();
+                        if (res.ok && data.ok && data.evaluation) break;
+                        if (res.status !== 503 && res.status !== 429) break;
+                    }
+                    if (!res || !res.ok || !data || !data.ok || !data.evaluation) {
+                        throw new Error((data && data.error) || "שגיאה בבדיקת ההקלטה");
+                    }
+                    applyEvalToDraft(p.promptIndex, data.evaluation);
+                    await new Promise(r => setTimeout(r, 350));
+                }
+            }
+
+            if (isCanceled()) return null;
+
+            const liveSub = (systemState.submissions || []).find(s => s.id === sub.id) || sub;
+            liveSub.recordings = sub.recordings;
+            if (sub.recordingDurations) liveSub.recordingDurations = sub.recordingDurations;
+            liveSub.rubric = draft;
+            const rsum = computeRubricSummary(liveSub, draft);
+            liveSub.rubricStatus = rsum.status;
+            liveSub.rubricScore100 = rsum.pending === 0 ? rsum.score100 : null;
+            if (isBagrut) {
+                if (rsum.p1Complete) liveSub.part1Score = rsum.part1Score50;
+                if (rsum.p2Complete) liveSub.part2Score = rsum.part2Score50;
+            } else if (rsum.pending === 0) {
+                liveSub.part2Score = Math.round(rsum.score100 * 0.3);
+            } else if (count > 0 && countRecordedPrompts(recs) === 0) {
+                liveSub.part2Score = 0;
+            }
+            liveSub.totalScore = Number(liveSub.part1Score || 0) + Number(liveSub.part2Score || 0);
+            const levels = Object.values(draft).map(e => e && e.cefr).filter(Boolean);
+            if (levels.length) liveSub.cefrEstimate = levels.sort((a, b) => levels.filter(x => x === b).length - levels.filter(x => x === a).length)[0];
+            if (feedbacks.length) liveSub.feedback = feedbacks.join(" | ");
+            saveSystemState();
+            if (typeof Cloud !== "undefined" && Cloud.enabled()) {
+                await Cloud.saveSubmission(liveSub, false);
+            }
+            return { liveSub, rsum };
+        }
+
+        async function autoGradeSubmissionAfterSubmit(sub) {
+            if (!sub || !sub.id) return;
+            const recs = sub.recordings || {};
+            if (!Object.keys(recs).length) return;
+            try {
+                await evaluateSingleSubmissionCore(sub);
+            } catch (e) {
+                // Silent fallback: teacher dashboard auto-queue will automatically retry if student closed or server was busy
+            }
+        }
+
+        function maybeTriggerAutoAiQueue() {
+            if (!autoAiGradingEnabled || !isTeacherRole() || batchAiRunning || autoAiQueueRunning) return;
+            const modalOpen = ["submissionDetailModal", "examManagerModal"].some(id => {
+                const el = document.getElementById(id);
+                return el && !el.classList.contains("hidden");
+            });
+            if (modalOpen) return;
+            const pending = getPendingAutoAiSubmissions().filter(s => !autoAiAttemptedIds.has(s.id));
+            if (!pending.length) {
+                updateAutoAiStatusUi();
+                return;
+            }
+            runAutoAiQueue();
+        }
+
+        async function runAutoAiQueue() {
+            if (autoAiQueueRunning || batchAiRunning || !autoAiGradingEnabled || !isTeacherRole()) return;
+            autoAiQueueRunning = true;
+            let gradedCount = 0;
+            try {
+                while (autoAiGradingEnabled && !batchAiRunning && isTeacherRole()) {
+                    const pending = getPendingAutoAiSubmissions().filter(s => !autoAiAttemptedIds.has(s.id));
+                    if (!pending.length) break;
+                    const nextSub = pending[0];
+                    autoAiAttemptedIds.add(nextSub.id);
+                    autoAiCurrentSubId = nextSub.id;
+                    updateAutoAiStatusUi(`בודק הקלטות אוטומטית: ${nextSub.studentName} (כיתה ${nextSub.className}) — נותרו ${pending.length}...`);
+                    renderLiveBoard();
+                    renderDashboardSubmissions();
+                    try {
+                        await evaluateSingleSubmissionCore(nextSub, () => !autoAiGradingEnabled || batchAiRunning);
+                        gradedCount++;
+                    } catch (err) {
+                        const msg = (err && err.message) ? err.message : "שגיאה זמנית בבדיקה האוטומטית";
+                        updateAutoAiStatusUi(`⚠ עצר זמנית (${nextSub.studentName}): ${msg}`);
+                        if (/429|מכסת|Publish|GEMINI_API_KEY/i.test(msg)) break;
+                    }
+                    autoAiCurrentSubId = null;
+                    renderLiveBoard();
+                    renderDashboardSubmissions();
+                    const anPanel = document.getElementById("dashPanelAnalytics");
+                    if (anPanel && !anPanel.classList.contains("hidden") && typeof renderGradeAnalyticsDashboard === "function") {
+                        renderGradeAnalyticsDashboard();
+                    }
+                    await new Promise(r => setTimeout(r, 900));
+                }
+            } finally {
+                autoAiCurrentSubId = null;
+                autoAiQueueRunning = false;
+                updateAutoAiStatusUi(gradedCount > 0 ? `נבדקו ועודכנו אוטומטית ${gradedCount} הגשות בענן ✔` : "");
+                renderLiveBoard();
+                renderDashboardSubmissions();
+                if (gradedCount > 0) showToast(`בדיקת ההקלטות האוטומטית הסתיימה: עודכנו ${gradedCount} תלמידים ✔`, "success");
+            }
+        }
+
+        function runBatchAiPendingNow() {
+            autoAiAttemptedIds.clear();
+            const sel = document.getElementById("batchAiScopeSelect");
+            if (sel) sel.value = "PENDING";
+            switchDashboardTab("submissions");
+            runBatchAiRegrade();
+        }
+
         async function runBatchAiRegrade() {
             if (!isTeacherRole()) {
                 showToast("הבדיקה החוזרת זמינה למורה/מנהלת בלבד.", "error");
                 return;
             }
             if (batchAiRunning) return;
-            const scope = (document.getElementById("batchAiScopeSelect") || {}).value || "TODAY_T";
+            const scope = (document.getElementById("batchAiScopeSelect") || {}).value || "PENDING";
             const accessible = getTeacherAccessibleClassIds();
             const classFilter = (document.getElementById("filterSubmissionClass") || {}).value || "ALL";
             const search = ((document.getElementById("filterSubmissionSearch") || {}).value || "").trim().toLowerCase();
 
             const allAccessible = (systemState.submissions || []).filter(s => accessible.includes(s.classId));
             const targets = allAccessible.filter(s => {
+                if (scope === "PENDING") return !s.rubricStatus || s.rubricStatus === "pending";
                 const isGradeT = isSubmissionGradeT(s);
                 if (scope === "TODAY_T") return isGradeT && isSubmissionFromToday(s);
                 if (scope === "ALL_TODAY") return isSubmissionFromToday(s);
@@ -9496,9 +10053,11 @@
 
             if (!targets.length) {
                 const totalGradeT = allAccessible.filter(isSubmissionGradeT).length;
-                const msg = scope === "TODAY_T" && totalGradeT > 0
-                    ? `לא נמצאו הגשות מהיום עבור כיתה ט׳ (יש ${totalGradeT} הגשות של כיתה ט׳ מתאריכים קודמים — שני בתפריט ל-"כל ההגשות של כיתה ט׳" ולחצי שוב).`
-                    : "לא נמצאו הגשות תואמות לבחירה זו. נסי לבחור 'כל ההגשות של כיתה ט׳' או 'כל ההגשות המוצגות בסינון הנוכחי'.";
+                const msg = scope === "PENDING"
+                    ? "כל ההגשות כבר נבדקו — אין כרגע הקלטות ממתינות לבדיקה! ✔"
+                    : scope === "TODAY_T" && totalGradeT > 0
+                        ? `לא נמצאו הגשות מהיום עבור כיתה ט׳ (יש ${totalGradeT} הגשות של כיתה ט׳ מתאריכים קודמים — שני בתפריט ל-"כל ההגשות של כיתה ט׳" ולחצי שוב).`
+                        : "לא נמצאו הגשות תואמות לבחירה זו. נסי לבחור 'כל ההגשות המוצגות בסינון הנוכחי'.";
                 if (wrap) wrap.classList.remove("hidden");
                 if (txtEl) txtEl.textContent = msg;
                 if (cntEl) cntEl.textContent = "0/0";
@@ -9531,196 +10090,14 @@
                 if (barEl) barEl.style.width = `${Math.round(((idx) / targets.length) * 100)}%`;
 
                 try {
-                    // Load recordings from Firebase if not already in memory
-                    if ((!sub.recordings || !Object.keys(sub.recordings).length) && typeof Cloud !== "undefined" && Cloud.enabled()) {
-                        try {
-                            const audioMap = await Cloud.getSubmissionAudio(sub);
-                            if (audioMap && typeof audioMap === "object") sub.recordings = audioMap;
-                            sub._audioChecked = true;
-                        } catch (e) {}
-                    }
-
-                    const isBagrut = isBagrut14386Sub(sub);
-                    const recs = sub.recordings || {};
-                    const prompts = sub.prompts || [];
-                    const count = Math.max(prompts.length, ...Object.keys(recs).map(k => Number(k) + 1), 0);
-                    const draft = JSON.parse(JSON.stringify(sub.rubric || {}));
-                    const feedbacks = [];
-
-                    const applyEvalToDraft = (k, ev) => {
-                        const entry = {
-                            scores: {},
-                            cefr: ev.cefr || "A2",
-                            strengths: ev.strengths || "",
-                            improve: ev.improve || "",
-                            languageErrors: ev.languageErrors || "",
-                            durationNote: ev.durationNote || "",
-                            feedback: ev.feedback || "",
-                            recheck: !ev.audible
-                        };
-                        if (ev.audible) {
-                            if (isBagrut) {
-                                entry.rubricMode = "14386";
-                                entry.scores = { content: ev.contentScore, fluency: ev.fluencyScore, grammar: ev.grammarScore, vocab: ev.vocabScore };
-                            } else {
-                                const to5 = (sc, mx) => Math.max(0, Math.min(5, Math.round((sc / mx) * 5)));
-                                entry.scores = {
-                                    comprehension: to5(ev.contentScore, 40),
-                                    vocabulary: to5(ev.vocabScore, 20),
-                                    accuracy: to5(ev.grammarScore, 20),
-                                    fluency: to5(ev.fluencyScore, 20),
-                                    pronunciation: to5(ev.fluencyScore, 20)
-                                };
-                                entry.example = ev.languageErrors || "";
-                            }
-                        }
-                        draft[k] = entry;
-                        if (entry.feedback) feedbacks.push(`שאלה ${k + 1}: ${entry.feedback}`);
-                    };
-
-                    const recordedPayloads = [];
-                    let totalAudioChars = 0;
-                    for (let k = 0; k < count; k++) {
-                        if (batchAiCancelRequested) break;
-                        const items = normalizePromptRecordings(recs[k]);
-                        if (!items.length) {
-                            draft[k] = Object.assign({}, draft[k] || {}, { scores: {}, recheck: false, feedback: "לא הוקלטה תשובה לשאלה זו (ציון 0).", durationNote: "ללא הקלטה" });
-                            continue;
-                        }
-                        // Ensure durations are known and persisted for rubricAnswerScore() (< 30s halving rule)
-                        let dur = getSubmissionPromptDurationSec(sub, k);
-                        if (dur === null) {
-                            let sumD = 0;
-                            const durs = [];
-                            for (const it of items) {
-                                if (typeof it.durationSec === "number" && it.durationSec > 0) {
-                                    sumD += it.durationSec;
-                                    durs.push(it.durationSec);
-                                } else {
-                                    const p = await probeAudioDataUrlDuration(it.dataUrl);
-                                    if (p && p > 0) {
-                                        it.durationSec = Math.round(p * 10) / 10;
-                                        sumD += it.durationSec;
-                                        durs.push(it.durationSec);
-                                    }
-                                }
-                            }
-                            if (sumD > 0) {
-                                dur = Math.round(sumD);
-                                rubricProbedDurations[`${sub.id}|${k}`] = { byIdx: {}, totalSec: dur };
-                                if (!sub.recordingDurations || typeof sub.recordingDurations !== "object") sub.recordingDurations = {};
-                                sub.recordingDurations[k] = { count: items.length, totalSec: dur, durations: durs };
-                            }
-                        }
-                        const urls = items.map(it => it.dataUrl);
-                        urls.forEach(u => { totalAudioChars += String(u || "").length; });
-                        recordedPayloads.push({ promptIndex: k, audioDataUrls: urls, promptText: prompts[k] || "", durationSec: dur });
-                    }
-
-                    // Try single combined request per student (cuts API calls 3x-4x) when payload fits comfortably under 18MB
-                    let batchedHandled = false;
-                    if (!batchAiCancelRequested && recordedPayloads.length > 1 && totalAudioChars < 18 * 1024 * 1024) {
-                        let bRes = null, bData = null;
-                        for (let attempt = 0; attempt < 2; attempt++) {
-                            if (attempt > 0) await new Promise(r => setTimeout(r, 3000));
-                            bRes = await fetch("/api/evaluate-submission", {
-                                method: "POST",
-                                headers: { "Content-Type": "application/json" },
-                                body: JSON.stringify({
-                                    items: recordedPayloads,
-                                    topicTitle: sub.chosenPersonalTopic || "",
-                                    videoSummary: sub.videoMoral || "",
-                                    grade: sub.grade || "",
-                                    examFormat: isBagrut ? "bagrut_14386" : "standard"
-                                })
-                            });
-                            const ct = bRes.headers.get("content-type") || "";
-                            if (!ct.includes("application/json")) {
-                                throw new Error("בדיקת AI אוטומטית זמינה רק דרך קישור השרת (AI Studio) ולא מ-GitHub Pages.");
-                            }
-                            bData = await bRes.json();
-                            if (bRes.ok && bData.ok && bData.evaluations) break;
-                            if (bRes.status !== 503 && bRes.status !== 429) break;
-                        }
-                        if (bRes && bRes.ok && bData && bData.ok && bData.evaluations) {
-                            const evMap = bData.evaluations;
-                            const allPresent = recordedPayloads.every(p => evMap[p.promptIndex] || evMap[String(p.promptIndex)]);
-                            if (allPresent) {
-                                recordedPayloads.forEach(p => {
-                                    const ev = evMap[p.promptIndex] || evMap[String(p.promptIndex)];
-                                    applyEvalToDraft(p.promptIndex, ev);
-                                });
-                                batchedHandled = true;
-                                await new Promise(r => setTimeout(r, 400));
-                            }
-                        } else if (bRes && (bRes.status === 429 || bRes.status === 403 || bRes.status === 503)) {
-                            throw new Error((bData && bData.error) || "שגיאה בבדיקת ההקלטות");
-                        }
-                    }
-
-                    // Fallback to per-question evaluation (or when there is only 1 recorded prompt)
-                    if (!batchAiCancelRequested && !batchedHandled) {
-                        for (const p of recordedPayloads) {
-                            if (batchAiCancelRequested) break;
-                            let res = null, data = null;
-                            for (let attempt = 0; attempt < 2; attempt++) {
-                                if (attempt > 0) await new Promise(r => setTimeout(r, 3000));
-                                res = await fetch("/api/evaluate-recording", {
-                                    method: "POST",
-                                    headers: { "Content-Type": "application/json" },
-                                    body: JSON.stringify({
-                                        audioDataUrls: p.audioDataUrls,
-                                        promptText: p.promptText,
-                                        topicTitle: sub.chosenPersonalTopic || "",
-                                        videoSummary: sub.videoMoral || "",
-                                        durationSec: p.durationSec,
-                                        grade: sub.grade || "",
-                                        examFormat: isBagrut ? "bagrut_14386" : "standard"
-                                    })
-                                });
-                                const ct = res.headers.get("content-type") || "";
-                                if (!ct.includes("application/json")) {
-                                    throw new Error("בדיקת AI אוטומטית זמינה רק דרך קישור השרת (AI Studio) ולא מ-GitHub Pages.");
-                                }
-                                data = await res.json();
-                                if (res.ok && data.ok && data.evaluation) break;
-                                if (res.status !== 503 && res.status !== 429) break;
-                            }
-                            if (!res || !res.ok || !data || !data.ok || !data.evaluation) {
-                                throw new Error((data && data.error) || "שגיאה בבדיקת ההקלטה");
-                            }
-                            applyEvalToDraft(p.promptIndex, data.evaluation);
-                            await new Promise(r => setTimeout(r, 400));
-                        }
-                    }
-
-                    if (!batchAiCancelRequested) {
-                        const liveSub = (systemState.submissions || []).find(s => s.id === targetId) || sub;
-                        liveSub.recordings = sub.recordings;
-                        if (sub.recordingDurations) liveSub.recordingDurations = sub.recordingDurations;
-                        liveSub.rubric = draft;
-                        const rsum = computeRubricSummary(liveSub, draft);
-                        liveSub.rubricStatus = rsum.status;
-                        liveSub.rubricScore100 = rsum.pending === 0 ? rsum.score100 : null;
-                        if (isBagrut) {
-                            if (rsum.p1Complete) liveSub.part1Score = rsum.part1Score50;
-                            if (rsum.p2Complete) liveSub.part2Score = rsum.part2Score50;
-                        } else if (rsum.pending === 0) {
-                            liveSub.part2Score = Math.round(rsum.score100 * 0.3);
-                        } else if (count > 0 && countRecordedPrompts(recs) === 0) {
-                            liveSub.part2Score = 0;
-                        }
-                        liveSub.totalScore = Number(liveSub.part1Score || 0) + Number(liveSub.part2Score || 0);
-                        const levels = Object.values(draft).map(e => e && e.cefr).filter(Boolean);
-                        if (levels.length) liveSub.cefrEstimate = levels.sort((a, b) => levels.filter(x => x === b).length - levels.filter(x => x === a).length)[0];
-                        if (feedbacks.length) liveSub.feedback = feedbacks.join(" | ");
-                        saveSystemState();
-                        await Cloud.saveSubmission(liveSub, false);
+                    const out = await evaluateSingleSubmissionCore(sub, () => batchAiCancelRequested);
+                    if (out && out.liveSub) {
+                        const { liveSub, rsum } = out;
                         renderDashboardSubmissions();
                         updatedCount++;
                         const recheckNote = rsum.recheck > 0 ? ` <span class="text-amber-700">(⚠ ${rsum.recheck} לא ברורה = 0)</span>` : "";
                         if (logEl) {
-                            logEl.insertAdjacentHTML("afterbegin", `<div class="rounded-xl bg-white border border-emerald-200 px-3 py-1.5 flex items-center justify-between gap-2"><span class="font-bold text-slate-900">✔ ${escapeHtml(liveSub.studentName)} (${escapeHtml(liveSub.className)})${recheckNote}</span><span class="font-extrabold text-emerald-700">פרק ב׳: ${oldP2}→${liveSub.part2Score} | סופי: ${oldTotal} → ${liveSub.totalScore} / 100</span></div>`);
+                            logEl.insertAdjacentHTML("afterbegin", `<div class="rounded-xl bg-white border border-emerald-200 px-3 py-1.5 flex items-center justify-between gap-2"><span class="font-bold text-slate-900">✔ ${escapeHtml(liveSub.studentName)} (${escapeHtml(liveSub.className)})${recheckNote}</span><span class="font-extrabold text-emerald-700">פרק א׳: ${liveSub.part1Score} | פרק ב׳: ${oldP2}→${liveSub.part2Score} | סופי: ${oldTotal} → ${liveSub.totalScore} / 100</span></div>`);
                         }
                     }
                 } catch (err) {
@@ -9729,7 +10106,7 @@
                     if (logEl) {
                         logEl.insertAdjacentHTML("afterbegin", `<div class="rounded-xl bg-rose-50 border border-rose-200 px-3 py-1.5 text-rose-800 font-bold">✕ ${escapeHtml(sub.studentName)}: ${escapeHtml(msg)}</div>`);
                     }
-                    if (msg.includes("GitHub Pages") || msg.includes("GEMINI_API_KEY")) break;
+                    if (msg.includes("Publish") || msg.includes("GitHub Pages") || msg.includes("GEMINI_API_KEY") || msg.includes("מכסת")) break;
                 }
             }
 
@@ -9740,6 +10117,7 @@
             if (runBtn) { runBtn.disabled = false; runBtn.classList.remove("opacity-60"); }
             if (stopBtn) stopBtn.classList.add("hidden");
             batchAiRunning = false;
+            updateAutoAiStatusUi();
             renderDashboard();
             if (updatedCount > 0) showToast(`עודכנו ונשמרו בענן ${updatedCount} הגשות לפי המחוונים! ✔`, "success");
             else if (errorCount > 0) showToast("הבדיקה הסתיימה עם שגיאות — ראי את הפירוט ביומן הבדיקה.", "error");
@@ -10798,7 +11176,7 @@
         },
 
         async staffRefresh() {
-            if (this.refreshing || !currentUserSession || (typeof batchAiRunning !== "undefined" && batchAiRunning)) return;
+            if (this.refreshing || !currentUserSession || (typeof batchAiRunning !== "undefined" && batchAiRunning) || (typeof autoAiQueueRunning !== "undefined" && autoAiQueueRunning)) return;
             this.refreshing = true;
             try {
                 const before = (systemState.submissions || []).map(s => s.id + ":" + s.totalScore + ":" + (s.rubricStatus || "")).join("|") + JSON.stringify(systemState.classes) + JSON.stringify(systemState.teachers) + JSON.stringify(systemState.exams.map(e => [e.id, e.label, e.visibility, e.startTime, e.endTime]));
