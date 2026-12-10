@@ -435,7 +435,7 @@
             .kb-an-no-print{display:none!important}
         }
     </style>
-<script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body class="min-h-screen flex flex-col">
 
     <!-- Global Toast Notification -->
@@ -684,9 +684,17 @@
                         <div id="tabExitCounterBadge" class="px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">
                             יציאות: <span id="tabExitCountNum">0</span>
                         </div>
-                        <div id="examTimerBadge" class="px-3.5 py-1.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-200 text-sm font-black flex items-center gap-1.5">
-                            <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                            <span id="examTimerText">30:00</span>
+                        <div id="examTimerBadge" class="px-4 py-2 rounded-2xl bg-slate-900 text-white border-2 border-indigo-400/80 shadow-md flex items-center gap-3 min-w-[168px] transition-colors" role="timer" aria-live="polite">
+                            <div class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5 text-cyan-300" id="examTimerIcon" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div class="flex-1 leading-tight">
+                                <div id="examTimerLabel" class="text-[10px] font-extrabold text-cyan-200 tracking-wide">זמן שנותר למבחן</div>
+                                <div id="examTimerText" class="text-xl md:text-2xl font-black tracking-wider tabular-nums" dir="ltr">30:00</div>
+                                <div class="w-full h-1.5 rounded-full bg-white/20 overflow-hidden mt-1">
+                                    <div id="examTimerTopBarFill" class="h-full bg-emerald-400 transition-all duration-700" style="width: 100%"></div>
+                                </div>
+                            </div>
                         </div>
                         <div class="flex items-center rounded-xl border border-slate-200 bg-slate-50 overflow-hidden" title="הגדלה והקטנה של הכתב">
                             <button type="button" onclick="changeExamZoom(1)" class="px-2.5 py-1.5 text-sm font-black text-slate-700 hover:bg-slate-200" aria-label="הגדלה" dir="ltr">A+</button>
@@ -707,7 +715,23 @@
                 <!-- 2-COLUMN CALM WORKSPACE: SIDE QUESTION MAP (RIGHT) + FOCUSED QUESTION STAGE (LEFT) -->
                 <div class="kb-exam-workspace">
                     <!-- SIDE QUESTION MAP PANEL -->
-                    <aside id="examQuestionMapPanel" class="kb-exam-sidebar" aria-label="מפת שאלות המבחן">
+                    <aside id="examQuestionMapPanel" class="kb-exam-sidebar space-y-3" aria-label="מפת שאלות המבחן">
+                        <!-- PROMINENT STUDENT EXAM CLOCK BOARD -->
+                        <div id="examClockBoardCard" class="rounded-2xl bg-slate-900 text-white border-2 border-indigo-400/70 p-4 shadow-md space-y-2 transition-colors">
+                            <div class="flex items-center justify-between gap-2">
+                                <span id="examClockBoardTitle" class="text-xs font-extrabold text-cyan-200 flex items-center gap-1.5">
+                                    <span id="examClockBoardDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                    לוח שעה · זמן שנותר למבחן
+                                </span>
+                                <span id="examClockBoardPct" class="text-[11px] font-bold text-slate-300 tabular-nums">100%</span>
+                            </div>
+                            <div id="examClockBoardDigits" class="text-3xl md:text-4xl font-black tracking-widest text-center tabular-nums py-1" dir="ltr">30:00</div>
+                            <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden">
+                                <div id="examClockBoardBarFill" class="h-full bg-gradient-to-l from-cyan-400 to-emerald-400 transition-all duration-700" style="width: 100%"></div>
+                            </div>
+                            <p id="examClockBoardHint" class="text-[11px] font-semibold text-slate-300 text-center">עקבו אחר השעון בזמן פתרון המבחן</p>
+                        </div>
+
                         <div class="kb-qmap-card">
                             <button type="button" onclick="toggleMobileQuestionMap()" class="kb-qmap-mobile-toggle">
                                 <div>
@@ -832,6 +856,18 @@
                                 </div>
 
                                 <div id="bagrutPart1QuestionsContainer" class="kb-bagrut-shell"></div>
+                            </div>
+
+                            <!-- DIRECT IMMEDIATE TRANSITION TO PART B UPON FINISHING PART A -->
+                            <div id="partACompleteBanner" class="hidden rounded-2xl border-2 border-emerald-300 bg-gradient-to-l from-emerald-50 to-teal-50 p-4 md:p-5 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+                                <div class="space-y-0.5">
+                                    <p id="partACompleteTitle" class="text-sm md:text-base font-black text-emerald-950">✔ סיימתם את פרק א׳!</p>
+                                    <p id="partACompleteSub" class="text-xs md:text-sm font-semibold text-emerald-800">ניתן לעבור עכשיו מיד לפרק ב׳ (צפייה בסרטון והקלטת תשובות).</p>
+                                </div>
+                                <button type="button" onclick="goToPartBImmediately()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-black shadow-sm transition inline-flex items-center gap-2 shrink-0">
+                                    <span>מעבר מיידי לפרק ב׳</span>
+                                    <span aria-hidden="true">←</span>
+                                </button>
                             </div>
                         </div>
 
@@ -1237,6 +1273,7 @@
                             <p class="text-xs text-slate-500 mt-1">מתעדכן אוטומטית כל כמה שניות. אפשר לסיים מבחן לתלמיד או לאפס לו את המבחן כדי שייבחן מחדש.</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
+                            <span id="liveExamClockBadge" class="px-3 py-1 rounded-xl border border-indigo-200 bg-indigo-50/80 text-indigo-900 text-[11px] md:text-xs font-extrabold whitespace-nowrap"></span>
                             <span id="cloudStatusBadge" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold"></span>
                         </div>
                     </div>
@@ -1387,6 +1424,7 @@
                                 <th class="py-3 px-3 font-extrabold">שם התלמיד/ה</th>
                                 <th class="py-3 px-3 font-extrabold">כיתה ושכבה</th>
                                 <th class="py-3 px-3 font-extrabold">גרסת מבחן</th>
+                                <th class="py-3 px-3 font-extrabold">יום, תאריך ושעה</th>
                                 <th class="py-3 px-3 font-extrabold text-indigo-700">פרק א׳ (ציון + %)</th>
                                 <th class="py-3 px-3 font-extrabold text-teal-700">פרק ב׳ (הקלטות)</th>
                                 <th class="py-3 px-3 font-extrabold">ציון סופי</th>
@@ -1611,6 +1649,7 @@
                                     <option value="part1_asc">מיון: פרק א׳ (נמוך ← גבוה)</option>
                                     <option value="total_desc">מיון: ציון סופי (גבוה ← נמוך)</option>
                                     <option value="total_asc">מיון: ציון סופי (נמוך ← גבוה)</option>
+                                    <option value="date_desc">מיון: תאריך ושעה (החדש ביותר)</option>
                                     <option value="name_asc">מיון: שם תלמיד (א-ת)</option>
                                 </select>
                             </div>
@@ -1622,6 +1661,7 @@
                                         <th>תלמיד/ה</th>
                                         <th>כיתה</th>
                                         <th>מבחן</th>
+                                        <th>יום, תאריך ושעה</th>
                                         <th class="text-indigo-700">פרק א׳</th>
                                         <th class="text-teal-700">פרק ב׳</th>
                                         <th>ציון סופי</th>
@@ -4045,6 +4085,47 @@
                     ${partBHtml}
                 </div>
             `;
+            if (typeof updatePartACompleteBanner === "function") updatePartACompleteBanner();
+        }
+
+        function goToPartBImmediately() {
+            if (!activeExamSession || !activeExamSession.examObj) return;
+            const items = buildExamNavItems(activeExamSession.examObj);
+            const partBFirst = items.find(it => it.part === "B") || items.find(it => it.id === "p2_video");
+            if (partBFirst) showExamNavItem(partBFirst.id);
+        }
+
+        function updatePartACompleteBanner() {
+            const banner = document.getElementById("partACompleteBanner");
+            if (!banner || !activeExamSession || !activeExamSession.examObj) return;
+            const items = buildExamNavItems(activeExamSession.examObj);
+            const partAQuestions = items.filter(it => it.part === "A" && it.isQuestion);
+            const activeId = activeExamSession.activeNavId || (items[0] && items[0].id);
+            const cur = items.find(it => it.id === activeId);
+            const inPartA = Boolean(cur && cur.part === "A");
+            if (!inPartA || !partAQuestions.length) {
+                banner.classList.add("hidden");
+                return;
+            }
+            const answeredA = partAQuestions.filter(it => {
+                const st = getExamNavItemStatus(it);
+                return st === "done" || st === "short";
+            }).length;
+            const allADone = answeredA >= partAQuestions.length;
+            const isLastPartA = cur && partAQuestions[partAQuestions.length - 1] && cur.id === partAQuestions[partAQuestions.length - 1].id;
+            const show = allADone || isLastPartA;
+            banner.classList.toggle("hidden", !show);
+            if (show) {
+                const titleEl = document.getElementById("partACompleteTitle");
+                const subEl = document.getElementById("partACompleteSub");
+                if (allADone) {
+                    if (titleEl) titleEl.textContent = `✔ כל הכבוד! סיימתם את כל ${partAQuestions.length} השאלות בפרק א׳`;
+                    if (subEl) subEl.textContent = "לחצו על הכפתור כדי לעבור מיד לפרק ב׳ (צפייה בסרטון והבעה בעל פה).";
+                } else {
+                    if (titleEl) titleEl.textContent = `סיום פרק א׳ (הושלמו ${answeredA} מתוך ${partAQuestions.length} שאלות)`;
+                    if (subEl) subEl.textContent = "לאחר שתסיימו את השאלה הזו, תוכלו לעבור מיד לפרק ב׳ בלחיצה אחת.";
+                }
+            }
         }
 
         function updateStageFooterNav() {
@@ -4062,12 +4143,13 @@
             const flagTxt = document.getElementById("stageFlagBtnText");
 
             if (prevBtn) prevBtn.disabled = isFirst;
-            if (nextBtn) nextBtn.classList.toggle("is-submit", isLast);
+            const isNextPartB = Boolean(items[idx + 1] && items[idx + 1].id === "p2_video");
+            if (nextBtn) nextBtn.classList.toggle("is-submit", isLast || isNextPartB);
             if (nextTxt) {
                 if (isLast) nextTxt.textContent = "✔ סיום והגשת המבחן";
                 else if (cur && cur.id === "p1_topic") nextTxt.textContent = "המשך לשאלה 1";
                 else if (cur && cur.id === "p2_video") nextTxt.textContent = "המשך לשאלה 1 על הסרטון";
-                else if (items[idx + 1] && items[idx + 1].id === "p2_video") nextTxt.textContent = "מעבר לפרק ב׳ (סרטון)";
+                else if (isNextPartB) nextTxt.textContent = "✔ סיום פרק א׳ — מעבר מיידי לפרק ב׳";
                 else nextTxt.textContent = "השאלה הבאה";
             }
             if (counter && cur) {
@@ -4079,6 +4161,7 @@
                 flagBtn.classList.toggle("is-flagged", isFl);
                 if (flagTxt) flagTxt.textContent = isFl ? "⚑ מסומן לחזרה" : "⚑ סמן לחזרה";
             }
+            updatePartACompleteBanner();
             updateExamBottomNav(cur ? cur.step : 1);
         }
 
@@ -4226,6 +4309,7 @@
                 classObj,
                 examObj: JSON.parse(JSON.stringify(examObj)),
                 startTimeMs: Date.now(),
+                totalDurationSec: durationSec,
                 secondsLeft: durationSec,
                 timerInterval: null,
                 playsUsed: 0,
@@ -4489,15 +4573,21 @@
                 const audioBadge = document.getElementById("examAudioSourceBadge");
                 const embeddedSrc = (ex.audioDataUrl && ex.audioDataUrl.startsWith("data:audio")) ? ex.audioDataUrl : resolveAudioUrl(ex.audioUrl);
                 const hasEmbeddedAudio = Boolean(embeddedSrc) || Boolean(ex.audioInCloud);
+                const isYod = isGradeYodExam(ex, activeExamSession.classObj);
+                const slowNote = isYod ? " • מהירות השמעה מותאמת לכיתה י׳ (אטית וברורה ×0.85)" : "";
                 if (audioEl) {
                     audioEl.removeAttribute("controls");
                     audioEl.classList.add("hidden");
+                    const rate = getExamListeningPlaybackRate(ex, activeExamSession.classObj);
+                    audioEl.defaultPlaybackRate = rate;
+                    audioEl.playbackRate = rate;
+                    try { audioEl.preservesPitch = true; audioEl.mozPreservesPitch = true; audioEl.webkitPreservesPitch = true; } catch (e) {}
                     if (embeddedSrc) audioEl.src = embeddedSrc; else audioEl.removeAttribute("src");
                 }
                 if (audioBadge) {
-                    audioBadge.textContent = hasEmbeddedAudio
-                        ? `קובץ הקלטה מוטמע פעיל: ${ex.audioFileName || "הקלטה אישית"} ✔`
-                        : "מוכן להקראה קולית ברורה בעברית (לחצו על 'השמע קטע שמע') ✔";
+                    audioBadge.textContent = (hasEmbeddedAudio
+                        ? `קובץ הקלטה מוטמע פעיל: ${ex.audioFileName || "הקלטה אישית"}`
+                        : "מוכן להקראה קולית ברורה בעברית (לחצו על 'השמע קטע שמע')") + slowNote + " ✔";
                 }
 
                 // Render Calm Single-Question Part 1 Cards
@@ -4525,16 +4615,21 @@
                     } else if (q.type === "order") {
                         const shuffled = [...(q.words || [])].sort(() => Math.random() - 0.5);
                         bodyHtml = `<div class="space-y-3 pt-1">
-                            <div id="orderBuilt_${q.id}" class="min-h-[52px] p-3 rounded-xl bg-indigo-50/60 border border-indigo-200 flex flex-wrap gap-2 items-center">
+                            <div id="orderBuilt_${q.id}" class="min-h-[54px] p-3 rounded-xl bg-indigo-50/60 border border-indigo-200 flex flex-wrap gap-2 items-center">
                                 <span class="text-sm text-slate-400">לחצו על המילים למטה לפי הסדר הנכון...</span>
                             </div>
-                            <div class="flex flex-wrap gap-2">
-                                ${shuffled.map(w => `
-                                    <button type="button" onclick="appendOrderWord('${q.id}', '${escapeJs(w)}')" class="px-4 py-2 rounded-xl bg-white border border-slate-300 hover:border-indigo-500 text-sm font-bold text-slate-800 shadow-2xs transition">
-                                        ${escapeHtml(w)}
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <span id="orderRemain_${q.id}" class="font-bold text-slate-600">נבחרו 0 מתוך ${shuffled.length} מילים · נשארו ${shuffled.length} מילים</span>
+                                <span class="text-[11px] font-semibold text-slate-500">מילה שנבחרה מסומנת בירוק (לחיצה חוזרת מחזירה אותה)</span>
+                            </div>
+                            <div id="orderBank_${q.id}" class="flex flex-wrap gap-2">
+                                ${shuffled.map((w, wIdx) => `
+                                    <button type="button" data-order-bank-q="${escapeHtml(q.id)}" data-order-bank-idx="${wIdx}" data-order-word="${escapeHtml(w)}" onclick="toggleOrderBankWord('${q.id}', ${wIdx}, '${escapeJs(w)}')" class="px-4 py-2 rounded-xl bg-white border-2 border-slate-300 hover:border-indigo-500 text-sm font-bold text-slate-800 shadow-2xs transition flex items-center gap-1.5">
+                                        <span class="order-check-icon hidden text-emerald-700 font-black">✓</span>
+                                        <span>${escapeHtml(w)}</span>
                                     </button>
                                 `).join("")}
-                                <button type="button" onclick="clearOrderWords('${q.id}')" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-extrabold">
+                                <button type="button" onclick="clearOrderWords('${q.id}')" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 text-xs font-extrabold transition">
                                     ↺ נקה משפט
                                 </button>
                             </div>
@@ -4691,6 +4786,36 @@
             return "";
         }
 
+        function isGradeYodExam(ex, classObj = null) {
+            if (!ex && !classObj) return false;
+            if (ex && typeof isBagrut14386Exam === "function" && isBagrut14386Exam(ex)) return false;
+            const normGrade = v => String(v || "").replace(/["'״׳\s]/g, "");
+            if (ex && normGrade(ex.grade) === "י") return true;
+            if (classObj && normGrade(classObj.grade) === "י") return true;
+            const id = String((ex && ex.id) || "").toUpperCase();
+            if (/^Y_[A-Z0-9]+$/.test(id) || /^(?:Y10_|G10_|GRADE10_)/.test(id)) return true;
+            const lbl = String((ex && ex.label) || "");
+            if (/שכבה\s*י['׳]?(?!["״]?[אב])/.test(lbl)) return true;
+            return false;
+        }
+
+        function getExamListeningPlaybackRate(ex, classObj = null) {
+            return isGradeYodExam(ex, classObj) ? 0.85 : 1.0;
+        }
+
+        function applyExamAudioPlaybackRate(audioEl, ex, classObj = null) {
+            if (!audioEl) return 1.0;
+            const rate = getExamListeningPlaybackRate(ex, classObj);
+            audioEl.defaultPlaybackRate = rate;
+            audioEl.playbackRate = rate;
+            try {
+                audioEl.preservesPitch = true;
+                audioEl.mozPreservesPitch = true;
+                audioEl.webkitPreservesPitch = true;
+            } catch (e) {}
+            return rate;
+        }
+
         async function playExamListeningPassage() {
             if (!activeExamSession || listeningState !== "idle") return;
             if (activeExamSession.playsUsed >= activeExamSession.maxPlays) {
@@ -4717,6 +4842,8 @@
             const audioEl = document.getElementById("examCustomAudioElement");
             if (audioEl.getAttribute("src") !== playSrc) audioEl.src = playSrc;
             audioEl.currentTime = 0;
+            const rate = applyExamAudioPlaybackRate(audioEl, ex, activeExamSession.classObj);
+            audioEl.onloadedmetadata = () => applyExamAudioPlaybackRate(audioEl, ex, activeExamSession.classObj);
             audioEl.ontimeupdate = () => {
                 if (audioEl.duration) {
                     const pct = Math.min(100, Math.round((audioEl.currentTime / audioEl.duration) * 100));
@@ -4734,6 +4861,7 @@
             audioEl.onerror = null;
             try {
                 await audioEl.play();
+                applyExamAudioPlaybackRate(audioEl, ex, activeExamSession.classObj);
             } catch (err) {
                 listeningState = "idle";
                 setListeningButtons();
@@ -4746,7 +4874,8 @@
             document.getElementById("listeningPlaysRemainingBadge").textContent = `האזנות שנותרו: ${activeExamSession.maxPlays - activeExamSession.playsUsed} מתוך ${activeExamSession.maxPlays}`;
             listeningState = "playing";
             setListeningButtons();
-            statusLbl.textContent = ex.audioFileName ? "משמיע את קטע ההאזנה..." : "משמיע הקלטה...";
+            const speedTag = rate < 1 ? " (מהירות אטית לכיתה י׳)" : "";
+            statusLbl.textContent = (ex.audioFileName ? "משמיע את קטע ההאזנה..." : "משמיע הקלטה...") + speedTag;
         }
 
         function togglePauseListening() {
@@ -4841,7 +4970,8 @@
 
                 const utter = new SpeechSynthesisUtterance(sentences[idx]);
                 utter.lang = "he-IL";
-                utter.rate = 0.92;
+                const isYodSpeech = activeExamSession && isGradeYodExam(activeExamSession.examObj, activeExamSession.classObj);
+                utter.rate = isYodSpeech ? 0.80 : 0.92;
                 utter.pitch = 1.0;
                 if (voice) utter.voice = voice;
 
@@ -4883,6 +5013,7 @@
             if (!activeExamSession) return;
             activeExamSession.part1Answers[qId] = val;
             if (typeof renderExamQuestionMap === "function") renderExamQuestionMap();
+            if (typeof updatePartACompleteBanner === "function") updatePartACompleteBanner();
             if (typeof saveExamProgress === "function") saveExamProgress();
         }
 
@@ -4896,11 +5027,80 @@
             btnEl.classList.add("border-teal-600", "bg-teal-50", "text-teal-900");
         }
 
+        function ensureOrderSelectedIndices(qId) {
+            if (!activeExamSession) return [];
+            if (!activeExamSession.part1OrderIndices) activeExamSession.part1OrderIndices = {};
+            const words = Array.isArray(activeExamSession.part1Answers[qId]) ? activeExamSession.part1Answers[qId] : [];
+            let indices = activeExamSession.part1OrderIndices[qId];
+            if (!Array.isArray(indices) || indices.length !== words.length) {
+                // Reconstruct bank indices from saved words (e.g. after restoring exam progress)
+                const bankBtns = Array.from(document.querySelectorAll(`[data-order-bank-q="${qId}"]`));
+                const used = new Set();
+                indices = [];
+                words.forEach(w => {
+                    const matchBtn = bankBtns.find(b => !used.has(Number(b.dataset.orderBankIdx)) && b.dataset.orderWord === w);
+                    if (matchBtn) {
+                        const idxNum = Number(matchBtn.dataset.orderBankIdx);
+                        used.add(idxNum);
+                        indices.push(idxNum);
+                    } else {
+                        indices.push(-1);
+                    }
+                });
+                activeExamSession.part1OrderIndices[qId] = indices;
+            }
+            return indices;
+        }
+
+        function toggleOrderBankWord(qId, bankIdx, word) {
+            if (!activeExamSession) return;
+            const current = Array.isArray(activeExamSession.part1Answers[qId]) ? [...activeExamSession.part1Answers[qId]] : [];
+            const indices = [...ensureOrderSelectedIndices(qId)];
+            const existingPos = indices.indexOf(bankIdx);
+            if (existingPos !== -1) {
+                // Clicking an already-selected colored word removes it and frees it back
+                current.splice(existingPos, 1);
+                indices.splice(existingPos, 1);
+            } else {
+                current.push(word);
+                indices.push(bankIdx);
+            }
+            activeExamSession.part1Answers[qId] = current;
+            activeExamSession.part1OrderIndices[qId] = indices;
+            renderOrderBuiltWords(qId);
+            if (typeof renderExamQuestionMap === "function") renderExamQuestionMap();
+            if (typeof saveExamProgress === "function") saveExamProgress();
+        }
+
         function appendOrderWord(qId, word) {
             if (!activeExamSession) return;
+            const bankBtns = Array.from(document.querySelectorAll(`[data-order-bank-q="${qId}"]`));
+            const indices = ensureOrderSelectedIndices(qId);
+            const used = new Set(indices);
+            const freeBtn = bankBtns.find(b => !used.has(Number(b.dataset.orderBankIdx)) && b.dataset.orderWord === word);
+            if (freeBtn) {
+                toggleOrderBankWord(qId, Number(freeBtn.dataset.orderBankIdx), word);
+                return;
+            }
             const current = Array.isArray(activeExamSession.part1Answers[qId]) ? activeExamSession.part1Answers[qId] : [];
             current.push(word);
+            indices.push(-1);
             activeExamSession.part1Answers[qId] = current;
+            activeExamSession.part1OrderIndices[qId] = indices;
+            renderOrderBuiltWords(qId);
+            if (typeof renderExamQuestionMap === "function") renderExamQuestionMap();
+            if (typeof saveExamProgress === "function") saveExamProgress();
+        }
+
+        function removeOrderBuiltWordAt(qId, pos) {
+            if (!activeExamSession) return;
+            const current = Array.isArray(activeExamSession.part1Answers[qId]) ? [...activeExamSession.part1Answers[qId]] : [];
+            const indices = [...ensureOrderSelectedIndices(qId)];
+            if (pos < 0 || pos >= current.length) return;
+            current.splice(pos, 1);
+            indices.splice(pos, 1);
+            activeExamSession.part1Answers[qId] = current;
+            activeExamSession.part1OrderIndices[qId] = indices;
             renderOrderBuiltWords(qId);
             if (typeof renderExamQuestionMap === "function") renderExamQuestionMap();
             if (typeof saveExamProgress === "function") saveExamProgress();
@@ -4909,6 +5109,8 @@
         function clearOrderWords(qId) {
             if (!activeExamSession) return;
             activeExamSession.part1Answers[qId] = [];
+            if (!activeExamSession.part1OrderIndices) activeExamSession.part1OrderIndices = {};
+            activeExamSession.part1OrderIndices[qId] = [];
             renderOrderBuiltWords(qId);
             if (typeof renderExamQuestionMap === "function") renderExamQuestionMap();
             if (typeof saveExamProgress === "function") saveExamProgress();
@@ -4916,11 +5118,51 @@
 
         function renderOrderBuiltWords(qId) {
             const box = document.getElementById(`orderBuilt_${qId}`);
-            const words = activeExamSession.part1Answers[qId] || [];
-            if (!words.length) {
-                box.innerHTML = `<span class="text-xs text-slate-400">לחצו על המילים למטה לפי הסדר הנכון...</span>`;
-            } else {
-                box.innerHTML = words.map(w => `<span class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">${escapeHtml(w)}</span>`).join("");
+            const words = (activeExamSession && Array.isArray(activeExamSession.part1Answers[qId])) ? activeExamSession.part1Answers[qId] : [];
+            const indices = ensureOrderSelectedIndices(qId);
+            const selectedSet = new Set(indices.filter(i => i >= 0));
+
+            if (box) {
+                if (!words.length) {
+                    box.innerHTML = `<span class="text-sm text-slate-400">לחצו על המילים למטה לפי הסדר הנכון...</span>`;
+                } else {
+                    box.innerHTML = words.map((w, pos) => `
+                        <button type="button" onclick="removeOrderBuiltWordAt('${qId}', ${pos})" title="לחצו להסרת המילה" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-2xs transition inline-flex items-center gap-1.5">
+                            <span>${escapeHtml(w)}</span>
+                            <span class="text-[11px] opacity-80">✕</span>
+                        </button>`).join("");
+                }
+            }
+
+            // Visually highlight chosen words in emerald color so remaining unselected words stand out clearly
+            const bankBtns = Array.from(document.querySelectorAll(`[data-order-bank-q="${qId}"]`));
+            bankBtns.forEach(btn => {
+                const bIdx = Number(btn.dataset.orderBankIdx);
+                const isSelected = selectedSet.has(bIdx);
+                const checkIcon = btn.querySelector(".order-check-icon");
+                if (isSelected) {
+                    btn.classList.remove("bg-white", "border-slate-300", "text-slate-800", "hover:border-indigo-500");
+                    btn.classList.add("bg-emerald-100", "border-emerald-500", "text-emerald-900", "ring-2", "ring-emerald-200");
+                    btn.setAttribute("aria-pressed", "true");
+                    if (checkIcon) checkIcon.classList.remove("hidden");
+                } else {
+                    btn.classList.remove("bg-emerald-100", "border-emerald-500", "text-emerald-900", "ring-2", "ring-emerald-200");
+                    btn.classList.add("bg-white", "border-slate-300", "text-slate-800", "hover:border-indigo-500");
+                    btn.setAttribute("aria-pressed", "false");
+                    if (checkIcon) checkIcon.classList.add("hidden");
+                }
+            });
+
+            const remainEl = document.getElementById(`orderRemain_${qId}`);
+            if (remainEl && bankBtns.length) {
+                const remaining = Math.max(0, bankBtns.length - selectedSet.size);
+                if (remaining === 0) {
+                    remainEl.className = "font-extrabold text-emerald-700";
+                    remainEl.textContent = `✔ כל ${bankBtns.length} המילים שובצו במשפט`;
+                } else {
+                    remainEl.className = "font-bold text-slate-600";
+                    remainEl.textContent = `נבחרו ${selectedSet.size} מתוך ${bankBtns.length} מילים · נשארו ${remaining} מילים לבחירה`;
+                }
             }
         }
 
@@ -5279,6 +5521,7 @@
                 tabExits: activeExamSession.tabExits || 0,
                 isPractice: !!activeExamSession.isPractice,
                 secondsLeft: Math.max(0, activeExamSession.secondsLeft || 0),
+                startedAt: activeExamSession.startedAt || (activeExamSession.startedAt = Date.now()),
                 lastSeenAt: Date.now()
             };
 
@@ -5333,10 +5576,65 @@
         function updateTimerDisplay() {
             if (!activeExamSession) return;
             const s = Math.max(0, activeExamSession.secondsLeft);
+            const total = Math.max(s, activeExamSession.totalDurationSec || ((activeExamSession.classObj && activeExamSession.classObj.durationMinutes) ? activeExamSession.classObj.durationMinutes * 60 : 1800));
+            const pct = Math.max(0, Math.min(100, Math.round((s / total) * 100)));
             const mins = String(Math.floor(s / 60)).padStart(2, "0");
             const secs = String(s % 60).padStart(2, "0");
+            const clockStr = `${mins}:${secs}`;
+            const isUrgent = s <= 300;
+            const isWarn = !isUrgent && s <= 600;
+
             const el = document.getElementById("examTimerText");
-            if (el) el.textContent = `${mins}:${secs}`;
+            if (el) el.textContent = clockStr;
+            const topBar = document.getElementById("examTimerTopBarFill");
+            if (topBar) {
+                topBar.style.width = `${pct}%`;
+                topBar.className = "h-full transition-all duration-700 " + (isUrgent ? "bg-white" : isWarn ? "bg-slate-900" : "bg-emerald-400");
+            }
+            const topBadge = document.getElementById("examTimerBadge");
+            const topLbl = document.getElementById("examTimerLabel");
+            const topIcon = document.getElementById("examTimerIcon");
+            if (topBadge) {
+                topBadge.className = "px-4 py-2 rounded-2xl border-2 shadow-md flex items-center gap-3 min-w-[168px] transition-colors " + (
+                    isUrgent ? "bg-rose-600 text-white border-rose-300 animate-pulse"
+                    : isWarn ? "bg-amber-400 text-slate-950 border-amber-600"
+                    : "bg-slate-900 text-white border-indigo-400/80"
+                );
+            }
+            if (topLbl) {
+                topLbl.className = "text-[10px] font-extrabold tracking-wide " + (isUrgent ? "text-rose-100" : isWarn ? "text-amber-950" : "text-cyan-200");
+                topLbl.textContent = isUrgent ? "⚠ נותרו פחות מ-5 דקות!" : "זמן שנותר למבחן";
+            }
+            if (topIcon) {
+                topIcon.setAttribute("class", "w-5 h-5 " + (isUrgent ? "text-white" : isWarn ? "text-slate-950" : "text-cyan-300"));
+            }
+
+            const card = document.getElementById("examClockBoardCard");
+            const digits = document.getElementById("examClockBoardDigits");
+            const bar = document.getElementById("examClockBoardBarFill");
+            const pctEl = document.getElementById("examClockBoardPct");
+            const titleEl = document.getElementById("examClockBoardTitle");
+            const hintEl = document.getElementById("examClockBoardHint");
+            if (digits) digits.textContent = clockStr;
+            if (pctEl) pctEl.textContent = `${pct}%`;
+            if (bar) {
+                bar.style.width = `${pct}%`;
+                bar.className = "h-full transition-all duration-700 " + (isUrgent ? "bg-white" : isWarn ? "bg-slate-900" : "bg-gradient-to-l from-cyan-400 to-emerald-400");
+            }
+            if (card) {
+                card.className = "rounded-2xl border-2 p-4 shadow-md space-y-2 transition-colors " + (
+                    isUrgent ? "bg-rose-600 text-white border-rose-300"
+                    : isWarn ? "bg-amber-400 text-slate-950 border-amber-600"
+                    : "bg-slate-900 text-white border-indigo-400/70"
+                );
+            }
+            if (titleEl) {
+                titleEl.className = "text-xs font-extrabold flex items-center gap-1.5 " + (isUrgent ? "text-rose-100" : isWarn ? "text-amber-950" : "text-cyan-200");
+            }
+            if (hintEl) {
+                hintEl.className = "text-[11px] font-semibold text-center " + (isUrgent ? "text-rose-100 font-extrabold" : isWarn ? "text-amber-950" : "text-slate-300");
+                hintEl.textContent = isUrgent ? "⚠ הזמן עומד להסתיים — הקפידו להגיש בזמן" : isWarn ? "⏳ נותרו פחות מ-10 דקות למבחן" : "עקבו אחר השעון בזמן פתרון המבחן";
+            }
         }
 
         document.addEventListener("visibilitychange", () => {
@@ -5548,7 +5846,8 @@
                     recordingDurations,
                     prompts: submissionPrompts,
                     feedback,
-                    submittedAt: new Date().toLocaleString("he-IL")
+                    submittedAt: new Date().toLocaleString("he-IL"),
+                    submittedAtMs: Date.now()
                 });
                 saveSystemState();
                 const createdSub = systemState.submissions[0];
@@ -5877,7 +6176,68 @@
                 list.map(t => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.fullName)} (${escapeHtml(t.username)})</option>`).join("");
         }
 
+        const HEBREW_WEEKDAYS_FULL = ["יום ראשון", "יום שני", "יום שלישי", "יום רביעי", "יום חמישי", "יום שישי", "יום שבת"];
+        function parseExamDateObj(input) {
+            if (!input) return null;
+            if (input instanceof Date) return isNaN(input.getTime()) ? null : input;
+            if (typeof input === "number" && Number.isFinite(input) && input > 946684800000) {
+                const d = new Date(input);
+                return isNaN(d.getTime()) ? null : d;
+            }
+            if (typeof input === "object") {
+                if (Number(input.submittedAtMs) > 946684800000) return new Date(Number(input.submittedAtMs));
+                if (Number(input.startedAt) > 946684800000) return new Date(Number(input.startedAt));
+                if (input.submittedAt) {
+                    const parsedStr = parseExamDateObj(input.submittedAt);
+                    if (parsedStr) return parsedStr;
+                }
+                const idMatch = String(input.id || "").match(/^sub_(\d{12,15})/);
+                if (idMatch) {
+                    const d = new Date(Number(idMatch[1]));
+                    if (!isNaN(d.getTime())) return d;
+                }
+                if (Number(input.lastSeenAt) > 946684800000) return new Date(Number(input.lastSeenAt));
+                return null;
+            }
+            const clean = String(input).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "").trim();
+            if (!clean) return null;
+            // Parse DD.MM.YYYY[, HH:MM[:SS]] or DD/MM/YYYY[, HH:MM[:SS]]
+            const m = clean.match(/(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})(?:[,\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+            if (m) {
+                const dd = Number(m[1]), mm = Number(m[2]);
+                let yy = Number(m[3]);
+                if (yy < 100) yy += 2000;
+                const hh = m[4] !== undefined ? Number(m[4]) : 0;
+                const mi = m[5] !== undefined ? Number(m[5]) : 0;
+                const ss = m[6] !== undefined ? Number(m[6]) : 0;
+                const d = new Date(yy, mm - 1, dd, hh, mi, ss);
+                if (!isNaN(d.getTime())) return d;
+            }
+            const native = new Date(clean);
+            return isNaN(native.getTime()) ? null : native;
+        }
+
+        function formatExamDateTimeHe(input, opts = {}) {
+            const d = parseExamDateObj(input);
+            if (!d) return (typeof input === "object" && input && input.submittedAt) ? String(input.submittedAt) : (typeof input === "string" ? input : "—");
+            const dayName = HEBREW_WEEKDAYS_FULL[d.getDay()] || "";
+            const dateStr = `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.${d.getFullYear()}`;
+            const timeStr = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+            if (opts.twoLines) {
+                return `<span class="font-bold text-slate-800 whitespace-nowrap">${dayName}, ${dateStr}</span><br><span class="text-[11px] font-semibold text-slate-500">שעה ${timeStr}</span>`;
+            }
+            return `${dayName}, ${dateStr} • ${timeStr}`;
+        }
+
+        function updateLiveExamClockBadge() {
+            const el = document.getElementById("liveExamClockBadge");
+            if (!el) return;
+            el.textContent = `📅 ${formatExamDateTimeHe(new Date())}`;
+        }
+        setInterval(updateLiveExamClockBadge, 15000);
+
         function renderLiveStudentMonitoring(accessibleClassIds, isAdmin) {
+            updateLiveExamClockBadge();
             const container = document.getElementById("liveStudentsMonitoringList");
             const badge = document.getElementById("liveStudentsCountBadge");
             const activeSessions = (systemState.liveSessions || []).filter(s => {
@@ -5899,12 +6259,14 @@
             container.innerHTML = activeSessions.map(s => {
                 const mins = String(Math.floor((s.secondsLeft || 0) / 60)).padStart(2, "0");
                 const secs = String((s.secondsLeft || 0) % 60).padStart(2, "0");
+                const startedLabel = formatExamDateTimeHe(s.startedAt || s.lastSeenAt || new Date());
                 return `<div class="bg-white rounded-2xl border border-indigo-200 p-3.5 shadow-2xs space-y-1.5">
                     <div class="flex items-center justify-between">
                         <span class="font-extrabold text-sm text-slate-900">${escapeHtml(s.studentName)}</span>
                         <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">${mins}:${secs}</span>
                     </div>
                     <p class="text-xs text-slate-600">כיתה ${escapeHtml(s.className)} • ${escapeHtml(s.stepLabel)}</p>
+                    <p class="text-[11px] font-semibold text-indigo-700">📅 ${escapeHtml(startedLabel)}</p>
                     <div class="flex items-center justify-between text-[11px] font-bold pt-1 border-t border-slate-100">
                         <span class="text-indigo-700">שאלות: ${s.answeredCount}/${s.totalQuestions}</span>
                         <span class="text-teal-700">הקלטות: ${s.recordingsCount}/${s.totalPrompts}</span>
@@ -5991,7 +6353,7 @@
             }
 
             if (!filtered.length) {
-                tbody.innerHTML = `<tr><td colspan="8" class="py-6 px-3 text-center text-xs text-slate-400">אין הגשות להצגה עבור הסינון שנבחר.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="9" class="py-6 px-3 text-center text-xs text-slate-400">אין הגשות להצגה עבור הסינון שנבחר.</td></tr>`;
                 return;
             }
 
@@ -6006,11 +6368,13 @@
                 const statusBadgeHtml = isAutoNow
                     ? `<span class="inline-block mt-0.5 px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[10px] font-extrabold animate-pulse">🤖 בודק אוטומטית...</span>`
                     : rubricStatusBadge(s);
+                const dateHtml = formatExamDateTimeHe(s, { twoLines: true });
                 return `
                 <tr class="hover:bg-slate-50/80 transition">
                     <td class="py-3 px-3 font-extrabold text-slate-900">${escapeHtml(s.studentName)}</td>
                     <td class="py-3 px-3 text-xs text-slate-700">כיתה ${escapeHtml(s.className)} (${escapeHtml(s.grade)})</td>
                     <td class="py-3 px-3 text-xs text-slate-600">${s.practice ? '<span class="px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-900 font-bold">🎯 תרגול</span> ' : ""}${escapeHtml(s.examLabel)}</td>
+                    <td class="py-3 px-3 text-xs leading-tight">${dateHtml}</td>
                     <td class="py-3 px-3">
                         <span class="font-black text-indigo-700">${p1}</span><span class="text-[11px] text-slate-400">/${maxP1}</span>
                         <span class="mr-1 text-[11px] font-bold ${p1Pct >= 55 ? 'text-indigo-600' : 'text-rose-600'}">(${p1Pct}%)</span>
@@ -8010,7 +8374,8 @@
                     status = stale
                         ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold">אין קשר עם המכשיר</span>`
                         : `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold">● במבחן</span>`;
-                    progress = `<span class="text-[11px]">${live.isPractice ? '<span class="px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-900 font-bold">🎯 תרגול</span> ' : ""}${escapeHtml(live.stepLabel || "")}<br>שאלות ${live.answeredCount}/${live.totalQuestions} • הקלטות ${live.recordingsCount}/${live.totalPrompts}</span>`;
+                    const liveTimeStr = formatExamDateTimeHe(live.startedAt || live.lastSeenAt || new Date());
+                    progress = `<span class="text-[11px]">${live.isPractice ? '<span class="px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-900 font-bold">🎯 תרגול</span> ' : ""}${escapeHtml(live.stepLabel || "")}<br>שאלות ${live.answeredCount}/${live.totalQuestions} • הקלטות ${live.recordingsCount}/${live.totalPrompts}<br><span class="text-[10px] font-bold text-indigo-700">📅 ${escapeHtml(liveTimeStr)}</span></span>`;
                     const sl = Math.max(0, live.secondsLeft || 0);
                     time = `<span class="font-black ${sl < 300 ? "text-rose-600" : "text-slate-800"}">${String(Math.floor(sl / 60)).padStart(2, "0")}:${String(sl % 60).padStart(2, "0")}</span>`;
                     exits = `<span class="${live.tabExits > 0 ? "text-rose-600 font-bold" : "text-slate-500"}">${live.tabExits || 0}</span>`;
@@ -8031,7 +8396,7 @@
                         ? `<span class="inline-block mt-0.5 px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[10px] font-extrabold animate-pulse">🤖 בודק אוטומטית...</span>`
                         : rubricStatusBadge(sub);
                     status = `<span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-bold">✔ הגיש/ה</span>`;
-                    progress = `<span class="text-[11px] text-slate-500">${escapeHtml(sub.examLabel || "")}<br>${escapeHtml(sub.submittedAt || "")}</span>`;
+                    progress = `<span class="text-[11px] text-slate-600 font-semibold">${escapeHtml(sub.examLabel || "")}<br><span class="text-[10px] font-bold text-indigo-700">📅 ${escapeHtml(formatExamDateTimeHe(sub))}</span></span>`;
                     exits = `<span class="${Number(sub.tabExits || 0) > 0 ? "text-rose-600 font-bold" : "text-slate-500"}">${Number(sub.tabExits || 0)}</span>`;
                     part1Cell = `<span class="font-black text-indigo-700">${p1}</span><span class="text-[11px] text-slate-400">/${maxP1}</span><br><span class="text-[10px] font-bold ${p1Pct >= 55 ? 'text-indigo-600' : 'text-rose-600'}">${p1Pct}%</span>`;
                     part2Cell = `<span class="font-black text-teal-700">${p2}</span><span class="text-[11px] text-slate-400">/${maxP2}</span><br>${statusBadge}`;
@@ -8757,6 +9122,10 @@
                     if (sortBy === "part1_asc") return Number(a.part1Score || 0) - Number(b.part1Score || 0);
                     if (sortBy === "total_desc") return Number(b.totalScore || 0) - Number(a.totalScore || 0);
                     if (sortBy === "total_asc") return Number(a.totalScore || 0) - Number(b.totalScore || 0);
+                    if (sortBy === "date_desc") {
+                        const da = parseExamDateObj(a); const db = parseExamDateObj(b);
+                        return (db ? db.getTime() : 0) - (da ? da.getTime() : 0);
+                    }
                     return String(a.studentName || "").localeCompare(String(b.studentName || ""), "he");
                 });
                 studentsBody.innerHTML = list.length ? list.map(s => {
@@ -8778,12 +9147,13 @@
                             <td>${nameCell}</td>
                             <td class="text-xs text-slate-600">כיתה ${escapeHtml(s.className || "")}</td>
                             <td class="text-xs text-slate-600">${escapeHtml(s.examLabel || "")}</td>
+                            <td class="text-xs leading-tight">${formatExamDateTimeHe(s, { twoLines: true })}</td>
                             <td class="kb-an-num font-black text-indigo-700">${p1}/${maxP1} <span class="text-[11px] font-bold ${p1Pct >= 55 ? 'text-indigo-500' : 'text-rose-600'}">(${p1Pct}%)</span></td>
                             <td class="kb-an-num font-bold text-teal-700">${p2}/${maxP2}</td>
                             <td class="kb-an-num font-black ${tot >= 85 ? 'text-emerald-700' : tot < 55 ? 'text-rose-700' : 'text-slate-900'}">${tot}/100</td>
                             <td class="text-xs font-bold ${stCls}">${stLbl}</td>
                         </tr>`;
-                }).join("") : `<tr><td colspan="7" class="py-5 text-center text-xs text-slate-400">לא נמצאו תלמידים התואמים לחיפוש.</td></tr>`;
+                }).join("") : `<tr><td colspan="8" class="py-5 text-center text-xs text-slate-400">לא נמצאו תלמידים התואמים לחיפוש.</td></tr>`;
             }
         }
 
@@ -8794,8 +9164,8 @@
                 return;
             }
             const headers = isAdmin
-                ? ["כיתה", "שכבה", "מורה", "תלמיד/ה", "מבחן", "סוג", "פרק א׳", "פרק ב׳", "ציון סופי", "סטטוס מחוון", "CEFR", "תאריך הגשה"]
-                : ["כיתה", "שכבה", "תלמיד/ה", "מבחן", "סוג", "פרק א׳", "פרק ב׳", "ציון סופי", "סטטוס מחוון", "CEFR", "תאריך הגשה"];
+                ? ["כיתה", "שכבה", "מורה", "תלמיד/ה", "מבחן", "סוג", "פרק א׳", "פרק ב׳", "ציון סופי", "סטטוס מחוון", "CEFR", "יום, תאריך ושעה"]
+                : ["כיתה", "שכבה", "תלמיד/ה", "מבחן", "סוג", "פרק א׳", "פרק ב׳", "ציון סופי", "סטטוס מחוון", "CEFR", "יום, תאריך ושעה"];
             const stMap = { graded: "נבדק", recheck: "בדיקה חוזרת", pending: "ממתין לבדיקה" };
             const rows = subs.map(s => {
                 const cls = scopedClasses.find(c => c.id === s.classId);
@@ -8806,7 +9176,7 @@
                     s.studentName || "", s.examLabel || "", s.practice ? "תרגול" : "רשמי",
                     Number(s.part1Score || 0), Number(s.part2Score || 0), Number(s.totalScore || 0),
                     stMap[s.rubricStatus || "pending"] || "ממתין לבדיקה",
-                    s.cefrEstimate || "", s.submittedAt || ""
+                    s.cefrEstimate || "", formatExamDateTimeHe(s)
                 ];
                 return base;
             });
@@ -8990,7 +9360,7 @@
             const maxP2 = isBagrut ? 50 : 30;
 
             document.getElementById("detailModalStudentName").textContent = `עריכת ציון: ${sub.studentName}`;
-            document.getElementById("detailModalMeta").textContent = `כיתה ${sub.className} • ${sub.examLabel} • הוגש ב-${sub.submittedAt}`;
+            document.getElementById("detailModalMeta").textContent = `כיתה ${sub.className} • ${sub.examLabel} • הוגש ב-${formatExamDateTimeHe(sub)}`;
             document.getElementById("editSubStudentName").value = sub.studentName;
 
             const p1Lbl = document.getElementById("editSubPart1Label");
