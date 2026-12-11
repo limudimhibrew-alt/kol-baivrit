@@ -1677,6 +1677,7 @@
 
             <!-- TAB: EXAMS (teacher) -->
             <div id="dashPanelExams" class="hidden space-y-5">
+                <div id="adaptedExamsQuickPanel" class="hidden"></div>
                 <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 space-y-3">
                     <div>
                         <h3 class="text-base md:text-lg font-extrabold text-slate-900">יצירת מבחן חדש</h3>
@@ -7551,12 +7552,121 @@
             return { text: "גלוי לתלמידים • פתוח עכשיו", cls: "bg-emerald-50 text-emerald-800 border-emerald-300" };
         }
 
+        function renderAdaptedQuickPanel(accessibleClassIds = []) {
+            const box = document.getElementById("adaptedExamsQuickPanel");
+            if (!box) return;
+            const adaptedExams = (systemState.exams || []).filter(ex => isAdaptedExam(ex) || !!ex.manualAssignOnly);
+            if (!adaptedExams.length) {
+                box.classList.add("hidden");
+                box.innerHTML = "";
+                return;
+            }
+            const classes = (systemState.classes || []).filter(c => accessibleClassIds.includes(c.id));
+            // Prefer Grade 10 classes first, but allow assigning in ANY of the teacher's classes if needed
+            const sortedClasses = [...classes].sort((a, b) => {
+                const aY = normalizeGradeKey(a.grade) === "י" ? 0 : 1;
+                const bY = normalizeGradeKey(b.grade) === "י" ? 0 : 1;
+                return aY - bY;
+            });
+            const defaultClass = sortedClasses[0] || null;
+            const selectedClsId = (window.__quickAdaptClassId && sortedClasses.some(c => c.id === window.__quickAdaptClassId))
+                ? window.__quickAdaptClassId
+                : (defaultClass ? defaultClass.id : "");
+            const activeCls = sortedClasses.find(c => c.id === selectedClsId) || null;
+            const primaryEx = adaptedExams[0];
+            const adaptedIds = new Set(adaptedExams.map(e => e.id));
+            const assignedList = [];
+            classes.forEach(c => {
+                Object.entries(c.examAssignments || {}).forEach(([stName, exId]) => {
+                    if (adaptedIds.has(exId)) {
+                        const exObj = adaptedExams.find(e => e.id === exId) || primaryEx;
+                        assignedList.push({ classId: c.id, className: c.name, studentName: stName, examLabel: exObj.label });
+                    }
+                });
+            });
+            const roster = (activeCls && Array.isArray(activeCls.roster)) ? activeCls.roster : [];
+            const studentInputHtml = roster.length
+                ? `<select id="quickAdaptStudent" class="px-3 py-2 rounded-xl border border-teal-300 bg-white text-xs md:text-sm font-bold min-w-[180px]">
+                        <option value="">בחרי תלמיד מהרשימה...</option>
+                        ${roster.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("")}
+                   </select>`
+                : `<input type="text" id="quickAdaptStudent" placeholder="הקלידי את השם המלא של התלמיד..." class="px-3 py-2 rounded-xl border border-teal-300 bg-white text-xs md:text-sm font-bold min-w-[210px]">`;
+            const classSelectHtml = sortedClasses.length
+                ? `<select id="quickAdaptClass" onchange="window.__quickAdaptClassId=this.value; renderAdaptedQuickPanel(getTeacherAccessibleClassIds());" class="px-3 py-2 rounded-xl border border-teal-300 bg-white text-xs md:text-sm font-bold">
+                        ${sortedClasses.map(c => `<option value="${c.id}" ${c.id === selectedClsId ? "selected" : ""}>כיתה ${escapeHtml(c.name)} (שכבה ${escapeHtml(c.grade)})</option>`).join("")}
+                   </select>`
+                : `<span class="text-xs text-rose-700 font-bold">הוסיפי כיתה בלשונית «ניהול כיתות וקודים» כדי לשייך לתלמיד.</span>`;
+            const chipsHtml = assignedList.length
+                ? `<div class="flex flex-wrap gap-2 pt-1">${assignedList.map(item => `
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white border border-teal-300 text-xs font-extrabold text-teal-950 shadow-2xs">
+                        <span>🧩 ${escapeHtml(item.studentName)}</span>
+                        <span class="text-[11px] font-bold text-teal-700">(כיתה ${escapeHtml(item.className)})</span>
+                        <button type="button" onclick="setStudentAssignment('${item.classId}', '${escapeJs(item.studentName)}', ''); renderAdaptedQuickPanel(getTeacherAccessibleClassIds());" class="text-rose-600 hover:text-rose-800 font-black px-1" title="הסרת שיוך">✕</button>
+                    </span>`).join("")}</div>`
+                : `<p class="text-xs text-teal-900/80">טרם שויך תלמיד למבחן המותאם. בחרי כיתה ותלמיד למעלה ולחצי «שייך לתלמיד».</p>`;
+            box.classList.remove("hidden");
+            box.innerHTML = `
+            <div class="rounded-3xl border-2 border-teal-400 bg-gradient-to-l from-teal-50 via-emerald-50/70 to-white p-5 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-teal-700 text-white text-[11px] font-black">🧩 מבחן אמיתי מותאם • שיוך אישי בלבד</span>
+                            <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-200 text-[11px] font-bold">אינו נכנס לערבוב של שאר הכיתה</span>
+                        </div>
+                        <h3 class="text-base md:text-lg font-black text-teal-950">${escapeHtml(primaryEx.label)}</h3>
+                        <p class="text-xs text-teal-900">אותו מבנה של מבחני שכבה י׳ (5 שאלות האזנה + מחסן מילים + סרטון «הקיפוד הקטן» ו-2 שאלות דיבור) בשפה פשוטה, הקראה אטית, יעד 15 שנ׳ ובדיקת AI מותאמת.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 shrink-0">
+                        <button type="button" onclick="previewExamFromDashboard('${primaryEx.id}')" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-extrabold">👁 צפייה במבחן</button>
+                        <button type="button" onclick="openExamEditorFor('${primaryEx.id}')" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">✏ עריכת המבחן</button>
+                    </div>
+                </div>
+                ${sortedClasses.length ? `
+                <div class="rounded-2xl border border-teal-200 bg-white/80 p-3.5 space-y-2.5">
+                    <p class="text-xs font-extrabold text-teal-950">שיוך מהיר לתלמיד שלך:</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                        ${classSelectHtml}
+                        ${studentInputHtml}
+                        <input type="hidden" id="quickAdaptExamId" value="${primaryEx.id}">
+                        <button type="button" onclick="assignQuickAdaptedExam()" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs md:text-sm font-extrabold shadow-xs">✔ שייך מבחן מותאם לתלמיד</button>
+                    </div>
+                    ${chipsHtml}
+                </div>` : ""}
+            </div>`;
+        }
+
+        function assignQuickAdaptedExam() {
+            const clsEl = document.getElementById("quickAdaptClass");
+            const stEl = document.getElementById("quickAdaptStudent");
+            const exEl = document.getElementById("quickAdaptExamId");
+            const classId = clsEl ? clsEl.value : "";
+            const studentName = stEl ? String(stEl.value || "").trim() : "";
+            const examId = exEl ? exEl.value : "Y_ADAPTED";
+            const c = systemState.classes.find(x => x.id === classId);
+            if (!c) { showToast("בחרי כיתה לשיוך המבחן המותאם", "error"); return; }
+            if (!studentName) { showToast("בחרי או הקלידי את שם התלמיד לשיוך המבחן המותאם", "error"); return; }
+            if (!c.examAssignments) c.examAssignments = {};
+            c.examAssignments[studentName] = examId;
+            saveSystemState();
+            const ids = getTeacherAccessibleClassIds();
+            renderAdaptedQuickPanel(ids);
+            renderExamAssignments(ids);
+            showToast(`המבחן המותאם שויך אישית לתלמיד/ה ${studentName} בכיתה ${c.name}`, "success");
+        }
+
         function renderDashboardExams(accessibleClassIds = []) {
+            if (typeof ensureBuiltInAdaptedExams === "function") ensureBuiltInAdaptedExams();
+            renderAdaptedQuickPanel(accessibleClassIds);
             const grid = document.getElementById("examsCardsGrid");
             if (!grid) return;
             renderTemplatePreview();
             renderNewExamClassChecks();
-            grid.innerHTML = systemState.exams.map(ex => {
+            const orderedExams = [...systemState.exams].sort((a, b) => {
+                const aAd = (isAdaptedExam(a) || a.manualAssignOnly) ? 0 : 1;
+                const bAd = (isAdaptedExam(b) || b.manualAssignOnly) ? 0 : 1;
+                return aAd - bAd;
+            });
+            grid.innerHTML = orderedExams.map(ex => {
                 const st = getExamStatusInfo(ex);
                 const isHidden = ex.visibility === "hidden";
                 const usedBy = ex.isPractice
@@ -7823,13 +7933,17 @@
                 </label>`).join("") : `<span class="text-xs text-rose-700">אין כיתות. פתחו כיתה בלשונית "ניהול כיתות וקודים".</span>`;
         }
 
+        function normalizeGradeKey(v) {
+            return String(v || "").replace(/["'״׳\s]|כיתה|שכבה/g, "");
+        }
+
         // Which classes may get this exam (practice exams use their own code and list)
         function examAppliesToClass(ex, c) {
             if (!ex || !c || ex.isPractice) return false;
             if (ex.classScope === "specific") return (ex.classIds || []).includes(c.id);
-            // Adapted individual-assignment exams match any class in the same grade regardless of class CEFR
-            if (ex.manualAssignOnly || ex.isAdapted) return ex.grade === c.grade;
-            return ex.grade === c.grade && ex.cefr === c.cefr;
+            // Adapted individual-assignment exams match any class in the same grade regardless of class CEFR or apostrophe style
+            if (ex.manualAssignOnly || ex.isAdapted) return normalizeGradeKey(ex.grade) === normalizeGradeKey(c.grade);
+            return normalizeGradeKey(ex.grade) === normalizeGradeKey(c.grade) && ex.cefr === c.cefr;
         }
 
         function saveOfficialClassSettings(examId) {
@@ -8061,7 +8175,9 @@
             if (!c.examAssignments) c.examAssignments = {};
             c.examAssignments[studentName] = examId;
             saveSystemState();
-            renderExamAssignments(getTeacherAccessibleClassIds());
+            const ids = getTeacherAccessibleClassIds();
+            renderAdaptedQuickPanel(ids);
+            renderExamAssignments(ids);
             showToast(`המבחן המותאם שויך אישית לתלמיד/ה ${studentName} בכיתה ${c.name}`, "success");
         }
 
@@ -8092,7 +8208,9 @@
             if (!c.examAssignments) c.examAssignments = {};
             if (examId) c.examAssignments[studentName] = examId; else delete c.examAssignments[studentName];
             saveSystemState();
-            renderExamAssignments(getTeacherAccessibleClassIds());
+            const ids = getTeacherAccessibleClassIds();
+            renderAdaptedQuickPanel(ids);
+            renderExamAssignments(ids);
         }
 
         function autoFillClassAssignments(classId) {
@@ -8193,6 +8311,8 @@
                             systemState.exams = vals
                                 .map(e => Object.assign({}, e, (e.audioInCloud && localAudio[e.id]) ? { audioDataUrl: localAudio[e.id] } : {}))
                                 .sort((a, b) => String(a.id).localeCompare(String(b.id), "en"));
+                            if (typeof ensureBuiltInBagrutExams === "function") ensureBuiltInBagrutExams();
+                            if (typeof ensureBuiltInAdaptedExams === "function") ensureBuiltInAdaptedExams();
                         }
                     }
                     else if (currentUserSession) this.pushStaffData(true);
