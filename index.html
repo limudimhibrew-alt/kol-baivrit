@@ -5648,7 +5648,9 @@
                 className: activeExamSession.classObj.name,
                 grade: activeExamSession.classObj.grade,
                 cefr: ex.cefr,
+                examId: ex.id,
                 examLabel: ex.label,
+                isAdapted: isAdaptedExam(ex),
                 stepLabel: getStepStatusLabel(activeExamSession.currentStep || 1),
                 answeredCount: p1RecsCount,
                 totalQuestions: isBagrut ? 2 : (ex.part1Questions || []).length,
@@ -6399,9 +6401,10 @@
                 const mins = String(Math.floor((s.secondsLeft || 0) / 60)).padStart(2, "0");
                 const secs = String((s.secondsLeft || 0) % 60).padStart(2, "0");
                 const startedLabel = formatExamDateTimeHe(s.startedAt || s.lastSeenAt || new Date());
-                return `<div class="bg-white rounded-2xl border border-indigo-200 p-3.5 shadow-2xs space-y-1.5">
-                    <div class="flex items-center justify-between">
-                        <span class="font-extrabold text-sm text-slate-900">${escapeHtml(s.studentName)}</span>
+                const liveAdapted = isAdaptedExam(s) || /מותאם/.test(String(s.examLabel || ""));
+                return `<div class="bg-white rounded-2xl border ${liveAdapted ? "border-teal-400 bg-teal-50/30" : "border-indigo-200"} p-3.5 shadow-2xs space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-extrabold text-sm text-slate-900">${escapeHtml(s.studentName)}${liveAdapted ? ' <span class="px-1.5 py-0.5 rounded-md bg-teal-100 text-teal-900 border border-teal-200 text-[10px] font-black">🧩 מותאם</span>' : ""}</span>
                         <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">${mins}:${secs}</span>
                     </div>
                     <p class="text-xs text-slate-600">כיתה ${escapeHtml(s.className)} • ${escapeHtml(s.stepLabel)}</p>
@@ -8700,6 +8703,15 @@
             const safeId = str => String(str).replace(/[^A-Za-z0-9_֐-׿؀-ۿ]/g, "_");
             body.innerHTML = filtered.map(({ c, name, live, sub }) => {
                 const key = safeId(c.id + "_" + name);
+                const assignedExamId = (c.examAssignments && c.examAssignments[name]) || "";
+                const assignedExamObj = assignedExamId ? (systemState.exams || []).find(e => e.id === assignedExamId) : null;
+                const hasAdaptedAssigned = Boolean(assignedExamId === "Y_ADAPTED" || (assignedExamObj && (assignedExamObj.isAdapted || assignedExamObj.manualAssignOnly)));
+                const isRowAdapted = Boolean(
+                    (live && (isAdaptedExam(live) || /מותאם/.test(String(live.examLabel || "")))) ||
+                    (sub && (isAdaptedExam(sub) || /מותאם/.test(String(sub.examLabel || "")))) ||
+                    hasAdaptedAssigned
+                );
+                const isYodClass = normalizeGradeKey(c.grade) === "י";
                 let status, progress = "—", time = "—", exits = "—", part1Cell = "—", part2Cell = "—", score = "—", actions = "";
                 if (live) {
                     const stale = (Date.now() - (live.lastSeenAt || 0)) > 25000;
@@ -8707,7 +8719,8 @@
                         ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold">אין קשר עם המכשיר</span>`
                         : `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold">● במבחן</span>`;
                     const liveTimeStr = formatExamDateTimeHe(live.startedAt || live.lastSeenAt || new Date());
-                    progress = `<span class="text-[11px]">${live.isPractice ? '<span class="px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-900 font-bold">🎯 תרגול</span> ' : ""}${escapeHtml(live.stepLabel || "")}<br>שאלות ${live.answeredCount}/${live.totalQuestions} • הקלטות ${live.recordingsCount}/${live.totalPrompts}<br><span class="text-[10px] font-bold text-indigo-700">📅 ${escapeHtml(liveTimeStr)}</span></span>`;
+                    const liveAdaptedTag = (isAdaptedExam(live) || /מותאם/.test(String(live.examLabel || ""))) ? '<span class="px-1.5 py-0.5 rounded-md bg-teal-100 text-teal-900 border border-teal-200 font-extrabold">🧩 מבחן מותאם</span> ' : "";
+                    progress = `<span class="text-[11px]">${live.isPractice ? '<span class="px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-900 font-bold">🎯 תרגול</span> ' : ""}${liveAdaptedTag}${escapeHtml(live.stepLabel || "")}<br>שאלות ${live.answeredCount}/${live.totalQuestions} • הקלטות ${live.recordingsCount}/${live.totalPrompts}<br><span class="text-[10px] font-bold text-indigo-700">📅 ${escapeHtml(liveTimeStr)}</span></span>`;
                     const sl = Math.max(0, live.secondsLeft || 0);
                     time = `<span class="font-black ${sl < 300 ? "text-rose-600" : "text-slate-800"}">${String(Math.floor(sl / 60)).padStart(2, "0")}:${String(sl % 60).padStart(2, "0")}</span>`;
                     exits = `<span class="${live.tabExits > 0 ? "text-rose-600 font-bold" : "text-slate-500"}">${live.tabExits || 0}</span>`;
@@ -8727,8 +8740,9 @@
                     const statusBadge = isAutoNow
                         ? `<span class="inline-block mt-0.5 px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[10px] font-extrabold animate-pulse">🤖 בודק אוטומטית...</span>`
                         : rubricStatusBadge(sub);
+                    const subAdaptedTag = isAdaptedExam(sub) ? '<span class="px-1.5 py-0.5 rounded-md bg-teal-100 text-teal-900 border border-teal-200 text-[10px] font-extrabold">🧩 מותאם</span> ' : "";
                     status = `<span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-bold">✔ הגיש/ה</span>`;
-                    progress = `<span class="text-[11px] text-slate-600 font-semibold">${escapeHtml(sub.examLabel || "")}<br><span class="text-[10px] font-bold text-indigo-700">📅 ${escapeHtml(formatExamDateTimeHe(sub))}</span></span>`;
+                    progress = `<span class="text-[11px] text-slate-600 font-semibold">${subAdaptedTag}${escapeHtml(sub.examLabel || "")}<br><span class="text-[10px] font-bold text-indigo-700">📅 ${escapeHtml(formatExamDateTimeHe(sub))}</span></span>`;
                     exits = `<span class="${Number(sub.tabExits || 0) > 0 ? "text-rose-600 font-bold" : "text-slate-500"}">${Number(sub.tabExits || 0)}</span>`;
                     part1Cell = `<span class="font-black text-indigo-700">${p1}</span><span class="text-[11px] text-slate-400">/${maxP1}</span><br><span class="text-[10px] font-bold ${p1Pct >= 55 ? 'text-indigo-600' : 'text-rose-600'}">${p1Pct}%</span>`;
                     part2Cell = `<span class="font-black text-teal-700">${p2}</span><span class="text-[11px] text-slate-400">/${maxP2}</span><br>${statusBadge}`;
@@ -8738,9 +8752,17 @@
                         <button type="button" id="resetBtn_${key}" onclick="teacherResetStudentExam('${escapeJs(c.id)}', '${escapeJs(name)}', 'resetBtn_${key}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold">↺ איפוס</button>`;
                 } else {
                     status = `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold">טרם התחיל/ה</span>`;
+                    if (hasAdaptedAssigned) {
+                        progress = `<span class="inline-block px-2 py-0.5 rounded-md bg-teal-100 text-teal-950 border border-teal-300 text-[11px] font-extrabold">🧩 משויך למבחן מותאם</span>`;
+                    }
+                    if (isYodClass) {
+                        actions = hasAdaptedAssigned
+                            ? `<button type="button" onclick="toggleStudentAdaptedFromLive('${escapeJs(c.id)}', '${escapeJs(name)}', false)" class="px-2.5 py-1 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-[11px] font-extrabold">🧩 מותאם ✔ (הסר)</button>`
+                            : `<button type="button" onclick="toggleStudentAdaptedFromLive('${escapeJs(c.id)}', '${escapeJs(name)}', true)" class="px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-300 text-[11px] font-extrabold">🧩 שייך מותאם</button>`;
+                    }
                 }
-                return `<tr class="hover:bg-slate-50/80">
-                    <td class="py-2.5 px-3"><span class="font-extrabold text-slate-900">${escapeHtml(name)}</span><br><span class="text-[11px] text-slate-500">כיתה ${escapeHtml(c.name)}</span></td>
+                return `<tr class="hover:bg-slate-50/80 ${isRowAdapted ? "bg-teal-50/30" : ""}">
+                    <td class="py-2.5 px-3"><span class="font-extrabold text-slate-900">${escapeHtml(name)}</span>${isRowAdapted ? ' <span class="px-1.5 py-0.5 rounded-md bg-teal-100 text-teal-900 border border-teal-200 text-[10px] font-black">🧩 מותאם</span>' : ""}<br><span class="text-[11px] text-slate-500">כיתה ${escapeHtml(c.name)}</span></td>
                     <td class="py-2.5 px-3">${status}</td>
                     <td class="py-2.5 px-3">${progress}</td>
                     <td class="py-2.5 px-3">${time}</td>
@@ -8751,6 +8773,25 @@
                     <td class="py-2.5 px-3"><div class="flex flex-wrap gap-1.5">${actions}</div></td>
                 </tr>`;
             }).join("");
+        }
+
+        function toggleStudentAdaptedFromLive(classId, studentName, assign) {
+            const c = systemState.classes.find(x => x.id === classId);
+            if (!c) return;
+            if (typeof ensureBuiltInAdaptedExams === "function") ensureBuiltInAdaptedExams();
+            if (!c.examAssignments) c.examAssignments = {};
+            if (assign) {
+                c.examAssignments[studentName] = "Y_ADAPTED";
+                showToast(`המבחן המותאם שויך אישית לתלמיד/ה ${studentName} בכיתה ${c.name}`, "success");
+            } else {
+                delete c.examAssignments[studentName];
+                showToast(`הוסר השיוך המותאם עבור ${studentName}`, "info");
+            }
+            saveSystemState();
+            const ids = getTeacherAccessibleClassIds();
+            renderLiveBoard();
+            if (typeof renderAdaptedQuickPanel === "function") renderAdaptedQuickPanel(ids);
+            if (typeof renderExamAssignments === "function") renderExamAssignments(ids);
         }
 
         /* =====================================================================
