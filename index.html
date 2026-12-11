@@ -3620,7 +3620,8 @@
             }
 
             const availableExams = getAvailableExamsForClass(foundClass);
-            if (availableExams.length === 0) {
+            const hasOpenIndividual = hasOpenAssignedExamForClass(foundClass);
+            if (availableExams.length === 0 && !hasOpenIndividual) {
                 showToast("המשימה עבור כיתה זו מוסתרת כעת או שטרם הגיע מועד הפתיחה שלה.", "error");
                 return;
             }
@@ -3705,6 +3706,27 @@
             return getClassVersionPool(classObj).filter(ex => isExamCurrentlyOpen(ex));
         }
 
+        function hasOpenAssignedExamForClass(classObj) {
+            if (!classObj || !classObj.examAssignments || typeof classObj.examAssignments !== "object") return false;
+            const ids = Object.values(classObj.examAssignments).filter(Boolean);
+            return ids.some(exId => {
+                const ex = systemState.exams.find(e => e.id === exId);
+                return ex && isExamCurrentlyOpen(ex);
+            });
+        }
+
+        function findAssignedExamIdForStudent(classObj, studentName) {
+            if (!classObj || !classObj.examAssignments || typeof classObj.examAssignments !== "object") return "";
+            if (classObj.examAssignments[studentName]) return classObj.examAssignments[studentName];
+            const norm = s => String(s || "").trim().replace(/\s+/g, " ");
+            const target = norm(studentName);
+            if (!target) return "";
+            for (const [k, v] of Object.entries(classObj.examAssignments)) {
+                if (v && norm(k) === target) return v;
+            }
+            return "";
+        }
+
         function pickBalancedExamVersion(classObj, candidates) {
             // Give the version that has been used least in this class, random among ties
             const counts = {};
@@ -3780,7 +3802,7 @@
                 if (activeExamSession) { activeExamSession.isPractice = true; publishLiveStudentStatus(); }
                 return;
             }
-            const explicitAssignedId = cls.examAssignments && cls.examAssignments[studentName];
+            const explicitAssignedId = findAssignedExamIdForStudent(cls, studentName);
             if (explicitAssignedId) {
                 const assigned = systemState.exams.find(e => e.id === explicitAssignedId);
                 // Always honor individual adapted (manualAssignOnly) assignments even when the class is on automatic mixing
@@ -3790,7 +3812,7 @@
                         return;
                     }
                     if (await attemptsBlocked(assigned)) return;
-                    launchExamSession(studentName, verifiedStudentClass, assigned, isAdminStudentMode());
+                    launchExamSession(studentName, cls, assigned, isAdminStudentMode());
                     return;
                 }
             }
