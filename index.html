@@ -2622,6 +2622,92 @@
                 ]
             },
             {
+                id: "Y_ADAPTED",
+                label: "שכבה י׳ • מבחן מותאם (שפה פשוטה וברורה)",
+                grade: "י'",
+                cefr: "A2",
+                visibility: "visible",
+                startTime: "",
+                endTime: "",
+                isPractice: false,
+                manualAssignOnly: true,
+                isAdapted: true,
+                examFormat: "adapted",
+                audioFileName: "",
+                audioUrl: "",
+                audioDataUrl: "",
+                part1Title: "הבוקר של דני בבית הספר",
+                part1Passage: "שלום. שמי דני. אני תלמיד בכיתה י׳. בכל בוקר אני קם בשעה שבע. אני שותה תה ואוכל כריך עם גבינה. אחר כך אני נוסע לבית הספר באוטובוס. בבית הספר אני פוגש את החבר שלי אמיר. בהפסקה אנחנו הולכים לספרייה השקטה. אמיר מחפש ספר על חיות, ואני עוזר לו למצוא את הספר על המדף. אחרי הלימודים אנחנו חוזרים הביתה. אני שמח כשיש לי יום רגוע בבית הספר.",
+                part1Questions: [
+                    {
+                        id: "q1",
+                        type: "mcq",
+                        prompt: "באיזו שעה דני קם בכל בוקר?",
+                        promptAr: "في أي ساعة يستيقظ داني كل صباح؟",
+                        options: ["בשעה חמש", "בשעה שבע", "בשעה תשע", "בשעה עשר"],
+                        correctIndex: 1
+                    },
+                    {
+                        id: "q2",
+                        type: "mcq",
+                        prompt: "איך דני מגיע לבית הספר?",
+                        promptAr: "كيف يصل داني إلى المدرسة؟",
+                        options: ["באופניים", "באוטובוס", "ברכבת", "ברגל"],
+                        correctIndex: 1
+                    },
+                    {
+                        id: "q3",
+                        type: "mcq",
+                        prompt: "לאן דני ואמיר הולכים בהפסקה?",
+                        promptAr: "إلى أين يذهب داني وأمير في الاستراحة؟",
+                        options: ["למגרש הכדורגל", "לספרייה השקטה", "לחנות הבגדים", "לחדר האוכל"],
+                        correctIndex: 1
+                    },
+                    {
+                        id: "q4",
+                        type: "fill",
+                        prompt: "השלימו את המילה החסרה: דני עוזר לחבר שלו אמיר למצוא ______ על חיות.",
+                        promptAr: "أكملوا الكلمة الناقصة: داني يساعد صديقه أمير في إيجاد ______ عن الحيوانات.",
+                        options: ["ספר", "כדור", "טלפון", "תיק"],
+                        correctAnswer: "ספר"
+                    },
+                    {
+                        id: "q5",
+                        type: "order",
+                        prompt: "סדרו את המילים למשפט פשוט ונכון:",
+                        promptAr: "رتّبوا الكلمات لتكوين جملة بسيطة وصحيحة:",
+                        words: ["דני", "אוכל", "כריך", "בבוקר"],
+                        correctSentence: "דני אוכל כריך בבוקר"
+                    }
+                ],
+                vocabBank: [
+                    { he: "בכל בוקר", ar: "كل صباح" },
+                    { he: "כריך עם גבינה", ar: "شطيرة مع جبنة" },
+                    { he: "אוטובוס", ar: "حافلة / باص" },
+                    { he: "ספרייה שקטה", ar: "مكتبة هادئة" },
+                    { he: "לעזור לחבר", ar: "مساعدة صديق" },
+                    { he: "קיפוד", ar: "قنفذ" },
+                    { he: "יום הולדת", ar: "عيد ميلاد" },
+                    { he: "מתנה", ar: "هدية" },
+                    { he: "שמח / שמחה", ar: "سعيد / سعيدة" },
+                    { he: "אני אוהב / אני אוהבת", ar: "أنا أحب" }
+                ],
+                part2Title: "צפייה בסרטון קצר: הקיפוד הקטן והחברים (The Hedgehog)",
+                part2Intro: "לפניכם סרטון מצויר קצר על קיפוד קטן בכיתה. בהתחלה הקיפוד עצוב כי קשה לחברים להתקרב אליו, ואחר כך החברים נותנים לו מתנה יפה שעוזרת להם לשחק יחד. צפו בסרטון בשקט, ואז ענו בקול על שתי שאלות קצרות.",
+                part2IntroAr: "أمامكم فيلم رسوم متحركة قصير عن قنفذ صغير في الصف. في البداية يكون القنفذ حزينًا لأنه يصعب على الأصدقاء الاقتراب منه، وبعد ذلك يعطيه الأصدقاء هدية جميلة تساعدهم على اللعب معًا. شاهدوا الفيلم بهدوء، ثم أجيبوا بصوتكم عن سؤالين قصيرين.",
+                youtubeId: "JoYyduuQvPs",
+                part2Moral: "סרטון אנימציה קצר וברור: קיפוד קטן מגיע לכיתה, החברים נותנים לו מתנה מיוחדת כדי שיוכלו לחבק אותו ולשחק יחד, והוא מרגיש שמח.",
+                part2Prompts: [
+                    "ספרו בקצרה מה ראיתם בסרטון: מי החיה בסרטון? מה החברים נתנו לה? ואיך היא הרגישה בסוף? (אפשר להתחיל כך: בסרטון ראיתי...)",
+                    "מה אתם אוהבים לעשות בבית או בבית הספר? ספרו על דבר אחד שאתם אוהבים לעשות. (אפשר להתחיל כך: אני אוהב/ת...)"
+                ],
+                part2PromptsAr: [
+                    "احكوا باختصار ماذا رأيتم في الفيديو: ما هو الحيوان في الفيديو؟ ماذا أعطاه الأصدقاء؟ وكيف شعر في النهاية؟ (يمكن البدء بـ: في الفيديو رأيت...)",
+                    "ماذا تحبّون أن تفعلوا في البيت أو في المدرسة؟ احكوا عن شيء واحد تحبّون فعله. (يمكن البدء بـ: أنا أحب...)"
+                ],
+                part2PromptsVersion: "2026-12-v2"
+            },
+            {
                 "id": "P_DEMO1",
                 "label": "תרגול לפני המבחן",
                 "grade": "ט'",
@@ -3149,6 +3235,7 @@
         ];
 
         const BUILTIN_BAGRUT_Y11_IDS = ["Y11_A", "Y11_B", "Y11_C", "Y11_D", "Y11_E"];
+        const BUILTIN_ADAPTED_IDS = ["Y_ADAPTED"];
 
         const DEFAULT_CLASSES = [
             { id: "c1", name: "ט' 1", code: "4821", grade: "ט'", cefr: "A2", durationMinutes: 30, roster: [] },
@@ -3269,6 +3356,7 @@
                 systemState.seededExamIds.push(id);
             });
             ensureBuiltInBagrutExams();
+            ensureBuiltInAdaptedExams();
             const PART2_PROMPTS_VERSION = "2026-12-v2";
             systemState.exams.forEach((ex) => {
                 const def = DEFAULT_EXAMS.find(d => d.id === ex.id);
@@ -3285,7 +3373,7 @@
                     if (def.part2Intro) ex.part2Intro = def.part2Intro;
                     if (def.part2IntroAr) ex.part2IntroAr = def.part2IntroAr;
                 }
-                ["youtubeId", "part2Title", "part2Intro", "part2IntroAr", "part2Moral", "part2Prompts", "part2PromptsAr", "vocabBank", "audioUrl", "examFormat", "personalTopics"].forEach(k => {
+                ["youtubeId", "part2Title", "part2Intro", "part2IntroAr", "part2Moral", "part2Prompts", "part2PromptsAr", "vocabBank", "audioUrl", "examFormat", "personalTopics", "manualAssignOnly", "isAdapted"].forEach(k => {
                     if ((ex[k] === undefined || ex[k] === null || ex[k] === "") && def[k] !== undefined) {
                         ex[k] = JSON.parse(JSON.stringify(def[k]));
                     }
@@ -3336,6 +3424,29 @@
                         existing.part2PromptsAr = JSON.parse(JSON.stringify(def.part2PromptsAr || []));
                     }
                     existing.bagrutContentVersion = def.bagrutContentVersion;
+                }
+            });
+            return added;
+        }
+
+        function ensureBuiltInAdaptedExams() {
+            const deleted = Array.isArray(systemState.deletedExamIds) ? systemState.deletedExamIds : [];
+            let added = 0;
+            BUILTIN_ADAPTED_IDS.forEach(id => {
+                if (deleted.includes(id)) return;
+                const def = DEFAULT_EXAMS.find(d => d.id === id);
+                if (!def) return;
+                const existing = systemState.exams.find(e => e.id === id);
+                if (!existing) {
+                    systemState.exams.push(JSON.parse(JSON.stringify(def)));
+                    added++;
+                } else {
+                    if (existing.manualAssignOnly === undefined) existing.manualAssignOnly = true;
+                    if (existing.isAdapted === undefined) existing.isAdapted = true;
+                    if (!existing.examFormat) existing.examFormat = "adapted";
+                    if (!Array.isArray(existing.part2PromptsAr) || !existing.part2PromptsAr.length) {
+                        existing.part2PromptsAr = JSON.parse(JSON.stringify(def.part2PromptsAr || []));
+                    }
                 }
             });
             return added;
@@ -3584,9 +3695,9 @@
         }
 
         function getClassVersionPool(classObj) {
-            // All versions that fit the class (grade + level), minus versions the teacher excluded
+            // Regular versions that participate in automatic mixing (never include manualAssignOnly adapted exams!)
             const excluded = Array.isArray(classObj.excludedExamIds) ? classObj.excludedExamIds : [];
-            return systemState.exams.filter(ex => examAppliesToClass(ex, classObj) && !excluded.includes(ex.id));
+            return systemState.exams.filter(ex => examAppliesToClass(ex, classObj) && !ex.manualAssignOnly && !excluded.includes(ex.id));
         }
 
         function getAvailableExamsForClass(classObj) {
@@ -3668,9 +3779,11 @@
                 if (activeExamSession) { activeExamSession.isPractice = true; publishLiveStudentStatus(); }
                 return;
             }
-            if (cls.assignMode === "manual" && cls.examAssignments && cls.examAssignments[studentName]) {
-                const assigned = systemState.exams.find(e => e.id === cls.examAssignments[studentName]);
-                if (assigned) {
+            const explicitAssignedId = cls.examAssignments && cls.examAssignments[studentName];
+            if (explicitAssignedId) {
+                const assigned = systemState.exams.find(e => e.id === explicitAssignedId);
+                // Always honor individual adapted (manualAssignOnly) assignments even when the class is on automatic mixing
+                if (assigned && (cls.assignMode === "manual" || assigned.manualAssignOnly || assigned.isAdapted)) {
                     if (!isExamCurrentlyOpen(assigned)) {
                         showToast("המבחן שלך עוד לא פתוח. פנו למורה.", "error");
                         return;
@@ -3690,6 +3803,19 @@
             const chosenExam = pickBalancedExamVersion(cls, candidates);
             if (await attemptsBlocked(chosenExam)) return;
             launchExamSession(studentName, verifiedStudentClass, chosenExam, isAdminStudentMode());
+        }
+
+        function isAdaptedExam(exOrSub) {
+            if (!exOrSub) return false;
+            return Boolean(
+                exOrSub.isAdapted ||
+                exOrSub.examFormat === "adapted" ||
+                String(exOrSub.id || exOrSub.examId || "").toUpperCase() === "Y_ADAPTED"
+            );
+        }
+
+        function getMinRecordingSec(exOrSub) {
+            return isAdaptedExam(exOrSub) ? 15 : 30;
         }
 
         function isBagrut14386Exam(ex) {
@@ -4272,22 +4398,24 @@
         function updateRec30sMeter(promptIdx, sec, isLive = false) {
             const fill = document.getElementById(`recMeterFill_${promptIdx}`);
             const lbl = document.getElementById(`recMeterLabel_${promptIdx}`);
+            const minSec = getMinRecordingSec(activeExamSession && activeExamSession.examObj);
             const safeSec = Math.max(0, Number(sec) || 0);
-            const pct = Math.min(100, Math.round((safeSec / 30) * 100));
-            const ok = safeSec >= 30;
+            const pct = Math.min(100, Math.round((safeSec / minSec) * 100));
+            const ok = safeSec >= minSec;
+            const minFormatted = formatRecSeconds(minSec);
             if (fill) {
                 fill.style.width = `${pct}%`;
                 fill.classList.toggle("is-ok", ok);
             }
             if (lbl) {
                 if (safeSec <= 0 && !isLive) {
-                    lbl.textContent = "00:00 / 00:30 (יעד מינימום)";
+                    lbl.textContent = `00:00 / ${minFormatted} (יעד מינימום)`;
                     lbl.style.color = "#64748b";
                 } else if (ok) {
-                    lbl.textContent = `✔ ${formatRecSeconds(safeSec)} — עמדת במינימום 30 שניות!`;
+                    lbl.textContent = `✔ ${formatRecSeconds(safeSec)} — עמדת במינימום ${minSec} שניות!`;
                     lbl.style.color = "#047857";
                 } else {
-                    lbl.textContent = `${isLive ? "🔴 " : "⏱ "}${formatRecSeconds(safeSec)} / 00:30 (נשארו ${Math.max(1, Math.ceil(30 - safeSec))} שנ׳)`;
+                    lbl.textContent = `${isLive ? "🔴 " : "⏱ "}${formatRecSeconds(safeSec)} / ${minFormatted} (נשארו ${Math.max(1, Math.ceil(minSec - safeSec))} שנ׳)`;
                     lbl.style.color = "#b45309";
                 }
             }
@@ -4367,6 +4495,8 @@
             const dataAttr = (meta && meta.navItemId) ? ` data-exam-item="${escapeHtml(meta.navItemId)}"` : "";
             const partLabel = (meta && meta.partTitle) || badgeLabel || `שאלה ${qNumber} מתוך ${qTotal}`;
 
+            const minRecSec = getMinRecordingSec(activeExamSession && activeExamSession.examObj);
+            const minRecFormatted = formatRecSeconds(minRecSec);
             return `
                 <div class="kb-bagrut-q-card ${isTeal ? "is-teal" : ""}"${dataAttr}>
                     <div class="kb-bagrut-q-top">
@@ -4374,7 +4504,7 @@
                             <span class="kb-bagrut-q-num" aria-hidden="true">${qNumStr}</span>
                             <div>
                                 <div class="text-sm font-black text-slate-900">${escapeHtml(partLabel)}</div>
-                                <div class="kb-bagrut-q-meta">${pts}שאלה ${qNumber} מתוך ${qTotal} · מינימום 30 שניות</div>
+                                <div class="kb-bagrut-q-meta">${pts}שאלה ${qNumber} מתוך ${qTotal} · מינימום ${minRecSec} שניות</div>
                             </div>
                         </div>
                         <div class="shrink-0 flex items-center gap-2">
@@ -4387,11 +4517,11 @@
                         ${arText ? arabicBoxHtml('recAr_' + recIdx, arText, 'rar_' + recIdx) : ''}
                     </div>
 
-                    <!-- Live 30-Second Visual Recording Meter -->
+                    <!-- Live Visual Recording Meter -->
                     <div class="kb-rec-meter-wrap">
                         <div class="kb-rec-meter-head">
-                            <span>מד זמן הקלטה (יעד מינימום: 30 שניות)</span>
-                            <span id="recMeterLabel_${recIdx}">00:00 / 00:30 (יעד מינימום)</span>
+                            <span>מד זמן הקלטה (יעד מינימום: ${minRecSec} שניות)</span>
+                            <span id="recMeterLabel_${recIdx}">00:00 / ${minRecFormatted} (יעד מינימום)</span>
                         </div>
                         <div class="kb-rec-meter-track">
                             <div id="recMeterFill_${recIdx}" class="kb-rec-meter-fill" style="width: 0%"></div>
@@ -4543,7 +4673,9 @@
             if (p2TitleEl) p2TitleEl.className = "kb-bagrut-title";
             const p2SubLine = document.getElementById("part2SubtitleLine");
             if (p2SubLine) {
-                p2SubLine.textContent = "קראו את ההקדמה, צפו בסרטון והמשיכו לשאלות ההקלטה בזו אחר זו (מינימום 30 שניות להקלטה).";
+                p2SubLine.textContent = isAdaptedExam(ex)
+                    ? "קראו את ההקדמה, צפו בסרטון בשקט וענו בקול במשפטים קצרים וברורים (יעד: 15 שניות ומעלה)."
+                    : "קראו את ההקדמה, צפו בסרטון והמשיכו לשאלות ההקלטה בזו אחר זו (מינימום 30 שניות להקלטה).";
             }
             const p2VocabBtn = document.getElementById("part2BagrutVocabBtn");
             if (p2VocabBtn) p2VocabBtn.classList.remove("hidden");
@@ -4970,14 +5102,15 @@
 
                 const utter = new SpeechSynthesisUtterance(sentences[idx]);
                 utter.lang = "he-IL";
+                const isAdaptedSpeech = activeExamSession && isAdaptedExam(activeExamSession.examObj);
                 const isYodSpeech = activeExamSession && isGradeYodExam(activeExamSession.examObj, activeExamSession.classObj);
-                utter.rate = isYodSpeech ? 0.80 : 0.92;
+                utter.rate = isAdaptedSpeech ? 0.78 : (isYodSpeech ? 0.80 : 0.92);
                 utter.pitch = 1.0;
                 if (voice) utter.voice = voice;
 
                 utter.onend = () => {
                     idx++;
-                    setTimeout(speakNextSentence, 380);
+                    setTimeout(speakNextSentence, isAdaptedSpeech ? 550 : 380);
                 };
                 utter.onerror = () => {
                     idx++;
@@ -5318,17 +5451,18 @@
             }
 
             const totalSec = getPromptRecordingsTotalSec(list);
+            const minRecSec = getMinRecordingSec(activeExamSession && activeExamSession.examObj);
             if (summaryEl) {
                 if (!list.length) {
                     summaryEl.classList.add("hidden");
                 } else {
                     summaryEl.classList.remove("hidden");
-                    if (totalSec !== null && totalSec < 30) {
+                    if (totalSec !== null && totalSec < minRecSec) {
                         summaryEl.className = "text-xs font-bold rounded-xl px-3.5 py-2 border bg-amber-50 border-amber-300 text-amber-900";
-                        summaryEl.textContent = `⏱ סה״כ הוקלטו: ${totalSec} שניות (${list.length} ${list.length === 1 ? "הקלטה" : "הקלטות"}). שימו לב: פחות מ-30 שניות מזכה במחצית הציון בלבד — ניתן להוסיף הקלטה נוספת מתחת או להקליט שוב.`;
+                        summaryEl.textContent = `⏱ סה״כ הוקלטו: ${totalSec} שניות (${list.length} ${list.length === 1 ? "הקלטה" : "הקלטות"}). שימו לב: פחות מ-${minRecSec} שניות מזכה במחצית הציון בלבד — ניתן להוסיף הקלטה נוספת מתחת או להקליט שוב.`;
                     } else if (totalSec !== null) {
                         summaryEl.className = "text-xs font-bold rounded-xl px-3.5 py-2 border bg-emerald-50 border-emerald-200 text-emerald-800";
-                        summaryEl.textContent = `✔ סה״כ הוקלטו: ${totalSec} שניות (${list.length} ${list.length === 1 ? "הקלטה" : "הקלטות"}) — משך הקלטה תקין (30+ שניות).`;
+                        summaryEl.textContent = `✔ סה״כ הוקלטו: ${totalSec} שניות (${list.length} ${list.length === 1 ? "הקלטה" : "הקלטות"}) — משך הקלטה תקין (${minRecSec}+ שניות).`;
                     } else {
                         summaryEl.className = "text-xs font-bold rounded-xl px-3.5 py-2 border bg-slate-50 border-slate-200 text-slate-700";
                         summaryEl.textContent = `נשמרו ${list.length} ${list.length === 1 ? "הקלטה" : "הקלטות"}.`;
@@ -5340,7 +5474,7 @@
             if (statusLbl && !isRecording) {
                 statusLbl.textContent = list.length
                     ? `נשמרו ${list.length} ${list.length === 1 ? "הקלטה" : "הקלטות"} ✔`
-                    : "טרם הוקלטה תשובה (מומלץ להקליט לפחות 30 שניות)";
+                    : `טרם הוקלטה תשובה (מומלץ להקליט לפחות ${minRecSec} שניות)`;
             }
             if (!isRecording && typeof updateRec30sMeter === "function") {
                 updateRec30sMeter(promptIdx, totalSec || 0, false);
@@ -5406,11 +5540,12 @@
                     clearInterval(activeRecorderMeta[promptIdx].timerId);
                 }
                 const existingSec = (activeExamSession && getPromptRecordingsTotalSec(normalizePromptRecordings(activeExamSession.part2Recordings[promptIdx]))) || 0;
+                const minRecSec = getMinRecordingSec(activeExamSession && activeExamSession.examObj);
                 const liveTimerId = setInterval(() => {
                     const elapsed = Math.floor((Date.now() - startTimeMs) / 1000);
                     const lbl = document.getElementById(`recStatusLabel_${promptIdx}`);
                     if (lbl) {
-                        lbl.textContent = `🔴 מקליט כעת... ${formatRecSeconds(elapsed)}${elapsed < 30 ? " (מומלץ 30+ שניות)" : " ✔"}`;
+                        lbl.textContent = `🔴 מקליט כעת... ${formatRecSeconds(elapsed)}${elapsed < minRecSec ? ` (מומלץ ${minRecSec}+ שניות)` : " ✔"}`;
                     }
                     if (typeof updateRec30sMeter === "function") {
                         updateRec30sMeter(promptIdx, existingSec + elapsed, true);
@@ -5810,7 +5945,8 @@
                         totalSec: totalSec,
                         durations: items.map(it => it.durationSec)
                     };
-                    weightedPart2Credit += (totalSec !== null && totalSec < 30) ? 0.5 : 1.0;
+                    const minRecSec = getMinRecordingSec(ex);
+                    weightedPart2Credit += (totalSec !== null && totalSec < minRecSec) ? 0.5 : 1.0;
                 }
 
                 part2Score = recCount === 0 ? 0 : Math.min(30, Math.round((weightedPart2Credit / promptsCount) * 30));
@@ -5824,6 +5960,7 @@
             }
 
             if (!activeExamSession.isPreview) {
+                const isAdapted = isAdaptedExam(ex);
                 systemState.submissions.unshift({
                     id: "sub_" + Date.now(),
                     studentName: activeExamSession.studentName,
@@ -5833,7 +5970,8 @@
                     cefr: ex.cefr,
                     examId: ex.id,
                     examLabel: ex.label,
-                    examFormat: isBagrut ? "bagrut_14386" : "standard",
+                    examFormat: isBagrut ? "bagrut_14386" : (isAdapted ? "adapted" : "standard"),
+                    isAdapted,
                     chosenPersonalTopic: chosenPersonalTopic || "",
                     videoMoral: ex.part2Moral || "",
                     practice: !!activeExamSession.isPractice,
@@ -7428,7 +7566,7 @@
                     <div class="rounded-xl border border-indigo-100 bg-indigo-50/50 p-3 space-y-2">
                         <label class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-950">
                             <input type="checkbox" id="oMatch_${ex.id}" ${ex.classScope === "specific" ? "" : "checked"} onchange="document.getElementById('oBox_${ex.id}').classList.toggle('hidden', this.checked)">
-                            כל הכיתות בשכבה ${escapeHtml(ex.grade)} וברמה ${escapeHtml(ex.cefr)}
+                            ${(ex.manualAssignOnly || ex.isAdapted) ? `כל כיתות שכבה ${escapeHtml(ex.grade)} (לשיוך אישי לתלמיד בלבד — ללא ערבוב אוטומטי)` : `כל הכיתות בשכבה ${escapeHtml(ex.grade)} וברמה ${escapeHtml(ex.cefr)}`}
                         </label>
                         <div id="oBox_${ex.id}" class="${ex.classScope === "specific" ? "" : "hidden"} flex flex-wrap gap-2">
                             ${systemState.classes.filter(c => accessibleClassIds.includes(c.id)).map(c => `
@@ -7457,18 +7595,22 @@
                         <button type="button" onclick="savePracticeSettings('${ex.id}')" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-bold">שמירת כיתות וקוד</button>
                     </div>` : "";
                 const isBagrut = isBagrut14386Exam(ex);
+                const isAdapted = isAdaptedExam(ex) || !!ex.manualAssignOnly;
                 const metaLine = isBagrut
                     ? `שכבה ${escapeHtml(ex.grade)} • רמה ${escapeHtml(ex.cefr)} • בגרות 14386 (50+50): בחירה בין ${(ex.personalTopics || []).length} נושאים אישיים + סרטון אנימציה • ${(ex.vocabBank || []).length} מילות אוצר מילים`
-                    : `שכבה ${escapeHtml(ex.grade)} • רמה ${escapeHtml(ex.cefr)} • ${(ex.part1Questions || []).length} שאלות האזנה • ${(ex.part2Prompts || []).length} שאלות הקלטה`;
+                    : isAdapted
+                        ? `שכבה ${escapeHtml(ex.grade)} • רמה מותאמת (${escapeHtml(ex.cefr)}) • ${(ex.part1Questions || []).length} שאלות האזנה בשפה פשוטה • ${(ex.part2Prompts || []).length} שאלות דיבור (יעד 15 שנ׳) • שיוך אישי בלבד`
+                        : `שכבה ${escapeHtml(ex.grade)} • רמה ${escapeHtml(ex.cefr)} • ${(ex.part1Questions || []).length} שאלות האזנה • ${(ex.part2Prompts || []).length} שאלות הקלטה`;
                 return `
-                <div class="bg-white rounded-2xl border ${isBagrut ? "border-purple-200" : "border-slate-200"} p-4 space-y-3 shadow-2xs">
+                <div class="bg-white rounded-2xl border ${isBagrut ? "border-purple-200" : isAdapted ? "border-teal-300 bg-teal-50/20" : "border-slate-200"} p-4 space-y-3 shadow-2xs">
                     <div class="space-y-1">
                         <div class="flex flex-wrap items-center gap-2">
                             <h4 class="font-extrabold text-slate-900 text-sm">${escapeHtml(ex.label)}</h4>
                             ${isBagrut ? `<span class="px-2 py-0.5 rounded-md bg-purple-100 text-purple-900 text-[10px] font-black">🎓 בגרות 14386 • 50/50</span>` : ""}
+                            ${isAdapted ? `<span class="px-2 py-0.5 rounded-md bg-teal-100 text-teal-900 border border-teal-200 text-[10px] font-black">🧩 מבחן מותאם • שיוך אישי לתלמיד</span>` : ""}
                         </div>
                         <p class="text-xs text-slate-500">${metaLine}</p>
-                        <p class="text-xs text-slate-500">${usedBy.length ? (ex.isPractice ? "משויך לכיתות: " : "מתאים לכיתות: ") + escapeHtml(usedBy.join(", ")) : (ex.isPractice ? "עוד לא שויך לאף כיתה" : "אין כרגע כיתה שלכם בשכבה וברמה האלה")}</p>
+                        <p class="text-xs text-slate-500">${isAdapted ? (usedBy.length ? "זמין לשיוך אישי בכיתות: " + escapeHtml(usedBy.join(", ")) + " (אינו נכנס לערבוב האוטומטי)" : "אין כרגע כיתה בשכבה זו") : (usedBy.length ? (ex.isPractice ? "משויך לכיתות: " : "מתאים לכיתות: ") + escapeHtml(usedBy.join(", ")) : (ex.isPractice ? "עוד לא שויך לאף כיתה" : "אין כרגע כיתה שלכם בשכבה וברמה האלה"))}</p>
                         <span class="inline-block px-2.5 py-1 rounded-lg border text-xs font-bold ${st.cls}">${escapeHtml(st.text)}</span>
                     </div>
                     ${practiceBlock}${officialClassBlock}
@@ -7482,8 +7624,8 @@
                 </div>`;
             }).join("") || `<p class="text-xs text-slate-500">אין מבחנים במאגר. צרו מבחן חדש.</p>`;
             const assignBox = document.getElementById("examAssignmentsWrap");
-            if (assignBox && assignBox.parentElement) assignBox.parentElement.classList.toggle("hidden", isAdminRole());
-            if (!isAdminRole()) renderExamAssignments(accessibleClassIds);
+            if (assignBox && assignBox.parentElement) assignBox.parentElement.classList.toggle("hidden", accessibleClassIds.length === 0);
+            if (accessibleClassIds.length > 0) renderExamAssignments(accessibleClassIds);
         }
 
         function findAccessCodeOwner(code, ignoreExamId) {
@@ -7685,6 +7827,8 @@
         function examAppliesToClass(ex, c) {
             if (!ex || !c || ex.isPractice) return false;
             if (ex.classScope === "specific") return (ex.classIds || []).includes(c.id);
+            // Adapted individual-assignment exams match any class in the same grade regardless of class CEFR
+            if (ex.manualAssignOnly || ex.isAdapted) return ex.grade === c.grade;
             return ex.grade === c.grade && ex.cefr === c.cefr;
         }
 
@@ -7804,30 +7948,75 @@
             if (!classes.length) { wrap.innerHTML = `<p class="text-xs text-slate-500">אין כיתות משויכות. פתחו כיתה בלשונית "ניהול כיתות וקודים".</p>`; return; }
             wrap.innerHTML = classes.map(c => {
                 const fitting = systemState.exams.filter(ex => examAppliesToClass(ex, c));
+                const regularFitting = fitting.filter(ex => !ex.manualAssignOnly);
+                const adaptedFitting = fitting.filter(ex => ex.manualAssignOnly);
                 const excluded = Array.isArray(c.excludedExamIds) ? c.excludedExamIds : [];
-                const pool = fitting.filter(ex => !excluded.includes(ex.id));
+                const pool = regularFitting.filter(ex => !excluded.includes(ex.id));
+                const manualOptions = [...pool, ...adaptedFitting];
                 const mode = c.assignMode === "manual" ? "manual" : "auto";
                 const roster = c.roster || [];
                 const assigns = c.examAssignments || {};
-                const versionChecks = fitting.length ? fitting.map(ex => `
+                const versionChecks = regularFitting.length ? regularFitting.map(ex => `
                     <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 text-xs">
                         <input type="checkbox" ${excluded.includes(ex.id) ? "" : "checked"} onchange="toggleClassVersion('${c.id}', '${ex.id}', this.checked)">
                         <span class="font-bold">${escapeHtml(ex.label)}</span>
                         <span class="text-[10px] ${isExamCurrentlyOpen(ex) ? "text-emerald-700" : "text-slate-400"}">(${isExamCurrentlyOpen(ex) ? "פתוח" : "סגור"})</span>
                     </label>`).join("") : `<span class="text-xs text-rose-700">אין מבחן בשכבה ${escapeHtml(c.grade)} וברמה ${escapeHtml(c.cefr)}. צרו מבחן חדש למעלה.</span>`;
+
+                // Dedicated personal assignment box for adapted exams (works even when the rest of the class uses automatic mixing!)
+                let adaptedPersonalHtml = "";
+                if (adaptedFitting.length) {
+                    const adaptedIds = new Set(adaptedFitting.map(e => e.id));
+                    const assignedAdaptedEntries = Object.entries(assigns).filter(([, exId]) => adaptedIds.has(exId));
+                    const chipsHtml = assignedAdaptedEntries.length
+                        ? `<div class="flex flex-wrap gap-1.5 pt-1">${assignedAdaptedEntries.map(([stName, exId]) => {
+                            const exObj = adaptedFitting.find(e => e.id === exId);
+                            return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-teal-300 text-xs font-bold text-teal-900">
+                                <span>🧩 ${escapeHtml(stName)}</span>
+                                <span class="text-[10px] text-teal-700">(${escapeHtml(exObj ? exObj.label : exId)})</span>
+                                <button type="button" onclick="setStudentAssignment('${c.id}', '${escapeJs(stName)}', '')" class="text-rose-600 hover:text-rose-800 font-black px-1" title="הסרת שיוך אישי">✕</button>
+                            </span>`;
+                        }).join("")}</div>`
+                        : `<p class="text-[11px] text-teal-800/80">טרם שויך תלמיד למבחן המותאם בכיתה זו.</p>`;
+                    const studentPickerHtml = roster.length
+                        ? `<select id="adaptStudent_${c.id}" class="px-2.5 py-1.5 rounded-lg border border-teal-300 bg-white text-xs font-bold min-w-[160px]">
+                                <option value="">בחרי תלמיד מהרשימה...</option>
+                                ${roster.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("")}
+                           </select>`
+                        : `<input type="text" id="adaptStudent_${c.id}" placeholder="הקלידי שם מלא מדויק של התלמיד..." class="px-2.5 py-1.5 rounded-lg border border-teal-300 bg-white text-xs font-bold min-w-[200px]">`;
+                    const examPickerHtml = adaptedFitting.length === 1
+                        ? `<input type="hidden" id="adaptExam_${c.id}" value="${adaptedFitting[0].id}">
+                           <span class="px-2.5 py-1.5 rounded-lg bg-teal-100/80 border border-teal-200 text-xs font-extrabold text-teal-950">${escapeHtml(adaptedFitting[0].label)}</span>`
+                        : `<select id="adaptExam_${c.id}" class="px-2.5 py-1.5 rounded-lg border border-teal-300 bg-white text-xs font-bold">
+                                ${adaptedFitting.map(ex => `<option value="${ex.id}">${escapeHtml(ex.label)}</option>`).join("")}
+                           </select>`;
+                    adaptedPersonalHtml = `
+                    <div class="rounded-xl border border-teal-300 bg-teal-50/70 p-3 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <p class="text-xs font-extrabold text-teal-950">🧩 שיוך מבחן מותאם לתלמיד מסוים (אישי — שאר הכיתה ממשיכה במבחן הרגיל)</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            ${studentPickerHtml}
+                            ${examPickerHtml}
+                            <button type="button" onclick="assignAdaptedExamToStudent('${c.id}')" class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold">✔ שייך מבחן מותאם לתלמיד</button>
+                        </div>
+                        ${chipsHtml}
+                    </div>`;
+                }
+
                 let manualHtml = "";
                 if (mode === "manual") {
                     if (!roster.length) {
                         manualHtml = `<p class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-2.5">לשיבוץ ידני צריך רשימת תלמידים. הוסיפו אותה בלשונית "ניהול כיתות וקודים". עד אז המערכת מערבבת אוטומטית.</p>`;
                     } else {
                         const counts = {};
-                        pool.forEach(ex => { counts[ex.id] = 0; });
+                        manualOptions.forEach(ex => { counts[ex.id] = 0; });
                         roster.forEach(n => { if (counts[assigns[n]] !== undefined) counts[assigns[n]]++; });
                         manualHtml = `
                         <div class="flex flex-wrap gap-2">
                             <button type="button" onclick="autoFillClassAssignments('${c.id}')" class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold">🔀 ערבוב אוטומטי לכל התלמידים</button>
                             <button type="button" onclick="clearClassAssignments('${c.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">ניקוי השיבוץ</button>
-                            <span class="text-[11px] text-slate-500 self-center">${pool.map(ex => `${escapeHtml(ex.label)}: ${counts[ex.id]}`).join(" • ")}</span>
+                            <span class="text-[11px] text-slate-500 self-center">${manualOptions.map(ex => `${escapeHtml(ex.label)}: ${counts[ex.id]}`).join(" • ")}</span>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-72 overflow-y-auto">
                             ${roster.map(n => `
@@ -7835,7 +8024,7 @@
                                 <span class="text-xs font-bold text-slate-800 truncate">${escapeHtml(n)}</span>
                                 <select onchange="setStudentAssignment('${c.id}', '${escapeJs(n)}', this.value)" class="px-2 py-1 rounded-lg border border-slate-300 text-[11px] bg-white max-w-[55%]">
                                     <option value="">ערבוב אוטומטי</option>
-                                    ${pool.map(ex => `<option value="${ex.id}" ${assigns[n] === ex.id ? "selected" : ""}>${escapeHtml(ex.label)}</option>`).join("")}
+                                    ${manualOptions.map(ex => `<option value="${ex.id}" ${assigns[n] === ex.id ? "selected" : ""}>${ex.manualAssignOnly ? "🧩 " : ""}${escapeHtml(ex.label)}</option>`).join("")}
                                 </select>
                             </div>`).join("")}
                         </div>`;
@@ -7851,12 +8040,29 @@
                         </select>
                     </div>
                     <div>
-                        <p class="text-[11px] font-bold text-slate-600 mb-1">גרסאות שמשתתפות בכיתה הזאת:</p>
+                        <p class="text-[11px] font-bold text-slate-600 mb-1">גרסאות שמשתתפות בערבוב בכיתה הזאת:</p>
                         <div class="flex flex-wrap gap-2">${versionChecks}</div>
                     </div>
+                    ${adaptedPersonalHtml}
                     ${manualHtml}
                 </div>`;
             }).join("");
+        }
+
+        function assignAdaptedExamToStudent(classId) {
+            const c = systemState.classes.find(x => x.id === classId);
+            if (!c) return;
+            const stEl = document.getElementById(`adaptStudent_${classId}`);
+            const exEl = document.getElementById(`adaptExam_${classId}`);
+            const studentName = stEl ? String(stEl.value || "").trim() : "";
+            const examId = exEl ? String(exEl.value || "").trim() : "";
+            if (!studentName) { showToast("בחרי או הקלידי את שם התלמיד לשיוך המבחן המותאם", "error"); return; }
+            if (!examId) { showToast("לא נבחר מבחן מותאם", "error"); return; }
+            if (!c.examAssignments) c.examAssignments = {};
+            c.examAssignments[studentName] = examId;
+            saveSystemState();
+            renderExamAssignments(getTeacherAccessibleClassIds());
+            showToast(`המבחן המותאם שויך אישית לתלמיד/ה ${studentName} בכיתה ${c.name}`, "success");
         }
 
         function setClassAssignMode(classId, mode) {
@@ -7897,9 +8103,15 @@
             // Prefer versions that are open now; if none is open, use all (for exams scheduled ahead)
             const openPool = allPool.filter(ex => isExamCurrentlyOpen(ex));
             const pool = openPool.length ? openPool : allPool;
-            const names = [...(c.roster || [])].sort(() => Math.random() - 0.5);
+            // Preserve existing personal adapted exam assignments!
+            const preservedAdapted = {};
+            Object.entries(c.examAssignments || {}).forEach(([n, exId]) => {
+                const exObj = systemState.exams.find(e => e.id === exId);
+                if (exObj && (exObj.manualAssignOnly || exObj.isAdapted)) preservedAdapted[n] = exId;
+            });
+            const names = [...(c.roster || [])].filter(n => !preservedAdapted[n]).sort(() => Math.random() - 0.5);
             const order = [...pool].sort(() => Math.random() - 0.5);
-            c.examAssignments = {};
+            c.examAssignments = Object.assign({}, preservedAdapted);
             names.forEach((n, i) => { c.examAssignments[n] = order[i % order.length].id; });
             saveSystemState();
             renderExamAssignments(getTeacherAccessibleClassIds());
@@ -9310,15 +9522,16 @@
                 return;
             }
             const dur = getSubmissionPromptDurationSec(sub, k);
+            const minRecSec = getMinRecordingSec(sub);
             if (dur === null) {
                 badge.className = "rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600";
                 badge.textContent = `⏱ בודק משך הקלטה (${items.length} ${items.length === 1 ? "הקלטה" : "הקלטות"})...`;
-            } else if (dur < 30) {
+            } else if (dur < minRecSec) {
                 badge.className = "rounded-xl border-2 border-amber-400 bg-amber-50 px-3 py-1.5 text-xs font-extrabold text-amber-950";
-                badge.textContent = `⚠ משך ההקלטה: ${dur} שניות (פחות מ-30 שניות) — הציון לשאלה זו מחושב כמחצית הציון (50%) בהתאם לתוכן!`;
+                badge.textContent = `⚠ משך ההקלטה: ${dur} שניות (פחות מ-${minRecSec} שניות) — הציון לשאלה זו מחושב כמחצית הציון (50%) בהתאם לתוכן!`;
             } else {
                 badge.className = "rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-extrabold text-emerald-800";
-                badge.textContent = `✔ משך ההקלטה: ${dur} שניות (תקין — 30 שניות ומעלה, 100% מהציון לפי התוכן)`;
+                badge.textContent = `✔ משך ההקלטה: ${dur} שניות (תקין — ${minRecSec} שניות ומעלה, 100% מהציון לפי התוכן)`;
             }
         }
 
@@ -9559,7 +9772,8 @@
             if (raw === null) return null;
             if (sub && promptIdx !== undefined && promptIdx !== null) {
                 const dur = getSubmissionPromptDurationSec(sub, promptIdx);
-                if (dur !== null && dur > 0 && dur < 30) {
+                const minRecSec = getMinRecordingSec(sub);
+                if (dur !== null && dur > 0 && dur < minRecSec) {
                     return Math.round(raw * 0.5);
                 }
             }
@@ -9778,7 +9992,8 @@
                 const raw = rubricRawContentScore(e, sub);
                 const sc = rubricAnswerScore(e, k, sub);
                 const dur = getSubmissionPromptDurationSec(sub, k);
-                const isHalved = items.length > 0 && dur !== null && dur > 0 && dur < 30;
+                const minRecSec = getMinRecordingSec(sub);
+                const isHalved = items.length > 0 && dur !== null && dur > 0 && dur < minRecSec;
                 const el = document.getElementById(`rubricAnswerScore_${k}`);
                 if (el) {
                     if (!items.length) {
@@ -9791,7 +10006,7 @@
                         el.textContent = isHalved ? "טרם נבדק (יחושב 50%)" : "טרם נבדק";
                         el.className = "px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-xs font-black text-slate-600";
                     } else if (isHalved) {
-                        el.textContent = `${sc} / 100 (מחצית מ-${raw} — פחות מ-30 שנ׳)`;
+                        el.textContent = `${sc} / 100 (מחצית מ-${raw} — פחות מ-${minRecSec} שנ׳)`;
                         el.className = "px-2 py-0.5 rounded-lg bg-amber-50 border border-amber-300 text-xs font-black text-amber-900";
                     } else {
                         el.textContent = `${sc} / 100`;
@@ -9887,7 +10102,7 @@
                         videoSummary: sub.videoMoral || "",
                         durationSec: dur,
                         grade: sub.grade || "",
-                        examFormat: sub.examFormat || (isBagrut14386Sub(sub) ? "bagrut_14386" : "standard")
+                        examFormat: sub.examFormat || (isBagrut14386Sub(sub) ? "bagrut_14386" : (isAdaptedExam(sub) ? "adapted" : "standard"))
                     })
                 });
                 const ct = res.headers.get("content-type") || "";
@@ -10227,7 +10442,7 @@
                             topicTitle: sub.chosenPersonalTopic || "",
                             videoSummary: sub.videoMoral || "",
                             grade: sub.grade || "",
-                            examFormat: isBagrut ? "bagrut_14386" : "standard"
+                            examFormat: sub.examFormat || (isBagrut ? "bagrut_14386" : (isAdaptedExam(sub) ? "adapted" : "standard"))
                         })
                     });
                     const ct = bRes.headers.get("content-type") || "";
@@ -10270,7 +10485,7 @@
                                 videoSummary: sub.videoMoral || "",
                                 durationSec: p.durationSec,
                                 grade: sub.grade || "",
-                                examFormat: isBagrut ? "bagrut_14386" : "standard"
+                                examFormat: sub.examFormat || (isBagrut ? "bagrut_14386" : (isAdaptedExam(sub) ? "adapted" : "standard"))
                             })
                         });
                         const ct = res.headers.get("content-type") || "";
@@ -11258,6 +11473,7 @@
                 const local = {}; systemState.exams.forEach(e => { if (e.audioDataUrl) local[e.id] = e.audioDataUrl; });
                 systemState.exams = Object.values(examsData).map(e => normalizeExam(Object.assign({}, e, local[e.id] ? { audioDataUrl: local[e.id] } : {})));
                 if (typeof ensureBuiltInBagrutExams === "function") ensureBuiltInBagrutExams();
+                if (typeof ensureBuiltInAdaptedExams === "function") ensureBuiltInAdaptedExams();
             }
             const mirror = await this.get(`classCodes/${encodeURIComponent(code)}`).catch(() => null);
             if (mirror && mirror.classId) { this.mergeMirrorClass(mirror, code); return; }
@@ -11295,6 +11511,7 @@
                 const practiceInfo = {}; systemState.exams.forEach(e => { if (e.isPractice) practiceInfo[e.id] = { practiceCode: e.practiceCode, practiceClassIds: e.practiceClassIds }; });
                 systemState.exams = Object.values(ex).map(e => normalizeExam(Object.assign({}, e, local[e.id] ? { audioDataUrl: local[e.id] } : {}, practiceInfo[e.id] && !e.practiceClassIds ? practiceInfo[e.id] : {})));
                 if (typeof ensureBuiltInBagrutExams === "function") ensureBuiltInBagrutExams();
+                if (typeof ensureBuiltInAdaptedExams === "function") ensureBuiltInAdaptedExams();
             }
             if (cls) {
                 const uc = await this.get(`examUseCounts/${cls.id}`).catch(() => null);
@@ -11399,6 +11616,7 @@
                 const la = keepLocalAudio();
                 systemState.exams = Object.values(examsData).map(e => normalizeExam(Object.assign({}, e, (e.audioInCloud && la[e.id]) ? { audioDataUrl: la[e.id] } : {}))).sort((a, b) => String(a.id).localeCompare(String(b.id), "en"));
                 if (typeof ensureBuiltInBagrutExams === "function") ensureBuiltInBagrutExams();
+                if (typeof ensureBuiltInAdaptedExams === "function") ensureBuiltInAdaptedExams();
             }
             let classes = [];
             if (isRealAdmin()) {
